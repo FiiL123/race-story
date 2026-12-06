@@ -1,0 +1,49 @@
+{
+  "id": "nls-2026-07",
+  "label": "NLS 7",
+  "name": "KW 6h ADAC Ruhr-Pokal-Rennen",
+  "venue": "Nürburgring Nordschleife",
+  "date": "2026-08-01",
+  "class_name": "SP9",
+  "revision": "nls7-official-2026-sp9-v1",
+  "featured_car": "80",
+  "featured_rival": "77",
+  "sources": [
+    {
+      "id": "classification",
+      "label": "Official classification",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-08-01/NLS7_Rennen_Klassenergebnis_offiziell.pdf",
+      "pages": "21–24"
+    },
+    {
+      "id": "overall",
+      "label": "Official overall classification",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-08-01/NLS7_Rennen_Gesamtergebnis_offiziell.pdf",
+      "pages": ""
+    },
+    {
+      "id": "laps",
+      "label": "Lap-by-lap report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-08-01/NLS7_Rennen_Lap_by_Lap.pdf",
+      "pages": "1–11"
+    },
+    {
+      "id": "log",
+      "label": "Lap timing CSV",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-08-01/N%C3%9CRBURGRING_LANGSTRECKEN-SERIE%246H-RENNEN%24RENNEN_LAPS.CSV",
+      "pages": ""
+    },
+    {
+      "id": "pits",
+      "label": "Pit stop report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-08-01/NLS7_Rennen_Boxenstopps_Chronologisch_v2.pdf",
+      "pages": "1–13"
+    },
+    {
+      "id": "penalties",
+      "label": "Penalty report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-08-01/NLS7_Rennen_Strafliste.pdf",
+      "pages": ""
+    }
+  ]
+}

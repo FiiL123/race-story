@@ -11,6 +11,7 @@ from race_story.recap import SCHEMA_VERSION
 def create_app(
     data_dir: Path = Path("build/data"),
     frontend_dir: Path = Path("frontend/dist"),
+    season_dir: Path = Path("data/seasons"),
 ) -> FastAPI:
     bundles = {}
     for path in sorted(data_dir.glob("*.json")):
@@ -21,6 +22,26 @@ def create_app(
     if not bundles:
         raise RuntimeError(f"No race bundles in {data_dir}. Run race-story build first.")
 
+    seasons = {
+        int(path.stem): json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(season_dir.glob("[0-9][0-9][0-9][0-9].json"))
+    }
+    summaries = {}
+    season_entries = {}
+    for race_id, bundle in bundles.items():
+        race = bundle["race"]
+        entries = bundle["entries"]
+        winner = next((entry for entry in entries if entry.get("sp9_position") == 1), None)
+        summaries[race_id] = {
+            **{key: value for key, value in race.items() if key != "sources"},
+            "entry_count": len(entries),
+            "winner": winner,
+        }
+        season_entries[race_id] = [
+            {key: entry[key] for key in ("number", "team", "drivers", "model", "category") if key in entry}
+            for entry in entries
+        ]
+
     app = FastAPI(title="Race Story")
 
     def get_bundle(race_id: str) -> dict:
@@ -30,15 +51,36 @@ def create_app(
 
     @app.get("/api/v1/races")
     def list_races() -> list[dict]:
-        return [
-            {key: value for key, value in bundle["race"].items() if key != "sources"}
-            for bundle in bundles.values()
-        ]
+        return sorted(summaries.values(), key=lambda race: race["date"])
+
+    @app.get("/api/v1/seasons/{year}")
+    def get_season(year: int) -> dict:
+        if year not in seasons:
+            raise HTTPException(404, "Season not found")
+        season = seasons[year]
+        return {
+            **season,
+            "rounds": [
+                {
+                    **round_info,
+                    "race": summaries.get(round_info["id"]),
+                    "entries": season_entries.get(round_info["id"], []),
+                }
+                for round_info in season["rounds"]
+            ],
+        }
 
     @app.get("/api/v1/races/{race_id}")
     def get_race(race_id: str) -> dict:
         bundle = get_bundle(race_id)
         return {"race": bundle["race"], "entries": bundle["entries"]}
+
+    @app.get("/api/v1/races/{race_id}/analysis")
+    def get_analysis(race_id: str) -> dict:
+        analysis = get_bundle(race_id).get("analysis")
+        if analysis is None:
+            raise HTTPException(404, "Race analysis unavailable. Rebuild the race bundles.")
+        return analysis
 
     @app.get("/api/v1/races/{race_id}/cars/{car_number}/recap")
     def get_recap(race_id: str, car_number: str) -> dict:
@@ -47,9 +89,7 @@ def create_app(
             raise HTTPException(404, "Car not found for this race")
         return recaps[car_number]
 
-    assets = frontend_dir / "assets"
-    if assets.is_dir():
-        app.mount("/assets", StaticFiles(directory=assets), name="assets")
+    app.mount("/assets", StaticFiles(directory=frontend_dir / "assets", check_dir=False), name="assets")
 
     def serve_frontend() -> FileResponse:
         index = frontend_dir / "index.html"
@@ -61,8 +101,10 @@ def create_app(
     def home() -> FileResponse:
         return serve_frontend()
 
+    @app.get("/races/{race_id}", include_in_schema=False)
+    @app.get("/races/{race_id}/analysis", include_in_schema=False)
     @app.get("/races/{race_id}/cars/{car_number}", include_in_schema=False)
-    def recap_page(race_id: str, car_number: str) -> FileResponse:
+    def race_page(race_id: str, car_number: str | None = None) -> FileResponse:
         return serve_frontend()
 
     return app

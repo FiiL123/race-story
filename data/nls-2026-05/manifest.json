@@ -1,0 +1,37 @@
+{
+  "id": "nls-2026-05",
+  "label": "NLS 5",
+  "name": "ADAC 24h Nürburgring Qualifiers · Race 2",
+  "venue": "Nürburgring Nordschleife",
+  "date": "2026-04-19",
+  "class_name": "SP9",
+  "revision": "nls5-official-2026-sp9-v1",
+  "featured_car": "16",
+  "featured_rival": "84",
+  "sources": [
+    {
+      "id": "classification",
+      "label": "Official classification",
+      "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/173_LOG_B_081_24h_Qualifiers_Race2_Result_Class_Final_signed.pdf",
+      "pages": "13–15"
+    },
+    {
+      "id": "laps",
+      "label": "Lap-by-lap report",
+      "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/161_LOG_B_68_24h_Qualifiers_Race2_Lap_by_Lap.pdf",
+      "pages": "1–9"
+    },
+    {
+      "id": "log",
+      "label": "Lap timing CSV",
+      "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/169_LOG_B_077_ADAC_24H_NRBURGRING_QUALIFIERSRACE_2RENNEN_LAPS.CSV",
+      "pages": ""
+    },
+    {
+      "id": "penalties",
+      "label": "Penalty report",
+      "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/162_LOG_B_69_24h_Qualifiers_Race2_Penalty_List.pdf",
+      "pages": ""
+    }
+  ]
+}

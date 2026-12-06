@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { type Comparison, type Entry, type Fight, type GapPoint, type Moment, type PitStop, type Race, type Recap } from './api';
-import { gapLabel, lapRange, position, raceTime, seconds, signed } from './format';
+import { duelPosition, gapLabel, lapRange, position, raceTime, seconds, signed, sp9Position } from './format';
 const DuelTimeline = lazy(() => import('./DuelTimeline').then(({ DuelTimeline }) => ({ default: DuelTimeline })));
 
 interface Props {
@@ -28,7 +28,7 @@ function FinishSummary({ recap, rival, comparison }: { recap: Recap; rival: Entr
       </div>
       <dl className="finish-values">
         <div><dt>On elapsed time</dt><dd className={finish.raw_gap_ms > 0 ? 'positive' : 'negative'}>{gapLabel(finish.raw_gap_ms)}</dd></div>
-        <div><dt>Official · {position(recap.car)} vs {position(rival)}</dt><dd className={finish.official_gap_ms > 0 ? 'positive' : 'negative'}>{gapLabel(finish.official_gap_ms)}</dd></div>
+        <div><dt>Official · {duelPosition(recap.car, rival)} vs {duelPosition(rival, recap.car)}</dt><dd className={finish.official_gap_ms > 0 ? 'positive' : 'negative'}>{gapLabel(finish.official_gap_ms)}</dd></div>
       </dl>
     </section>
   );
@@ -44,7 +44,7 @@ function FightCards({ fights, rivals, active, onFight }: {
     <section className="fight-section" aria-labelledby="fights-title">
       <div className="section-heading">
         <h2 id="fights-title">Main fights</h2>
-        <span className="section-note">Ranked by close laps, order changes, and result</span>
+        <span className="section-note">Same class · ranked by close laps, order changes, and result</span>
       </div>
       {fights.length === 0 && <p className="quiet-panel">No rival met the fight threshold. You can compare any two cars below.</p>}
       <div className="fight-grid">
@@ -216,7 +216,9 @@ export function RecapPage({
   const rivals = entries.filter((entry) => entry.number !== car.number);
   const defaultRival = car.number === race.featured_car
     ? race.featured_rival
-    : recap.fights[0]?.number ?? rivals[0]?.number;
+    : recap.fights[0]?.number
+      ?? rivals.find((entry) => entry.category === car.category && entry.completed_laps > 0)?.number
+      ?? rivals[0]?.number;
   const rival = rivals.find((entry) => entry.number === requestedRival)
     ?? rivals.find((entry) => entry.number === defaultRival);
   const comparison = rival ? recap.comparisons[rival.number] : undefined;
@@ -227,7 +229,8 @@ export function RecapPage({
   const zoomed = from !== 1 || to !== lastLap;
   const shareUrl = new URL(makeUrl(rival?.number, from, to), window.location.origin).href;
   const copied = copyState?.url === shareUrl ? copyState.result : undefined;
-  const leadersLaps = Math.max(...entries.map((entry) => entry.completed_laps));
+  const leadersLaps = Math.max(...entries.filter((entry) => entry.category === car.category)
+    .map((entry) => entry.completed_laps));
   const deficit = leadersLaps - car.completed_laps;
 
   async function copyLink() {
@@ -245,15 +248,17 @@ export function RecapPage({
         <div className="hero-identity">
           <div className="hero-number mono"><span>#</span>{car.number}</div>
           <div className="hero-team">
-            <p className="hero-class mono">{race.class_name}</p>
+            <p className="hero-class mono">{car.category ?? race.class_name}</p>
             <h1 id="car-title">{car.team}</h1>
             <p className="hero-model">{car.model}</p>
           </div>
         </div>
         <dl className="hero-stats">
-          <div><dt>Class finish</dt><dd>{position(car)}</dd></div>
+          <div><dt>Class finish</dt><dd>{position(car)}</dd>
+            {car.sp9_position != null && car.category !== 'SP9' && <small className="muted">SP9 {sp9Position(car)}</small>}
+          </div>
           <div><dt>Laps</dt><dd>{car.completed_laps}</dd></div>
-          <div><dt>{car.penalty_ms ? 'Time penalty' : 'Official time'}</dt><dd className={car.penalty_ms ? 'negative' : 'hero-time'}>{car.penalty_ms ? signed(car.penalty_ms) : raceTime(car.official_time_ms)}</dd></div>
+          <div><dt>{car.penalty_ms ? 'Time penalty' : 'Official time'}</dt><dd className={car.penalty_ms ? 'negative' : 'hero-time'}>{car.penalty_ms ? signed(car.penalty_ms) : car.official_time_ms === null ? '—' : raceTime(car.official_time_ms)}</dd></div>
         </dl>
         <div className="hero-drivers">
           <span className="driver-label">Drivers</span>
@@ -293,7 +298,7 @@ export function RecapPage({
                     </select>
                   </label>
                   <div className="range-heading">
-                    <span className="mono" aria-live="polite">{lapRange(from, to)}</span>
+                    <span className="mono" aria-live="polite">{comparison.points.length ? lapRange(from, to) : 'No shared laps'}</span>
                     {zoomed && <button className="text-button" type="button" onClick={() => onCompare(rival.number)}>Full race</button>}
                   </div>
                 </div>
@@ -309,7 +314,7 @@ export function RecapPage({
           </div>
 
           <div className="details-grid">
-            <LapTable points={comparison.points} stops={recap.pit_stops} rivalStops={comparison.pit_stops} car={car} rival={rival} from={from} to={to} />
+            {comparison.points.length > 0 && <LapTable points={comparison.points} stops={recap.pit_stops} rivalStops={comparison.pit_stops} car={car} rival={rival} from={from} to={to} />}
             <details className="detail-panel">
               <summary>Pit stops <span>Stationary time</span></summary>
               <div className="pit-lists">
@@ -324,8 +329,8 @@ export function RecapPage({
       <footer id="sources" className="source-footer">
         <div>
           <h2>Timing sources</h2>
-          <p>Wige Solutions timing via the NLS bulletin board.</p>
-          {!recap.time_reconciles && recap.lap_sum_ms !== null && (
+          <p>Official race classification and Wige Solutions timing.</p>
+          {!recap.time_reconciles && recap.lap_sum_ms !== null && car.official_time_ms !== null && (
             <p>#{car.number} lap sum {raceTime(recap.lap_sum_ms)} · Recorded result {raceTime(car.official_time_ms)}.</p>
           )}
         </div>

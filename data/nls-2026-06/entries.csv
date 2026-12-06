@@ -1,0 +1,18 @@
+number,team,model,drivers,status,position,category,sp9_position,completed_laps,official_time,penalty,penalty_reason,clock_group
+17,Dunlop Motorsport,Porsche 911 GT3 R,Nico Menzel|Sven Müller,classified,1,SP9 Pro,1,27,4:09:46.280,,,1
+77,Schubert Motorsport,BMW M4 GT3 EVO,Jens Klingmann|Robin Frijns,classified,2,SP9 Pro,2,27,4:09:46.599,,,1
+48,48 LOSCH Motorsport by BLACK FALCON,Porsche 911 GT3 R EVO,Patrick Assenheimer|Tobias Müller|Dylan Pereira,classified,1,SP9 Pro-Am,3,27,4:11:53.605,,,1
+26,PROsport racing,Mercedes-AMG GT3,Adam Christodoulou|Jake Hill|Kyle Tilley,classified,2,SP9 Pro-Am,4,27,4:13:07.442,,,1
+35,Walkenhorst Motorsport,Aston Martin Vantage GT3 EVO,Christian Krognes|Mateo Villagomez,classified,3,SP9 Pro,5,27,4:13:29.656,0:36.000,a stop below the minimum pit time,1
+30,Hankook Competition,Porsche 911 GT3 R,Jongkyum Kim|Recardo|Michael Klitgaard Christensen,classified,4,SP9 Pro,6,27,4:16:11.331,,,1
+23,Gamota Racing,BMW M4 GT3 EVO,Antal Zsigo|Moritz Kranz|David Jahn,classified,3,SP9 Pro-Am,7,27,4:17:11.276,,,1
+32,Toyo Tires with Ring Racing,Mercedes-AMG GT3,Yuichi Nakayama|Andreas Gülden|Tim Sandtler,classified,4,SP9 Pro-Am,8,27,4:17:25.197,,,1
+47,KCMG,Mercedes-AMG GT3,Nirei Fukuzumi|Naoya Gamou|Kamui Kobayashi,classified,5,SP9 Pro,9,27,4:17:26.346,,,1
+786,Renazzo Motorsport,Lamborghini Huracan GT3 EVO II,Sak Nana|Christoph Breuer|Dieter Schmidtmann,classified,1,SP9 Am,10,27,4:17:31.097,,,1
+5,BLACK FALCON Team EAE,Porsche 911 GT3 R,Mustafa Mehmet Kaya|Gabriele Piana|Mike Stursberg,classified,2,SP9 Am,11,26,4:09:54.967,,,1
+37,PROsport racing,Aston Martin Vantage GT3,Guido Dumarey|Maxime Dumarey|Marek Böckmann,classified,3,SP9 Am,12,26,4:12:22.857,,,1
+6,Pierre Lemmerz,Audi R8 LMS GT3 EVO,Pierre Lemmerz|Alexander Kroker,classified,4,SP9 Am,13,26,4:13:12.324,,,1
+50,équipe vitesse,Audi R8 LMS GT3 EVO II,Michael Heimrich|Arno Klasen|Aris Balanian,classified,5,SP9 Am,14,26,4:21:44.258,3:32.000,speeding in a Code 60 zone,1
+8,JUTA Racing,Audi R8 LMS GT3 EVO II,Alexey Veremenko|SELV|Frank Stippler,dnf,,SP9 Pro-Am,,18,2:49:02.995,,,1
+33,KKraemer Racing,Audi R8 GT3 EVO II,Fidel Leib|Tobias Wahl|Michele di Martino,dnf,,SP9 Am,,6,51:37.808,,,1
+44,Falken Motorsports,Porsche 911 GT3 R,Klaus Bachler|Tim Heinemann,dnf,,SP9 Pro,,21,3:13:51.157,,,1

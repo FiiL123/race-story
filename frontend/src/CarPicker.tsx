@@ -1,17 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { type Entry } from './api';
-
-function normalize(value: string) {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-}
-
-export function filterEntries(entries: Entry[], query: string) {
-  const terms = normalize(query.trim().replace(/^#/, '')).split(/\s+/).filter(Boolean);
-  return entries.filter((entry) => {
-    const searchable = normalize([entry.number, entry.team, ...entry.drivers].join(' '));
-    return terms.every((term) => searchable.includes(term));
-  });
-}
+import { position } from './format';
+import { filterEntries } from './search';
 
 interface Props {
   entries: Entry[];
@@ -102,7 +92,7 @@ export function CarPicker({ entries, selected, onSelect }: Props) {
               >
                 <span className="mono">#{entry.number}</span>
                 <span><strong>{entry.team}</strong><small>{entry.drivers.join(' · ')}</small></span>
-                <span className="mono picker-position">{entry.position ? 'P' + entry.position : 'DNF'}</span>
+                <span className="mono picker-position">{position(entry)}<small>{entry.category}</small></span>
               </button>
             ))}
             {matches.length === 0 && <p className="empty-search" role="status">No matching cars.</p>}

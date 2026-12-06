@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { type Comparison, type Entry, type Fight, type GapPoint, type PitStop } from './api';
 import { activityColors, getActivity, type ActivityCar, type ActivityEvent } from './CarActivity';
-import { gapLabel, lapRange, position, signed } from './format';
+import { duelPosition, gapLabel, lapRange, signed } from './format';
 import { GapChart } from './GapChart';
 
 const LAP_INTERVAL_MS = 850;
@@ -71,7 +71,7 @@ function ReplayOutcome({ car, rival, comparison }: Pick<Props, 'car' | 'rival' |
 
   return (
     <section className="replay-outcome" aria-label="Replay outcome">
-      <div><h3>{headline}</h3><span>Official · #{car.number} {position(car)} vs #{rival.number} {position(rival)}</span></div>
+      <div><h3>{headline}</h3><span>Official · #{car.number} {duelPosition(car, rival)} vs #{rival.number} {duelPosition(rival, car)}</span></div>
       {finish.official_gap_ms !== null && (
         <strong className={'mono ' + (finish.official_gap_ms === 0 ? '' : finish.official_gap_ms > 0 ? 'positive' : 'negative')}>
           {gapLabel(finish.official_gap_ms)}
@@ -165,10 +165,10 @@ export function DuelTimeline({ car, rival, comparison, fight, markers, stops, fr
       <GapChart points={comparison.points} from={from} to={to} cars={cars} events={events} fight={visibleFight} replayLap={lap} />
       <p className="chart-caption">Gap for #{car.number} after the same number of completed laps. Values use cumulative lap times.</p>
       {lap === undefined && !comparison.finish.penalty_reversal && comparison.finish.raw_gap_ms !== null && (
-        <p className="chart-caption">Official · {position(car)} vs {position(rival)} · {gapLabel(comparison.finish.official_gap_ms)}.</p>
+        <p className="chart-caption">Official · {duelPosition(car, rival)} vs {duelPosition(rival, car)} · {gapLabel(comparison.finish.official_gap_ms)}.</p>
       )}
       {lap === undefined && comparison.finish.official_gap_ms !== null && comparison.finish.raw_gap_ms === null && (
-        <p className="chart-caption">The lap totals and official times differ for this comparison. Official gap for #{car.number} · {gapLabel(comparison.finish.official_gap_ms)}.</p>
+        <p className="chart-caption">Elapsed finish comparison unavailable. Official gap for #{car.number} · {gapLabel(comparison.finish.official_gap_ms)}.</p>
       )}
     </>
   );

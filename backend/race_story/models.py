@@ -29,10 +29,12 @@ class Entry(BaseModel):
     team: str
     model: str
     drivers: list[str] = Field(min_length=1)
-    status: Literal["classified", "dnf"]
+    status: Literal["classified", "dnf", "dnc", "dns", "dsq"]
+    category: str | None = None
     position: PositiveInt | None
+    sp9_position: PositiveInt | None = None
     completed_laps: int = Field(ge=0)
-    official_time_ms: PositiveInt
+    official_time_ms: PositiveInt | None
     penalty_ms: int = Field(ge=0)
     penalty_reason: str | None
     clock_group: str | None

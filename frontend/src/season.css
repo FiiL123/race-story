@@ -1,0 +1,231 @@
+.season-page { padding-top: 24px; }
+.season-hero {
+  isolation: isolate;
+  position: relative;
+  min-height: 405px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border: 1px solid #354044;
+  border-radius: 12px;
+  background: #10191a;
+}
+.season-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 75%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
+}
+.season-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #121b1c 3%, #121b1c 21%, #121b1ce8 34%, #121b1c42 66%, #121b1c08 100%),
+    linear-gradient(0deg, #0b1014c9, transparent 39%);
+  pointer-events: none;
+}
+.season-hero-content { padding: clamp(24px, 5vw, 64px); }
+.season-kicker { color: var(--positive); font-size: .73rem; letter-spacing: .1em; text-transform: uppercase; }
+.season-hero h1 {
+  font: italic 800 clamp(4.4rem, 9.2vw, 8rem)/.87 "Barlow Condensed", Inter, sans-serif;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  margin-block: 12px 20px;
+}
+.season-hero h1 em { color: #b6efdb; }
+.season-description { color: #d3dedc; font-size: .93rem; line-height: 1.65; max-width: 39ch; }
+.season-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 24px; }
+.season-button, .season-secondary {
+  display: inline-flex;
+  min-height: 41px;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .6rem .8rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 720;
+}
+.season-button { background: #7deac3; color: #0c2620; }
+.season-button:hover { background: #abf5db; }
+.season-secondary { background: #172424b5; border: 1px solid #4d615d; }
+.season-secondary:hover { background: #243a36; }
+.season-secondary span { color: var(--positive); }
+.season-photo-caption { position: absolute; right: 16px; bottom: 12px; color: #e2e8e4; font-size: .64rem; text-shadow: 0 1px 5px #000; }
+
+.season-calendar, .race-field { margin-top: 32px; scroll-margin-top: 18px; }
+.season-section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .45rem .8rem; margin-bottom: 12px; }
+.season-section-heading h2 { font-size: clamp(1.45rem, 2.7vw, 2rem); }
+.season-section-heading p { color: var(--muted); font-size: .74rem; }
+.season-search { position: relative; width: min(100%, 460px); margin-bottom: 14px; }
+.season-search::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  width: 12px;
+  height: 12px;
+  border: 1.6px solid var(--positive);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.season-search::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 23px;
+  width: 6px;
+  border-top: 1.6px solid var(--positive);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.season-search input {
+  width: 100%;
+  min-height: 41px;
+  padding: .6rem .75rem .6rem 2.4rem;
+  border: 1px solid #415056;
+  border-radius: 6px;
+  background: var(--panel-deep);
+  color: var(--text);
+  font-size: .86rem;
+}
+.season-results { display: grid; gap: 12px; }
+.season-result-count { color: var(--muted); font-size: .74rem; }
+.season-results .season-entry { grid-template-columns: 3rem minmax(0, 1fr) max-content 1rem; }
+.season-entry-round { color: var(--muted); font-size: .72rem; white-space: nowrap; }
+.round-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.round-card { display: flex; min-width: 0; }
+.round-card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #2d3b3e;
+  border-radius: 9px;
+  padding: 14px;
+  background: #172023;
+  text-decoration: none;
+}
+a.round-card-link:hover { border-color: #518a79; background: #192825; }
+.round-card-meta { display: flex; justify-content: space-between; align-items: center; gap: .6rem; color: var(--muted); font-size: .72rem; }
+.round-label { color: var(--positive); font-weight: 600; }
+.round-card h3 { margin-top: .55rem; margin-bottom: .85rem; font-size: 1rem; line-height: 1.3; letter-spacing: -.024em; }
+.round-card-result { margin-top: auto; }
+.round-winner { display: flex; align-items: center; gap: .65rem; min-height: 46px; }
+.round-winner-number { min-width: 2.8rem; padding: .35rem; background: #233739; border-radius: 4px; color: #a7e4d3; text-align: center; font-size: .78rem; }
+.round-winner small, .round-winner strong { display: block; }
+.round-winner small { margin-bottom: .12rem; color: var(--muted); font-size: .67rem; }
+.round-winner strong { font-size: .81rem; line-height: 1.25; }
+.round-card-action { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem; border-top: 1px solid var(--border); margin-top: .65rem; padding-top: .65rem; color: var(--muted); font-size: .73rem; }
+.round-card-action strong { color: var(--positive); font-weight: 620; }
+.round-card-unavailable { background: #141a1d; border-style: dashed; }
+.round-card-unavailable .round-label { color: var(--muted); }
+.round-card-unavailable .round-card-result { padding-block: .45rem .12rem; color: var(--muted); font-size: .79rem; }
+.season-source { display: inline-block; margin-top: .55rem; color: #c4cfce; text-decoration-color: #647b7a; text-underline-offset: .2em; }
+.season-source span { color: var(--positive); }
+.season-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 26px; border-top: 1px solid var(--border); padding-top: 14px; color: var(--muted); font-size: .73rem; line-height: 1.5; }
+.season-footer a { text-decoration-color: #627376; text-underline-offset: .2em; }
+.season-footer a:hover, .season-source:hover { color: var(--text); }
+
+.context-race { text-underline-offset: .25em; }
+.season-back { display: inline-block; color: var(--muted); margin-block: 0 14px; font-size: .8rem; text-decoration: none; }
+.season-back:hover { color: var(--positive); }
+.race-overview-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 30px;
+  padding: clamp(18px, 4vw, 38px);
+  border: 1px solid #354044;
+  border-left: 3px solid var(--accent);
+  border-radius: 9px;
+  background: linear-gradient(120deg, #1d292a, #171f21 65%, #1a2a27);
+}
+.race-overview-hero > div { flex: 2 1 420px; }
+.race-overview-hero h1 { margin-top: .55rem; font-size: clamp(1.9rem, 4.1vw, 3.65rem); line-height: 1.02; letter-spacing: -.065em; }
+.race-overview-winner { display: flex; align-items: center; gap: .65rem; flex: 1 1 240px; padding: .8rem 1rem; border: 1px solid #47645d; border-radius: 6px; background: #152421; text-decoration: none; }
+.race-overview-winner:hover { background: #1d3730; }
+.race-overview-winner strong, .race-overview-winner small { display: block; }
+.race-overview-winner small { margin-bottom: .25rem; color: var(--positive); font-size: .65rem; }
+.race-winner-number { color: var(--positive); font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 600; }
+.race-overview-winner .race-entry-arrow { margin-left: auto; }
+.featured-duel {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  align-items: center;
+  gap: .52rem .9rem;
+  margin-top: 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  text-decoration: none;
+}
+.featured-duel > span:first-child { color: var(--positive); font-size: .69rem; }
+.featured-duel strong { line-height: 1.4; font-size: .87rem; }
+.featured-duel strong span { color: var(--muted); font-weight: 400; }
+.featured-duel:hover { border-color: #518a79; }
+.race-field-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; margin-bottom: 12px; }
+.field-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+.field-filter[aria-pressed="true"], .field-filter[aria-pressed="true"]:hover { border-color: #5da18d; color: var(--positive); background: #1a332d; }
+.field-search { min-height: 36px; width: min(100%, 290px); padding: .5rem .65rem; color: var(--text); background: var(--panel-deep); border: 1px solid #415056; border-radius: 6px; font-size: .83rem; }
+.race-entry-list { overflow: clip; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.race-entry-list:empty { display: none; }
+.race-entry-list li + li { border-top: 1px solid var(--border); }
+.race-entry {
+  display: grid;
+  grid-template-columns: 2.65rem 3.2rem minmax(0, 1fr) max-content 1rem;
+  align-items: center;
+  gap: .6rem;
+  padding: .72rem .85rem;
+  text-decoration: none;
+}
+.race-entry:focus-visible { outline-offset: -2px; }
+.race-entry:hover { background: #1c2b2b; }
+.field-position { color: var(--muted); font-size: .72rem; }
+.field-car-number { color: var(--positive); font-size: .81rem; }
+.field-team strong, .field-team > span { display: block; }
+.field-team strong { font-size: .89rem; }
+.field-team > span { color: var(--muted); line-height: 1.4; margin-top: .12rem; font-size: .74rem; }
+.field-category { color: var(--muted); font-size: .7rem; }
+.race-entry-arrow { color: var(--positive); }
+.hero-stats small { display: block; margin-top: .15rem; font-family: var(--mono); font-size: .65rem; }
+.picker-position { text-align: right; }
+
+@media (max-width: 890px) {
+  .round-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .season-page { padding-top: 16px; }
+  .season-hero { min-height: 480px; align-items: flex-end; }
+  .season-hero-content { padding-bottom: 38px; }
+  .season-photo { width: 100%; height: 74%; object-position: center 55%; }
+  .season-hero::after { background: linear-gradient(0deg, #121b1c 11%, #121b1cf2 39%, #121b1c30 78%, #121b1c00 100%); }
+  .season-hero h1 { font-size: clamp(3.35rem, 12vw, 5.85rem); }
+  .season-description { font-size: .87rem; }
+  .season-kicker { font-size: .68rem; }
+  .season-photo-caption { right: 14px; bottom: 9px; font-size: .58rem; }
+  .round-card-link { padding: 11px; }
+  .round-card h3 { font-size: .89rem; }
+  .round-card-meta, .round-card-action { font-size: .65rem; }
+  .round-winner { align-items: flex-start; gap: .35rem; }
+  .round-winner-number { padding-inline: .24rem; min-width: 2rem; font-size: .69rem; }
+  .round-winner strong { font-size: .75rem; }
+  .header-controls:has(.race-control) .header-season { display: none; }
+  .featured-duel { grid-template-columns: 1fr auto; }
+  .featured-duel > span:first-child { grid-column: 1 / -1; }
+  .race-entry { grid-template-columns: 2rem 2.3rem minmax(0, 1fr) .85rem; gap: .4rem; padding-inline: .61rem; }
+  .field-category { grid-column: 3; grid-row: 2; }
+  .race-entry .race-entry-arrow { grid-column: 4; grid-row: 1; }
+  .season-results .season-entry { grid-template-columns: 2.45rem minmax(0, 1fr) max-content .8rem; }
+  .season-entry-round > span { display: none; }
+}
+@media (max-width: 350px) {
+  .round-grid { grid-template-columns: 1fr; }
+}

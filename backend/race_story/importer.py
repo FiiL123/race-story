@@ -37,9 +37,11 @@ def load_event(event_id: str, root: Path = Path("data")) -> Event:
             model=row["model"],
             drivers=row["drivers"].split("|"),
             status=row["status"],
+            category=row.get("category") or race.class_name,
             position=int(row["position"]) if row["position"] else None,
+            sp9_position=int(row["sp9_position"]) if row.get("sp9_position") else None,
             completed_laps=int(row["completed_laps"]),
-            official_time_ms=duration_ms(row["official_time"]),
+            official_time_ms=duration_ms(row["official_time"]) if row["official_time"] else None,
             penalty_ms=duration_ms(row["penalty"]) if row["penalty"] else 0,
             penalty_reason=row["penalty_reason"] or None,
             clock_group=row["clock_group"] or None,
@@ -78,7 +80,10 @@ def validate_event(event: Event) -> list[str]:
     sources = {source.id: source for source in event.race.sources}
     if len(numbers) != len(event.entries):
         raise ValueError("entries.csv: duplicate car number")
-    if len(sources) != len(event.race.sources) or not {"classification", "laps", "pits"} <= sources.keys():
+    required_sources = {"classification", "laps"}
+    if any(event.pit_stops.values()):
+        required_sources.add("pits")
+    if len(sources) != len(event.race.sources) or not required_sources <= sources.keys():
         raise ValueError("manifest.json: required source references must be present and unique")
     featured = {event.race.featured_car, event.race.featured_rival}
     if len(featured) != 2 or not featured <= numbers:
@@ -86,9 +91,15 @@ def validate_event(event: Event) -> list[str]:
     if (event.laps.keys() | event.pit_stops.keys()) - numbers:
         raise ValueError("laps.csv or pit_stops.csv: unknown car number")
 
-    positions = [entry.position for entry in event.entries if entry.position is not None]
-    if sorted(positions) != list(range(1, len(positions) + 1)):
-        raise ValueError("entries.csv: class positions must be unique and consecutive")
+    positions = defaultdict(list)
+    for entry in event.entries:
+        if entry.position is not None:
+            positions[entry.category].append(entry.position)
+    if any(sorted(group) != list(range(1, len(group) + 1)) for group in positions.values()):
+        raise ValueError("entries.csv: positions must be unique and consecutive within each category")
+    sp9_positions = sorted(entry.sp9_position for entry in event.entries if entry.sp9_position is not None)
+    if sp9_positions and sp9_positions != list(range(1, sum(map(len, positions.values())) + 1)):
+        raise ValueError("entries.csv: SP9 positions must cover all classified entries")
 
     for entry in event.entries:
         laps = event.laps.get(entry.number, [])
@@ -96,6 +107,10 @@ def validate_event(event: Event) -> list[str]:
         label = f"#{entry.number}"
         if (entry.status == "classified") != (entry.position is not None):
             raise ValueError(f"{label} entries.csv: status and class position disagree")
+        if entry.status == "classified" and entry.official_time_ms is None:
+            raise ValueError(f"{label} entries.csv: classified entry has no official time")
+        if entry.status != "classified" and entry.sp9_position is not None:
+            raise ValueError(f"{label} entries.csv: unclassified entry has an SP9 position")
         lap_numbers = [lap.number for lap in laps]
         if lap_numbers != sorted(set(lap_numbers)) or any(n > entry.completed_laps for n in lap_numbers):
             raise ValueError(f"{label} laps.csv: invalid or duplicate lap number")
@@ -120,7 +135,8 @@ def validate_event(event: Event) -> list[str]:
         for lap_number in sorted(markers.keys() - matched):
             notes.append(f"{label} lap {lap_number} has no matched stop (lap report p. {markers[lap_number].page})")
 
-        difference = entry.official_time_ms - sum(lap.duration_ms for lap in laps) - entry.penalty_ms
-        if difference and not missing_laps:
-            notes.append(f"{label} official time differs from the lap sum plus penalty by {difference:+,} ms (classification and lap report)")
+        if entry.official_time_ms is not None and not missing_laps:
+            difference = entry.official_time_ms - sum(lap.duration_ms for lap in laps) - entry.penalty_ms
+            if difference:
+                notes.append(f"{label} official time differs from the lap sum plus penalty by {difference:+,} ms (classification and lap report)")
     return notes

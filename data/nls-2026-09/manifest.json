@@ -1,0 +1,49 @@
+{
+  "id": "nls-2026-09",
+  "label": "NLS 9",
+  "name": "66. ADAC ACAS Cup",
+  "venue": "Nürburgring Nordschleife",
+  "date": "2026-09-13",
+  "class_name": "SP9",
+  "revision": "nls9-official-2026-sp9-v1",
+  "featured_car": "44",
+  "featured_rival": "17",
+  "sources": [
+    {
+      "id": "classification",
+      "label": "Official classification",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Klassenergebnis_offziell.pdf",
+      "pages": "17–19"
+    },
+    {
+      "id": "overall",
+      "label": "Official overall classification",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Gesamtergebnis_offiziell.pdf",
+      "pages": ""
+    },
+    {
+      "id": "laps",
+      "label": "Lap-by-lap report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Lap_by_Lap.pdf",
+      "pages": "1–3"
+    },
+    {
+      "id": "log",
+      "label": "Lap timing CSV",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_N%C3%9CRBURGRING_LANGSTRECKEN-SERIE%24RENNEN%24RENNEN_LAPS.CSV",
+      "pages": ""
+    },
+    {
+      "id": "pits",
+      "label": "Pit stop report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Boxenstandzeiten.pdf",
+      "pages": "1–4"
+    },
+    {
+      "id": "penalties",
+      "label": "Penalty report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Strafliste.pdf",
+      "pages": ""
+    }
+  ]
+}

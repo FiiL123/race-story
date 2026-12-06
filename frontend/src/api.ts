@@ -22,17 +22,71 @@ export interface Entry {
   team: string;
   model: string;
   drivers: string[];
-  status: 'classified' | 'dnf';
+  status: 'classified' | 'dnf' | 'dnc' | 'dns' | 'dsq';
+  category: string | null;
   position: number | null;
+  sp9_position: number | null;
   completed_laps: number;
-  official_time_ms: number;
+  official_time_ms: number | null;
   penalty_ms: number;
   penalty_reason: string | null;
 }
 
 export interface RaceDetail {
-  race: Race;
+  race: Race & { sources: Source[] };
   entries: Entry[];
+}
+
+export interface LapSample {
+  lap: number;
+  time_ms: number;
+  driver: string;
+  pit_in: boolean;
+  pit_out: boolean;
+}
+
+export interface Stint {
+  start_lap: number;
+  end_lap: number;
+  driver: string;
+  driver_code: number;
+  pit_in: boolean;
+  stationary_ms: number | null;
+}
+
+export interface LeaderCheckpoint {
+  lap: number;
+  leader: string;
+  gaps_ms: Partial<Record<string, number>>;
+}
+
+export interface FieldAnalysis {
+  cars: Record<string, { laps: LapSample[]; stints: Stint[]; best_lap: LapSample | null }>;
+  gaps: Record<string, LeaderCheckpoint[]>;
+}
+
+export interface RaceSummary extends Race {
+  entry_count: number;
+  winner: Entry | null;
+}
+
+export interface SeasonRound {
+  id: string;
+  label: string;
+  name: string;
+  date: string;
+  hours: number;
+  status: 'completed' | 'cancelled' | 'abandoned';
+  source_url?: string;
+  race: RaceSummary | null;
+  entries: Pick<Entry, 'number' | 'team' | 'model' | 'drivers' | 'category'>[];
+}
+
+export interface Season {
+  year: number;
+  name: string;
+  source_url: string;
+  rounds: SeasonRound[];
 }
 
 export interface GapPoint {
@@ -113,7 +167,7 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch('/api/v1' + path, { signal });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(body?.detail ?? 'The recap could not be loaded.');
+    throw new Error(body?.detail ?? 'Race data could not be loaded.');
   }
   return response.json();
 }
@@ -122,8 +176,16 @@ export function loadRaces(signal?: AbortSignal) {
   return request<Race[]>('/races', signal);
 }
 
+export function loadSeason(year: number, signal?: AbortSignal) {
+  return request<Season>('/seasons/' + year, signal);
+}
+
 export function loadRace(id: string, signal?: AbortSignal) {
   return request<RaceDetail>('/races/' + encodeURIComponent(id), signal);
+}
+
+export function loadAnalysis(id: string, signal?: AbortSignal) {
+  return request<FieldAnalysis>('/races/' + encodeURIComponent(id) + '/analysis', signal);
 }
 
 export function loadRecap(id: string, car: string, signal?: AbortSignal) {

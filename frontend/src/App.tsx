@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
 import { type Race, type RaceDetail, type Recap, loadRace, loadRaces, loadRecap } from './api';
 import { CarPicker } from './CarPicker';
+import { eventDate } from './format';
+import { RaceOverview } from './RaceOverview';
 import { RecapPage } from './RecapPage';
+import { SeasonPage } from './SeasonPage';
 
 interface Location {
   race?: string;
+  analysis?: boolean;
   car?: string;
   rival?: string;
   from?: number;
@@ -12,7 +16,7 @@ interface Location {
 }
 
 function readLocation(): Location {
-  const match = window.location.pathname.match(/^\/races\/([a-z0-9-]+)\/cars\/([0-9]+)\/?$/);
+  const match = window.location.pathname.match(/^\/races\/([a-z0-9-]+)(?:\/(analysis)|\/cars\/([0-9]+))?\/?$/);
   const params = new URLSearchParams(window.location.search);
   const lap = (key: string) => {
     const value = Number(params.get(key));
@@ -20,7 +24,8 @@ function readLocation(): Location {
   };
   return {
     race: match?.[1],
-    car: match?.[2],
+    analysis: Boolean(match?.[2]),
+    car: match?.[3],
     rival: params.get('rival') || undefined,
     from: lap('from'),
     to: lap('to'),
@@ -42,31 +47,31 @@ type Loaded<T> = { key: string; data: T } | { key: string; error: string };
 export function App() {
   const [location, setLocation] = useState(readLocation);
   const [races, setRaces] = useState<Race[]>([]);
-  const [raceError, setRaceError] = useState('');
   const [raceResult, setRaceResult] = useState<Loaded<RaceDetail>>();
   const [recapResult, setRecapResult] = useState<Loaded<Recap>>();
-  const raceId = location.race ?? races[0]?.id;
+  const raceId = location.race;
+  const inRace = Boolean(raceId);
   const raceInfo = raceResult?.key === raceId ? raceResult : undefined;
   const raceDetail = raceInfo && 'data' in raceInfo ? raceInfo.data : undefined;
-  const car = location.car ?? raceDetail?.race.featured_car;
+  const car = location.car;
   const recapKey = raceId && car ? raceId + '/' + car : undefined;
   const recapInfo = recapResult?.key === recapKey ? recapResult : undefined;
   const recap = recapInfo && 'data' in recapInfo ? recapInfo.data : undefined;
-  const error = raceError || (raceInfo && 'error' in raceInfo && raceInfo.error)
+  const error = (raceInfo && 'error' in raceInfo && raceInfo.error)
     || (recapInfo && 'error' in recapInfo && recapInfo.error);
 
   useEffect(() => {
-    const controller = new AbortController();
-    loadRaces(controller.signal).then(setRaces).catch((error: Error) => {
-      if (!controller.signal.aborted) setRaceError(error.message);
-    });
     const restore = () => setLocation(readLocation());
     window.addEventListener('popstate', restore);
-    return () => {
-      controller.abort();
-      window.removeEventListener('popstate', restore);
-    };
+    return () => window.removeEventListener('popstate', restore);
   }, []);
+
+  useEffect(() => {
+    if (!inRace) return;
+    const controller = new AbortController();
+    loadRaces(controller.signal).then(setRaces).catch(() => {});
+    return () => controller.abort();
+  }, [inRace]);
 
   useEffect(() => {
     if (!raceId) return;
@@ -93,8 +98,9 @@ export function App() {
   useEffect(() => {
     document.title = recap && raceDetail
       ? '#' + recap.car.number + ' ' + recap.car.team + ' · ' + raceDetail.race.label + ' | Race Story'
-      : 'Race Story';
-  }, [recap, raceDetail]);
+      : raceDetail ? raceDetail.race.label + (location.analysis ? ' · Race analysis' : ' · SP9 field') + ' | Race Story'
+      : raceId ? 'Race Story' : 'NLS 2026 Season | Race Story';
+  }, [recap, raceDetail, raceId, location.analysis]);
 
   function navigate(url: string) {
     const current = window.location.pathname + window.location.search;
@@ -103,13 +109,9 @@ export function App() {
     setLocation(readLocation());
   }
 
-  const date = raceDetail && new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(raceDetail.race.date));
-
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to race recap</a>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
         <div className="site-header-inner">
           <a className="brand" href="/" aria-label="Race Story home">
@@ -117,7 +119,8 @@ export function App() {
             <span>Race<span className="brand-accent">Story</span></span>
           </a>
           <div className="header-controls">
-            {races.length > 0 && (
+            <a className="header-sources header-season" href={raceId ? '/' : '#season-calendar'}>2026 Season</a>
+            {raceId && races.length > 0 && (
               <label className="race-control control">
                 <span className="race-control-label">Race</span>
                 <select
@@ -125,7 +128,7 @@ export function App() {
                   value={races.some((race) => race.id === raceId) ? raceId : ''}
                   onChange={(event) => {
                     const chosen = races.find((race) => race.id === event.target.value);
-                    if (chosen) navigate(recapUrl(chosen.id, chosen.featured_car));
+                    if (chosen) navigate('/races/' + chosen.id + (location.analysis ? '/analysis' : ''));
                   }}
                 >
                   {!races.some((race) => race.id === raceId) && <option value="" disabled>Choose race</option>}
@@ -139,20 +142,22 @@ export function App() {
           </div>
         </div>
       </header>
-      <main id="main-content" className="page">
+      <main id="main-content" className={raceId ? 'page' : 'page season-page'}>
         {raceDetail && car && (
           <div className="event-context">
-            <p><span className="event-pip" aria-hidden="true" />{raceDetail.race.label} <span className="context-divider">/</span> {raceDetail.race.venue} <span className="context-divider">/</span> {date}</p>
+            <p><span className="event-pip" aria-hidden="true" /><a className="context-race" href={'/races/' + raceDetail.race.id}>{raceDetail.race.label} field</a> <span className="context-divider">/</span> {raceDetail.race.venue} <span className="context-divider">/</span> {eventDate(raceDetail.race.date, true)}</p>
             <CarPicker entries={raceDetail.entries} selected={car}
               onSelect={(number) => navigate(recapUrl(raceDetail.race.id, number))} />
           </div>
         )}
-        {error ? (
+        {!raceId ? <SeasonPage /> : error ? (
           <section className="status-panel" role="alert">
-            <h1>Recap unavailable</h1>
+            <h1>Race unavailable</h1>
             <p>{error}</p>
-            <a href="/">Open the featured recap</a>
+            <a href="/">Back to season</a>
           </section>
+        ) : raceDetail && !car ? (
+          <RaceOverview key={raceDetail.race.id} detail={raceDetail} showAnalysis={location.analysis} />
         ) : !recap || !raceDetail ? (
           <p className="status-panel" role="status">Loading race recap…</p>
         ) : (

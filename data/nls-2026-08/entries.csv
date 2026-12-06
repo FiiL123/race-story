@@ -1,9 +1,23 @@
-number,team,model,drivers,status,position,completed_laps,official_time,penalty,penalty_reason,clock_group
-48,48 LOSCH Motorsport by BLACK FALCON,Porsche 911 GT3 R EVO,Patrick Assenheimer|Tobias Müller|Dylan Pereira,classified,1,27,4:06:05.735,,,1
-35,Walkenhorst Motorsport,Aston Martin Vantage GT3 EVO,Christian Krognes|Nico Fetzer|Mateo Villagomez,classified,2,27,4:06:44.424,,,1
-22,Car Collection Motorsport,Audi R8 LMS GT3 EVO II,Florian Spengler|Simon Hantke|Christer Jöns,classified,3,27,4:09:13.592,,,1
-32,Toyo Tires with Ring Racing,Mercedes-AMG GT3,Yuichi Nakayama|Andreas Gülden|Tim Sandtler|Giuliano Alesi,classified,4,27,4:09:47.126,,,1
-123,Mühlner Motorsport,Porsche 911 GT3 R EVO,Martin Rump|Ben Bünnagel|Noah Nagelsdiek,classified,5,27,4:10:18.047,,,1
-23,Gamota Racing,BMW M4 GT3 EVO,Antal Zsigo|Moritz Kranz|David Jahn,classified,6,27,4:10:44.735,1:31.000,speeding in a Code 60 zone,1
-14,Team-RaceIng,Audi R8 LMS GT3 EVO II,Leonidas Karavasili|Samuel Harrison|Miika Panu,classified,7,25,4:07:53.875,,,1
-37,PROsport racing,Aston Martin Vantage GT3,Guido Dumarey|Maxime Dumarey|Adam Christodoulou,dnf,,4,36:58.517,,,1
+number,team,model,drivers,status,position,category,sp9_position,completed_laps,official_time,penalty,penalty_reason,clock_group
+77,Schubert Motorsport,BMW M4 GT3 EVO,Jens Klingmann|Jordan Pepper|Ugo de Wilde,classified,1,SP9 Pro,1,27,4:04:36.995,,,1
+44,Falken Motorsports,Porsche 911 GT3 R,Tim Heinemann|Morris Schuring,classified,2,SP9 Pro,2,27,4:04:37.303,,,1
+80,Mercedes-AMG Team Ravenol,Mercedes-AMG GT3,Fabian Schiller|Jay Mo Härtling,classified,3,SP9 Pro,3,27,4:05:48.504,,,1
+17,Dunlop Motorsport,Porsche 911 GT3 R,Nico Menzel|Flynt Schuring,classified,4,SP9 Pro,4,27,4:06:05.206,,,1
+48,48 LOSCH Motorsport by BLACK FALCON,Porsche 911 GT3 R EVO,Patrick Assenheimer|Tobias Müller|Dylan Pereira,classified,1,SP9 Pro-Am,5,27,4:06:05.735,,,1
+35,Walkenhorst Motorsport,Aston Martin Vantage GT3 EVO,Christian Krognes|Nico Fetzer|Mateo Villagomez,classified,2,SP9 Pro-Am,6,27,4:06:44.424,,,1
+22,Car Collection Motorsport,Audi R8 LMS GT3 EVO II,Florian Spengler|Simon Hantke|Christer Jöns,classified,3,SP9 Pro-Am,7,27,4:09:13.592,,,1
+32,Toyo Tires with Ring Racing,Mercedes-AMG GT3,Yuichi Nakayama|Andreas Gülden|Tim Sandtler|Giuliano Alesi,classified,4,SP9 Pro-Am,8,27,4:09:47.126,,,1
+123,Mühlner Motorsport,Porsche 911 GT3 R EVO,Martin Rump|Ben Bünnagel|Noah Nagelsdiek,classified,5,SP9 Pro-Am,9,27,4:10:18.047,,,1
+5,BLACK FALCON Team EAE,Porsche 911 GT3 R,Daan Arrow|Mustafa Mehmet Kaya|Mike Stursberg,classified,1,SP9 Am,10,27,4:10:30.793,,,1
+23,Gamota Racing,BMW M4 GT3 EVO,Antal Zsigo|Moritz Kranz|David Jahn,classified,6,SP9 Pro-Am,11,27,4:10:44.735,1:31.000,speeding in a Code 60 zone,1
+2,Team Joos Sportwagentechnik,Porsche 911 GT3 R,Michael Joos|Fidel Leib|Marco Lamsouguer,classified,2,SP9 Am,12,26,4:05:15.301,,,1
+47,KCMG,Mercedes-AMG GT3,Naoya Gamou|Kamui Kobayashi,classified,5,SP9 Pro,13,26,4:06:39.639,,,1
+33,KKraemer Racing,Audi R8 GT3 EVO II,Karsten Krämer|Michele di Martino|Peter Sander|Leo Messenger,classified,3,SP9 Am,14,26,4:07:31.252,,,1
+50,équipe vitesse,Audi R8 LMS GT3 EVO II,Michael Heimrich|Lorenzo Rocco|Aris Balanian|Arno Klasen,classified,4,SP9 Am,15,26,4:10:44.372,,,1
+14,Team-RaceIng,Audi R8 LMS GT3 EVO II,Leonidas Karavasili|Samuel Harrison|Miika Panu,classified,7,SP9 Pro-Am,16,25,4:07:53.875,,,1
+6,Pierre Lemmerz,Audi R8 LMS GT3 EVO,Pierre Lemmerz|Lutz Obermann,dnf,,SP9 Am,,5,45:48.752,,,1
+8,JUTA Racing,Audi R8 LMS GT3 EVO II,Alexey Veremenko|SELV,dnf,,SP9 Am,,7,58:06.368,,,1
+37,PROsport racing,Aston Martin Vantage GT3,Guido Dumarey|Maxime Dumarey|Adam Christodoulou,dnf,,SP9 Pro-Am,,4,36:58.517,,,12:01:53.431
+54,Dinamic GT,Porsche 911 GT3 R,Loek Hartog|Michael Klitgaard Christensen,dnf,,SP9 Pro,,26,3:58:35.901,,,1
+64,Haupt Racing Team,Ford Mustang GT3,Vincent Kolb|Frank Stippler,dnf,,SP9 Pro,,6,51:56.493,,,1
+786,Renazzo Motorsport,Lamborghini Huracan GT3 EVO II,Sak Nana|Thomas Kiefer|Dieter Schmidtmann,dnf,,SP9 Am,,11,1:37:16.214,,,1

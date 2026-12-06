@@ -1,0 +1,20 @@
+number,team,model,drivers,status,position,category,sp9_position,completed_laps,official_time,penalty,penalty_reason,clock_group
+17,Dunlop Motorsport,Porsche 911 GT3 R,Nico Menzel|Sven Müller,classified,1,SP9 Pro,1,27,4:00:37.071,,,1
+44,Falken Motorsports,Porsche 911 GT3 R,Tim Heinemann|Sven Müller,classified,2,SP9 Pro,2,27,4:01:14.762,,,1
+77,Schubert Motorsport,BMW M4 GT3 EVO,Jordan Pepper|Tim Tramnitz,classified,3,SP9 Pro,3,27,4:02:08.253,,,1
+48,48 LOSCH Motorsport by BLACK FALCON,Porsche 911 GT3 R EVO,Patrick Assenheimer|Tobias Müller|Dylan Pereira,classified,1,SP9 Pro-Am,4,27,4:02:48.361,,,1
+23,Gamota Racing,BMW M4 GT3 EVO,Antal Zsigo|Moritz Kranz|David Jahn,classified,2,SP9 Pro-Am,5,27,4:03:28.327,,,1
+26,PROsport racing,Mercedes-AMG GT3,Adam Christodoulou|Steven Palette|Marek Böckmann,classified,3,SP9 Pro-Am,6,27,4:04:32.082,,,1
+2,Team Joos Sportwagentechnik,Porsche 911 GT3 R,Michael Joos|Fidel Leib|Christopher Brück,classified,4,SP9 Pro-Am,7,27,4:07:52.508,,,1
+64,Haupt Racing Team,Ford Mustang GT3,Vincent Kolb|Frank Stippler,classified,4,SP9 Pro,8,27,4:07:53.137,,,1
+8,JUTA Racing,Audi R8 LMS GT3 EVO II,Alexey Veremenko|SELV,classified,1,SP9 Am,9,27,4:08:19.036,,,1
+36,Gamota Racing,BMW M4 GT3 EVO,Antal Zsigo|Csaba Walter|Dennis Fetzer,classified,2,SP9 Am,10,27,4:08:24.806,,,1
+30,Hankook Competition,Porsche 911 GT3 R,Jongkyum Kim|Recardo|Steven,classified,5,SP9 Pro-Am,11,26,4:02:09.263,,,1
+33,KKraemer Racing,Audi R8 GT3 EVO II,Peter Sander|Karsten Krämer|Michele di Martino,classified,3,SP9 Am,12,26,4:04:04.754,1:00.000,starting from the pit lane,1
+50,équipe vitesse,Audi R8 LMS GT3 EVO II,Michael Heimrich|Arno Klasen,classified,4,SP9 Am,13,26,4:05:19.850,,,1
+7,Konrad Motorsport,Lamborghini Huracan GT3 Evo I,Pavel Lefterov|Dimitar Balev|Aleks Stefanov|Daniel Weston,dsq,,SP9 Pro-Am,,12,2:11:21.703,,,1
+21,SR Motorsport by Schnitzelalm,Mercedes-AMG GT3,Jay Mo Härtling|Jannes Fittje|Tim Neuser,dnf,,SP9 Pro-Am,,13,2:00:06.505,,,1
+32,Toyo Tires with Ring Racing,Mercedes-AMG GT3,Yuichi Nakayama|Andreas Gülden|Tim Sandtler,dnf,,SP9 Pro-Am,,18,2:52:26.224,,,1
+35,Walkenhorst Motorsport,Aston Martin Vantage GT3 EVO,Christian Krognes|Mateo Villagomez,dnf,,SP9 Pro,,2,28:19.517,,,1
+37,PROsport racing,Aston Martin Vantage GT3,Guido Dumarey|Maxime Dumarey|Hugo Sasse,dnf,,SP9 Am,,25,3:57:03.209,,,1
+786,Renazzo Motorsport,Lamborghini Huracan GT3 EVO II,Sak Nana,dnf,,SP9 Am,,17,2:43:37.317,,,1

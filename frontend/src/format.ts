@@ -26,5 +26,19 @@ export function lapRange(from: number, to: number): string {
   return from === to ? 'Lap ' + from : 'Laps ' + from + '–' + to;
 }
 export function position(entry: Entry): string {
-  return entry.position === null ? 'DNF' : 'P' + entry.position;
+  return entry.position == null ? entry.status.toUpperCase() : 'P' + entry.position;
+}
+
+export function sp9Position(entry: Entry): string {
+  return entry.sp9_position == null ? position(entry) : 'P' + entry.sp9_position;
+}
+
+export function duelPosition(entry: Entry, other: Entry): string {
+  return entry.category === other.category ? position(entry) : sp9Position(entry);
+}
+
+export function eventDate(date: string, year = false): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', year: year ? 'numeric' : undefined, timeZone: 'UTC',
+  }).format(new Date(date));
 }

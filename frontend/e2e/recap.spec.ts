@@ -4,7 +4,7 @@ test('featured recap reconciles the finish and shares an exact pit cycle', async
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/races/nls-2026-08/cars/23');
   await expect(page.getByRole('heading', { name: 'Gamota Racing' })).toBeVisible();
   const finish = page.getByRole('region', { name: 'Finish reversal' });
   await expect(finish).toContainText('64.312s ahead');
@@ -44,13 +44,13 @@ test('featured recap reconciles the finish and shares an exact pit cycle', async
 });
 
 test('keyboard search finds numbered cars, drivers and accented teams', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/races/nls-2026-08/cars/23');
   const choose = page.getByRole('button', { name: 'Choose car' });
   await choose.focus();
   await choose.press('Enter');
   const search = page.getByRole('searchbox', { name: 'Find a car' });
   await expect(search).toBeFocused();
-  await expect(page.locator('.picker-option')).toHaveCount(8);
+  await expect(page.locator('.picker-option')).toHaveCount(22);
   for (const query of ['#23', 'Gamota', 'Zsigo']) {
     await search.fill(query);
     await expect(page.locator('.picker-option').filter({ hasText: 'Gamota Racing' })).toBeVisible();
@@ -63,7 +63,7 @@ test('keyboard search finds numbered cars, drivers and accented teams', async ({
   await expect(choose).toHaveAttribute('aria-expanded', 'false');
 
   await choose.click();
-  await search.fill('37');
+  await search.fill('#37 PROsport');
   await search.press('Enter');
   await expect(page.getByRole('heading', { name: 'PROsport racing' })).toBeVisible();
   await expect(page.locator('.hero-stats')).toContainText('DNF');
@@ -74,6 +74,91 @@ test('keyboard search finds numbered cars, drivers and accented teams', async ({
   await expect(page.getByText('2 laps down')).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'PROsport racing' })).toBeVisible();
+});
+
+test('season calendar opens a race, filters the SP9 field, and finds a car recap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: '2026 Season' })).toBeVisible();
+  await expect(page.locator('.round-card')).toHaveCount(10);
+  await expect(page.locator('a.round-card-link')).toHaveCount(8);
+  await expect(page.getByText('Cancelled before the start')).toBeVisible();
+  await expect(page.getByText('Abandoned · No official result')).toBeVisible();
+  await page.getByRole('link', { name: /NLS 2 .*Barbarossapreis/ }).click();
+  await expect(page).toHaveURL('/races/nls-2026-02');
+  await expect(page.getByRole('heading', { name: 'SP9 field' })).toBeVisible();
+  await expect(page.locator('.race-entry')).toHaveCount(26);
+  await page.getByRole('button', { name: 'SP9 Pro', exact: true }).click();
+  await expect(page.locator('.race-entry')).toHaveCount(15);
+  await page.getByRole('searchbox', { name: 'Find a team, car, or driver' }).fill('Verstappen');
+  await expect(page.locator('.race-entry')).toHaveCount(1);
+  await page.getByRole('link', { name: /DSQ.*Verstappen Racing/ }).click();
+  await expect(page).toHaveURL('/races/nls-2026-02/cars/3');
+  await expect(page.getByRole('heading', { name: 'Mercedes-AMG Team Verstappen Racing' })).toBeVisible();
+  await expect(page.locator('.gap-chart canvas')).toBeVisible();
+  await page.getByRole('combobox', { name: 'Race', exact: true }).selectOption('nls-2026-10');
+  await expect(page).toHaveURL('/races/nls-2026-10');
+  await expect(page.getByRole('heading', { name: '2. NLS Sportwarte-Trophy' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('homepage search finds races and car recaps across the season', async ({ page }) => {
+  await page.goto('/');
+  const search = page.getByRole('searchbox', { name: 'Search the season' });
+  const cars = page.getByRole('list', { name: 'Matching car recaps' });
+
+  await search.fill('NLS8');
+  await expect(page.locator('.round-card')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /NLS 8.*Reinoldus/ })).toHaveAttribute('href', '/races/nls-2026-08');
+
+  await search.fill('#23');
+  await expect(cars.getByRole('link')).toHaveCount(8);
+  await expect(cars).not.toContainText('#123');
+
+  await search.fill('Muhlner');
+  await expect(cars.getByRole('link')).toHaveCount(4);
+  await search.fill('Antal Zsigo');
+  await expect(cars.getByRole('link', { name: /#23 Gamota Racing.*NLS 8/ })).toBeVisible();
+  await cars.getByRole('link', { name: /#23 Gamota Racing.*NLS 8/ }).click();
+  await expect(page).toHaveURL('/races/nls-2026-08/cars/23');
+  await page.goBack();
+  await expect(search).toHaveValue('Antal Zsigo');
+
+  await search.fill('no matching entrant');
+  await expect(page.getByRole('status')).toContainText('No races or entries match');
+  await search.clear();
+  await expect(page.locator('.round-card')).toHaveCount(10);
+});
+
+test('race analysis filters the field and connects stint selection to lap pace', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/races/nls-2026-08');
+  await page.getByRole('link', { name: 'Race analysis', exact: true }).click();
+  await expect(page).toHaveURL('/races/nls-2026-08/analysis');
+  await expect(page.locator('.race-lap-plot-gap canvas')).toBeVisible();
+  await page.getByRole('button', { name: 'SP9 Pro-Am', exact: true }).click();
+  const slider = page.getByRole('slider', { name: 'Leader chart lap' });
+  const snapshot = page.getByLabel('Gaps at selected lap');
+  await expect(snapshot).toContainText('#23 Gamota Racing');
+  await slider.press('End');
+  await expect(snapshot).toContainText('#48 48 LOSCH Motorsport');
+  await page.getByText('Cars on chart').click();
+  await page.getByRole('checkbox', { name: '#23', exact: true }).check();
+  await expect(snapshot).toContainText('+188.000s');
+  const stint = page.getByRole('button', { name: '#23 Antal Zsigo · Laps 16–19' });
+  await stint.click();
+  await expect(stint).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('combobox', { name: 'Lap pace car' })).toHaveValue('23');
+  await expect(page.getByRole('region', { name: 'Lap pace', exact: true })).toContainText('3:14.197 stationary');
+  await expect(page.locator('.race-lap-plot-pace canvas')).toBeVisible();
+  const row = page.getByRole('row').filter({ has: page.getByRole('link', { name: '#23 Gamota Racing' }) });
+  await expect(row).toContainText('P6');
+  await expect(row).toContainText('279.000s');
+  await expect(row).toContainText('91s penalty included');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  expect(errors).toEqual([]);
 });
 
 test('a fight card keeps the full duel visible and highlights its span on phones', async ({ page }) => {

@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from race_story.analysis import build_gap_series, find_moments, lap_totals, rank_rivals, score_fight, summarize_finish
+from race_story.field import build_field_analysis
 from race_story.importer import validate_event
 from race_story.models import Entry, Event
 
@@ -25,7 +26,7 @@ def build_recap(event: Event, selected: Entry) -> dict:
         finish = summarize_finish(selected, rival, laps, rival_laps)
         moments = find_moments(points, stops + rival_stops)
         fight = score_fight(rival, points, finish, stops + rival_stops)
-        if fight:
+        if fight and selected.category == rival.category:
             fights.append(fight)
         comparisons[rival.number] = {
             "points": [asdict(point) for point in points],
@@ -53,6 +54,7 @@ def write_event_bundle(event: Event, out: Path) -> Path:
         "schema_version": SCHEMA_VERSION,
         "race": event.race.model_dump(mode="json"),
         "entries": [entry.model_dump(mode="json") for entry in event.entries],
+        "analysis": build_field_analysis(event),
         "recaps": {entry.number: build_recap(event, entry) for entry in event.entries},
     }
     out.mkdir(parents=True, exist_ok=True)

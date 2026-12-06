@@ -127,7 +127,11 @@ def summarize_finish(
         and selected.completed_laps == rival.completed_laps
     )
     shared_clock = selected.clock_group is not None and selected.clock_group == rival.clock_group
-    official_gap = rival.official_time_ms - selected.official_time_ms if same_classified_distance else None
+    official_gap = (
+        rival.official_time_ms - selected.official_time_ms
+        if same_classified_distance and selected.official_time_ms is not None and rival.official_time_ms is not None
+        else None
+    )
     raw_gap = (
         b - a
         if same_classified_distance and shared_clock and selected_reconciles and rival_reconciles

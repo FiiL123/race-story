@@ -38,7 +38,7 @@ def test_different_distance_and_unreconciled_comparisons():
     assert comparisons["32"]["finish"]["official_gap_ms"] == -57_609
     assert comparisons["32"]["finish"]["raw_gap_ms"] == 33_391
     assert comparisons["32"]["finish"]["penalty_reversal"]
-    assert not build_recap(event, event.entries[-1])["fights"]
+    assert not build_recap(event, next(entry for entry in event.entries if entry.number == "37"))["fights"]
 
     car_32 = next(entry for entry in event.entries if entry.number == "32")
     inconsistent = car_32.model_copy(update={"official_time_ms": car_32.official_time_ms + 500})

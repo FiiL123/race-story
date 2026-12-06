@@ -1,0 +1,49 @@
+{
+  "id": "nls-2026-10",
+  "label": "NLS 10",
+  "name": "2. NLS Sportwarte-Trophy",
+  "venue": "Nürburgring Nordschleife",
+  "date": "2026-10-10",
+  "class_name": "SP9",
+  "revision": "nls10-official-2026-sp9-v1",
+  "featured_car": "17",
+  "featured_rival": "44",
+  "sources": [
+    {
+      "id": "classification",
+      "label": "Official classification",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-10-10/NLS10_Rennen_Klassenergebnis_Offiziell_NEU.pdf",
+      "pages": "18–21"
+    },
+    {
+      "id": "overall",
+      "label": "Official overall classification",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-10-10/NLS10_Rennen_Gesamtergebnis_offiziell_NEU.pdf",
+      "pages": ""
+    },
+    {
+      "id": "laps",
+      "label": "Lap-by-lap report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-10-10/NLS10_Rennen_Lap_by_Lap.pdf",
+      "pages": "1–8"
+    },
+    {
+      "id": "log",
+      "label": "Lap timing CSV",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-10-10/NLS10_N%C3%9CRBURGRING_LANGSTRECKEN-SERIE%24RENNEN%24RENNEN_LAPS.CSV",
+      "pages": ""
+    },
+    {
+      "id": "pits",
+      "label": "Pit stop report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-10-10/NLS10_Rennen_Boxenstopps.pdf",
+      "pages": "1–9"
+    },
+    {
+      "id": "penalties",
+      "label": "Penalty report",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-10-10/NLS10_Rennen_Strafliste_Offiziell_NEU.pdf",
+      "pages": ""
+    }
+  ]
+}

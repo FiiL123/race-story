@@ -1,0 +1,33 @@
+{
+  "year": 2026,
+  "name": "Nürburgring Langstrecken-Serie",
+  "source_url": "https://www.nuerburgring-langstrecken-serie.de/language/de/termine-adac-ravenol-nuerburgring-langstrecken-serie-2026/",
+  "rounds": [
+    {
+      "id": "nls-2026-01",
+      "label": "NLS 1",
+      "name": "71. ADAC Westfalenfahrt",
+      "date": "2026-03-14",
+      "hours": 4,
+      "status": "cancelled",
+      "source_url": "https://www.nuerburgring-langstrecken-serie.de/language/en/2026/03/14/opening-race-cancelled-for-safety-reasons/"
+    },
+    { "id": "nls-2026-02", "label": "NLS 2", "name": "58. ADAC Barbarossapreis", "date": "2026-03-21", "hours": 4, "status": "completed" },
+    { "id": "nls-2026-03", "label": "NLS 3", "name": "57. Adenauer ADAC Rundstrecken-Trophy", "date": "2026-04-11", "hours": 4, "status": "completed" },
+    {
+      "id": "nls-2026-04",
+      "label": "NLS 4",
+      "name": "ADAC 24h Nürburgring Qualifiers · Race 1",
+      "date": "2026-04-18",
+      "hours": 4,
+      "status": "abandoned",
+      "source_url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/38_07dacaa78915ba9ded1cdeae8e8814.pdf"
+    },
+    { "id": "nls-2026-05", "label": "NLS 5", "name": "ADAC 24h Nürburgring Qualifiers · Race 2", "date": "2026-04-19", "hours": 4, "status": "completed" },
+    { "id": "nls-2026-06", "label": "NLS 6", "name": "1. ADAC Eifel Trophy", "date": "2026-06-20", "hours": 4, "status": "completed" },
+    { "id": "nls-2026-07", "label": "NLS 7", "name": "KW 6h ADAC Ruhr-Pokal-Rennen", "date": "2026-08-01", "hours": 6, "status": "completed" },
+    { "id": "nls-2026-08", "label": "NLS 8", "name": "65. ADAC Reinoldus-Langstreckenrennen", "date": "2026-09-12", "hours": 4, "status": "completed" },
+    { "id": "nls-2026-09", "label": "NLS 9", "name": "66. ADAC ACAS Cup", "date": "2026-09-13", "hours": 4, "status": "completed" },
+    { "id": "nls-2026-10", "label": "NLS 10", "name": "2. NLS Sportwarte-Trophy", "date": "2026-10-10", "hours": 4, "status": "completed" }
+  ]
+}
