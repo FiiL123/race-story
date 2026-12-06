@@ -1,0 +1,18 @@
+{
+  "id": "nls-2026-08",
+  "label": "NLS 8",
+  "name": "65th ADAC Reinoldus-Langstreckenrennen",
+  "venue": "Nürburgring Nordschleife",
+  "date": "2026-09-12",
+  "class_name": "SP9 Pro-Am",
+  "revision": "nls8-official-2026-09-13-v1",
+  "featured_car": "23",
+  "featured_rival": "123",
+  "sources": [
+    {"id": "classification", "label": "Official classification", "url": "https://teilnehmer.vln.de/download.php?file=onb%2F2026-09-12%2FNLS8_Rennen_Klassenergebnis_offiziell.pdf#page=21", "pages": "21–22"},
+    {"id": "laps", "label": "Corrected lap timing", "url": "https://teilnehmer.vln.de/download.php?file=onb%2F2026-09-12%2FNLS8_Rennen_Lap_by_Lap_NEU.pdf", "pages": "1–2, 4"},
+    {"id": "pits", "label": "Pit stop report", "url": "https://teilnehmer.vln.de/download.php?file=onb%2F2026-09-12%2FNLS8_Rennen_Boxenstopps.pdf", "pages": "1–4"},
+    {"id": "penalties", "label": "Penalty report", "url": "https://teilnehmer.vln.de/download.php?file=onb%2F2026-09-12%2FNLS8_Rennen_Strafliste.pdf", "pages": "1"},
+    {"id": "grid", "label": "Start group 1", "url": "https://teilnehmer.vln.de/download.php?file=onb%2F2026-09-12%2FNLS8_Startaufstellung_Startgruppe_1.pdf", "pages": "2–3"}
+  ]
+}

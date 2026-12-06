@@ -1,0 +1,61 @@
+from datetime import date, time
+from typing import Literal
+
+from pydantic import BaseModel, Field, HttpUrl, PositiveInt
+
+
+class SourceRef(BaseModel):
+    id: str
+    label: str
+    url: HttpUrl
+    pages: str
+
+
+class Race(BaseModel):
+    id: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    label: str
+    name: str
+    venue: str
+    date: date
+    class_name: str
+    revision: str
+    featured_car: str
+    featured_rival: str
+    sources: list[SourceRef]
+
+
+class Entry(BaseModel):
+    number: str = Field(pattern=r"^[0-9]+$")
+    team: str
+    model: str
+    drivers: list[str] = Field(min_length=1)
+    status: Literal["classified", "dnf"]
+    position: PositiveInt | None
+    completed_laps: int = Field(ge=0)
+    official_time_ms: PositiveInt
+    penalty_ms: int = Field(ge=0)
+    penalty_reason: str | None
+    clock_group: str | None
+
+
+class Lap(BaseModel):
+    number: PositiveInt
+    duration_ms: PositiveInt
+    driver_code: PositiveInt
+    pit: bool
+    page: PositiveInt
+
+
+class PitStop(BaseModel):
+    stop: PositiveInt
+    clock: time
+    duration_ms: PositiveInt
+    lap: PositiveInt | None
+    page: PositiveInt
+
+
+class Event(BaseModel):
+    race: Race
+    entries: list[Entry]
+    laps: dict[str, list[Lap]]
+    pit_stops: dict[str, list[PitStop]]
