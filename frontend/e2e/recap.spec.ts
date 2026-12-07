@@ -245,3 +245,103 @@ test('duel replay follows the selected laps and reveals the penalty at the finis
   await expect(activity.getByRole('button', { name: '#123 Pit-in · Lap 20', exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('24h recap track map shows sector pace and follows the replay', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/races/n24-2026/cars/80?rival=54&from=1&to=2');
+  const map = page.getByRole('region', { name: 'Track map' });
+  await expect(map.getByRole('img')).toBeVisible();
+
+  const mapLap = map.getByRole('slider', { name: 'Track map lap' });
+  await mapLap.press('End');
+  await map.getByRole('button', { name: /Sector 2, #80 faster/ }).press('Enter');
+  await expect(map).toContainText('Lap 2 · #80 faster by 1.111s');
+  await expect(map).toContainText('0.997s ahead');
+
+  await page.getByRole('button', { name: 'Replay duel' }).click();
+  await expect(mapLap).toBeDisabled();
+  await expect(mapLap).toHaveValue('2');
+  await expect(map).toContainText('Following replay');
+
+  await expect(map.getByRole('button', { name: 'Pass hotspots' })).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('24h race analysis has field hotspots and theoretical laps for every entry', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/races/n24-2026/analysis');
+  const map = page.getByRole('region', { name: 'Pass hotspots' });
+  await expect(map.getByRole('img')).toBeVisible();
+  await map.getByLabel('Car', { exact: true }).selectOption('80');
+  await map.getByLabel('From lap').fill('2');
+  await map.getByLabel('To lap').fill('2');
+  await map.getByRole('button', { name: 'Sector 2, 1 order change' }).click();
+  const moves = map.getByRole('region', { name: 'Sector order changes' });
+  await expect(moves).toContainText('#80 moved ahead of #54');
+  await expect(moves).toContainText('0.114s behind → 0.997s ahead');
+  await map.getByLabel('From lap').fill('3');
+  await expect(map.getByText('Choose an ordered lap range', { exact: false })).toBeVisible();
+
+  const classification = page.getByRole('region', { name: 'Race classification table' });
+  await expect(classification.getByRole('columnheader', { name: 'Theoretical best lap' })).toBeVisible();
+  const times = classification.locator('tbody tr td:last-child');
+  await expect(times).toHaveCount(41);
+  await expect(times.filter({ hasText: /^[0-9]:[0-9]{2}\.[0-9]{3}$/ })).toHaveCount(41);
+
+  const pace = page.getByRole('region', { name: 'Lap pace', exact: true });
+  await pace.getByLabel('Lap pace car').selectOption('80');
+  await pace.getByText('Theoretical best lap').click();
+  await expect(pace).toContainText('8:07.315');
+  await expect(pace).toContainText('0:39.836 · Lap 105');
+
+  await map.getByRole('button', { name: 'Best sectors', exact: true }).click();
+  const records = page.getByRole('region', { name: 'Best sectors' });
+  const mapCar = records.getByRole('combobox', { name: 'Theoretical lap car' });
+  await expect(mapCar).toHaveValue('80');
+  const fieldBest = records.locator('.track-theoretical div').filter({ hasText: 'Field theoretical best' });
+  await expect(fieldBest).toContainText('8:04.051');
+  await records.getByRole('button', { name: 'Sector 1, #84 fastest · 0:39.522' }).click();
+  await expect(records).toContainText('#84 Red Bull Team ABT');
+  await expect(records).toContainText('0:39.522 · Lap 69');
+  await expect(records).toContainText('0:39.836 · Lap 105');
+  await expect(records).toContainText('+0.314s to fastest');
+  await mapCar.selectOption('54');
+  await expect(pace.getByLabel('Lap pace car')).toHaveValue('54');
+  await expect(records).toContainText('0:40.255 · Lap 68');
+  await expect(fieldBest).toContainText('8:04.051');
+
+  await page.getByRole('group', { name: 'Analysis class' }).getByRole('button', { name: 'SP9 Pro-Am', exact: true }).click();
+  await expect(records.getByRole('button', { name: 'Sector 1, #86 fastest · 0:40.135' })).toBeVisible();
+  await expect(fieldBest).toContainText('8:10.639');
+  await expect(mapCar.locator('option[value="80"]')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('NLS uses the official five splits and the Qualifier uses the nine-sector layout', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/races/nls-2026-08/cars/23?rival=123&from=2&to=2');
+  const duel = page.getByRole('region', { name: 'Track map' });
+  await expect(duel.getByRole('img', { name: 'Nürburgring NLS circuit showing 5 timed sectors' })).toBeVisible();
+  await expect(duel).toContainText('Approximate sector boundaries');
+  await duel.getByRole('button', { name: 'Sector 2, #23 faster by 0.812s' }).click();
+  await expect(duel).toContainText('1:03.165');
+  await expect(duel).toContainText('1:03.977');
+
+  await page.goto('/races/nls-2026-08/analysis');
+  const hotspots = page.getByRole('region', { name: 'Pass hotspots' });
+  await hotspots.getByLabel('Car', { exact: true }).selectOption('23');
+  await hotspots.getByLabel('From lap').fill('3');
+  await hotspots.getByLabel('To lap').fill('3');
+  await hotspots.getByRole('button', { name: 'Sector 5, 1 order change' }).click();
+  await expect(hotspots).toContainText('#23 moved ahead of #77');
+  await hotspots.getByRole('button', { name: 'Best sectors' }).click();
+  const best = page.getByRole('region', { name: 'Best sectors' });
+  await expect(best.locator('.track-theoretical')).toContainText('7:53.403');
+  await expect(page.getByRole('region', { name: 'Race classification table' }).getByRole('row', { name: /Gamota Racing/ })).toContainText('7:56.876');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+  await page.goto('/races/nls-2026-05/analysis');
+  const qualifier = page.getByRole('region', { name: 'Pass hotspots' });
+  await expect(qualifier.getByRole('img', { name: 'Nürburgring 24h circuit showing 9 timed sectors' })).toBeVisible();
+  await expect(qualifier).toContainText('25.378 km');
+});

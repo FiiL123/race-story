@@ -1,7 +1,8 @@
-import { lazy, Suspense, useState } from 'react';
-import { type Comparison, type Entry, type Fight, type GapPoint, type Moment, type PitStop, type Race, type Recap } from './api';
+import { lazy, Suspense, useCallback, useState } from 'react';
+import { trackLayout, type Comparison, type Entry, type Fight, type GapPoint, type Moment, type PitStop, type Race, type Recap } from './api';
 import { duelPosition, gapLabel, lapRange, position, raceTime, seconds, signed, sp9Position } from './format';
 const DuelTimeline = lazy(() => import('./DuelTimeline').then(({ DuelTimeline }) => ({ default: DuelTimeline })));
+const DuelTrackMap = lazy(() => import('./TrackMap').then(({ DuelTrackMap }) => ({ default: DuelTrackMap })));
 
 interface Props {
   race: Race;
@@ -212,6 +213,7 @@ export function RecapPage({
   race, entries, recap, requestedRival, requestedFrom, requestedTo, makeUrl, onCompare,
 }: Props) {
   const [copyState, setCopyState] = useState<{ url: string; result: 'copied' | 'fallback' }>();
+  const [replay, setReplay] = useState<{ view: string; lap?: number }>();
   const car = recap.car;
   const rivals = entries.filter((entry) => entry.number !== car.number);
   const defaultRival = car.number === race.featured_car
@@ -227,6 +229,11 @@ export function RecapPage({
   const from = Math.min(requestedFrom ?? 1, requestedTo ?? lastLap, lastLap);
   const to = Math.min(Math.max(requestedTo ?? lastLap, requestedFrom ?? 1), lastLap);
   const zoomed = from !== 1 || to !== lastLap;
+  const replayView = [race.id, car.number, rival?.number, from, to].join('-');
+  const replayLap = replay?.view === replayView ? replay.lap : undefined;
+  if (replay && replay.view !== replayView) setReplay(undefined);
+  const setReplayLap = useCallback((lap?: number) => setReplay({ view: replayView, lap }), [replayView]);
+  const layout = trackLayout(race, recap.sources);
   const lapRanges = lastLap > 60 ? Array.from({ length: Math.ceil(lastLap / 40) }, (_, index) => {
     const start = index * 40 + 1;
     return { start, end: Math.min(lastLap, start + 39) };
@@ -326,13 +333,21 @@ export function RecapPage({
               </div>
               {comparison.points.some((point) => point.lap >= from && point.lap <= to && point.gap_ms !== null) ? (
                 <Suspense fallback={<p className="gap-chart chart-empty" role="status">Loading timeline…</p>}>
-                  <DuelTimeline key={[car.number, rival.number, from, to].join('-')} car={car} rival={rival}
-                    comparison={comparison} fight={activeFight} markers={recap.pit_markers} stops={recap.pit_stops} from={from} to={to} />
+                  <DuelTimeline key={replayView} car={car} rival={rival}
+                    comparison={comparison} fight={activeFight} markers={recap.pit_markers} stops={recap.pit_stops}
+                    from={from} to={to} lap={replayLap} setLap={setReplayLap} />
                 </Suspense>
               ) : <p className="chart-empty">No comparable lap times in this range.</p>}
             </div>
             <MomentList comparison={comparison} from={from} to={to} onZoom={(start, end) => onCompare(rival.number, start, end)} />
           </div>
+
+          {layout && (
+            <Suspense fallback={<p className="quiet-panel" role="status">Loading track map…</p>}>
+              <DuelTrackMap raceId={race.id} layout={layout} entries={entries} car={car} rival={rival} points={comparison.points}
+                from={from} to={to} replayLap={replayLap} />
+            </Suspense>
+          )}
 
           <div className="details-grid">
             {comparison.points.length > 0 && <LapTable points={comparison.points} stops={recap.pit_stops} rivalStops={comparison.pit_stops} car={car} rival={rival} from={from} to={to} />}

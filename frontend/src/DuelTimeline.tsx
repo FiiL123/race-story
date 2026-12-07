@@ -17,6 +17,8 @@ interface Props {
   stops: PitStop[];
   from: number;
   to: number;
+  lap?: number;
+  setLap: (lap?: number) => void;
 }
 
 function ReplayFrame({ point, previous, cars, events, lap, to }: {
@@ -81,8 +83,7 @@ function ReplayOutcome({ car, rival, comparison }: Pick<Props, 'car' | 'rival' |
   );
 }
 
-export function DuelTimeline({ car, rival, comparison, fight, markers, stops, from, to }: Props) {
-  const [lap, setLap] = useState<number>();
+export function DuelTimeline({ car, rival, comparison, fight, markers, stops, from, to, lap, setLap }: Props) {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const cars = useMemo<[ActivityCar, ActivityCar]>(() => [
@@ -100,7 +101,7 @@ export function DuelTimeline({ car, rival, comparison, fight, markers, stops, fr
       if (next === to) setPlaying(false);
     }, interval / speed);
     return () => window.clearTimeout(timer);
-  }, [events, lap, playing, speed, to]);
+  }, [events, lap, playing, setLap, speed, to]);
 
   function start() {
     setLap(from);

@@ -26,6 +26,9 @@ def test_import_matches_classification():
 def test_season_import_reconciles_every_classified_entry(race_id, entry_count, winner):
     event = load_event(race_id)
     validate_event(event)
+    expected_sectors = 9 if race_id in {"nls-2026-05", "n24-2026"} else 5
+    assert event.race.sector_count == expected_sectors
+    assert len(event.sectors[winner][0].splits_ms) == expected_sectors
     assert len(event.entries) == entry_count
     assert next(entry.number for entry in event.entries if entry.sp9_position == 1) == winner
     for entry in event.entries:

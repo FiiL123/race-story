@@ -46,3 +46,7 @@ The #23 BMW finished 64.312 seconds ahead of #123 on elapsed time. The 91-second
 [Official NLS8 timing bulletin](https://teilnehmer.vln.de/onb.php?d=357)
 
 The Nürburgring 24 Hours bundle is under `data/n24-2026`. The amended final classification gives the SP9 order. Pro, Pro-Am, and Am ranks follow that order within each division. The lap report gives pit-in laps and drivers. Elapsed comparisons include the verified timing offset for cars whose first timed lap starts after the race clock.
+
+The 24h sector table includes complete nine-sector records that match the lap duration and driver code in the lap report. The sector report numbers each lap of #35 and #84 one higher than the lap report. The table uses the lap report numbers for both cars. Theoretical best laps sum each car's fastest verified sectors outside lap 1 and pit windows.
+
+The eight completed NLS rounds use the same split checks. NLS 5 uses the nine-sector 24h layout. The other rounds have five official splits on the 24.358 km layout. Their map boundaries are approximate. They use the NLS circuit outline and the checkpoints inferred by comparing split durations and speed readings with the nine-sector reports.

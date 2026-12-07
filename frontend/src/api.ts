@@ -15,6 +15,14 @@ export interface Race {
   revision: string;
   featured_car: string;
   featured_rival: string;
+  track_layout?: TrackLayout | null;
+}
+
+export type TrackLayout = 'nls' | '24h';
+
+export function trackLayout(race: Race, sources: Source[]): TrackLayout | undefined {
+  if (!sources.some((source) => source.id === 'sector-map')) return undefined;
+  return race.track_layout ?? (race.id === 'n24-2026' ? '24h' : undefined);
 }
 
 export interface Entry {
@@ -155,6 +163,26 @@ export interface Comparison {
   pit_markers: number[];
 }
 
+export interface SectorChange {
+  lap: number;
+  sector: number;
+  ahead: string;
+  behind: string;
+  before_ms: number;
+  after_ms: number;
+}
+
+export interface SectorAnalysis {
+  splits: Partial<Record<string, Partial<Record<number, number[]>>>>;
+  changes: SectorChange[];
+  theoretical_laps?: Partial<Record<string, TheoreticalLap>>;
+}
+
+export interface TheoreticalLap {
+  time_ms: number;
+  sectors: { lap: number; time_ms: number }[];
+}
+
 export interface Recap {
   car: Entry;
   lap_sum_ms: number | null;
@@ -189,6 +217,10 @@ export function loadRace(id: string, signal?: AbortSignal) {
 
 export function loadAnalysis(id: string, signal?: AbortSignal) {
   return request<FieldAnalysis>('/races/' + encodeURIComponent(id) + '/analysis', signal);
+}
+
+export function loadSectors(id: string, signal?: AbortSignal) {
+  return request<SectorAnalysis>('/races/' + encodeURIComponent(id) + '/sectors', signal);
 }
 
 export function loadRecap(id: string, car: string, signal?: AbortSignal) {

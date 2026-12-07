@@ -7,6 +7,7 @@ from race_story.analysis import build_gap_series, find_moments, lap_totals, rank
 from race_story.field import build_field_analysis
 from race_story.importer import validate_event
 from race_story.models import Entry, Event
+from race_story.sectors import build_sector_analysis
 
 SCHEMA_VERSION = 1
 
@@ -57,6 +58,8 @@ def write_event_bundle(event: Event, out: Path) -> Path:
         "analysis": build_field_analysis(event),
         "recaps": {entry.number: build_recap(event, entry) for entry in event.entries},
     }
+    if event.sectors:
+        bundle["sectors"] = build_sector_analysis(event)
     out.mkdir(parents=True, exist_ok=True)
     target = out / f"{event.race.id}.json"
     temporary = None

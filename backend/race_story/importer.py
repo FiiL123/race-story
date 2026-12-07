@@ -3,7 +3,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from race_story.models import Entry, Event, Lap, PitStop, Race
+from race_story.models import Entry, Event, Lap, PitStop, Race, SectorLap
 
 EVENT_ID_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 DURATION_PATTERN = re.compile(r"(?:(\d+):)?(\d{1,2}):([0-5]\d)\.(\d{3})")
@@ -71,7 +71,16 @@ def load_event(event_id: str, root: Path = Path("data")) -> Event:
                 page=int(row["page"]),
             )
         )
-    return Event(race=race, entries=entries, laps=laps, pit_stops=pit_stops)
+    sectors = defaultdict(list)
+    sector_file = directory / "sectors.csv"
+    if sector_file.is_file():
+        for row in read_rows(sector_file):
+            sectors[row["number"]].append(SectorLap(
+                lap=int(row["lap"]),
+                splits_ms=[int(row[f"sector_{sector}_ms"]) for sector in range(1, race.sector_count + 1)],
+                page=int(row["page"]) if row.get("page") else None,
+            ))
+    return Event(race=race, entries=entries, laps=laps, pit_stops=pit_stops, sectors=sectors)
 
 
 def validate_event(event: Event) -> list[str]:
@@ -84,6 +93,8 @@ def validate_event(event: Event) -> list[str]:
     required_sources = {"classification", "laps"}
     if any(event.pit_stops.values()):
         required_sources.add("pits")
+    if event.sectors:
+        required_sources.add("sectors")
     if len(sources) != len(event.race.sources) or not required_sources <= sources.keys():
         raise ValueError("manifest.json: required source references must be present and unique")
     if "pits" not in sources and any(lap.pit for laps in event.laps.values() for lap in laps):
@@ -93,6 +104,8 @@ def validate_event(event: Event) -> list[str]:
         raise ValueError("manifest.json: featured car and rival must refer to distinct entries")
     if (event.laps.keys() | event.pit_stops.keys()) - numbers:
         raise ValueError("laps.csv or pit_stops.csv: unknown car number")
+    if event.sectors.keys() - numbers:
+        raise ValueError("sectors.csv: unknown car number")
 
     positions = defaultdict(list)
     for entry in event.entries:
@@ -125,6 +138,22 @@ def validate_event(event: Event) -> list[str]:
         for lap in laps:
             if lap.driver_code > len(entry.drivers):
                 raise ValueError(f"{label} lap {lap.number}: unknown driver code (lap report p. {lap.page})")
+        sectors = event.sectors.get(entry.number, [])
+        if sectors:
+            lap_times = {lap.number: lap.duration_ms for lap in laps}
+            sector_laps = [sample.lap for sample in sectors]
+            if sector_laps != sorted(set(sector_laps)):
+                raise ValueError(f"{label} sectors.csv: sector laps must be unique and in order")
+            for sample in sectors:
+                if sample.lap > entry.completed_laps:
+                    raise ValueError(f"{label} sectors.csv: lap {sample.lap} exceeds completed laps")
+                if len(sample.splits_ms) != event.race.sector_count:
+                    raise ValueError(f"{label} lap {sample.lap}: expected {event.race.sector_count} splits")
+                if sample.lap not in lap_times:
+                    notes.append(f"{label} lap {sample.lap}: sector timing has no matching lap report row")
+                elif sum(sample.splits_ms) != lap_times[sample.lap]:
+                    source = f"sector report p. {sample.page}" if sample.page else "sectors.csv"
+                    raise ValueError(f"{label} lap {sample.lap}: splits do not match lap time ({source})")
         if [stop.stop for stop in stops] != list(range(1, len(stops) + 1)):
             raise ValueError(f"{label} pit_stops.csv: stop sequence must be unique and consecutive")
 

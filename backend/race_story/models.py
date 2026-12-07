@@ -22,6 +22,11 @@ class Race(BaseModel):
     featured_car: str
     featured_rival: str
     sources: list[SourceRef]
+    track_layout: Literal["nls", "24h"] | None = None
+
+    @property
+    def sector_count(self) -> int:
+        return 5 if self.track_layout == "nls" else 9
 
 
 class Entry(BaseModel):
@@ -57,8 +62,15 @@ class PitStop(BaseModel):
     page: PositiveInt
 
 
+class SectorLap(BaseModel):
+    lap: PositiveInt
+    splits_ms: list[PositiveInt]
+    page: PositiveInt | None = None
+
+
 class Event(BaseModel):
     race: Race
     entries: list[Entry]
     laps: dict[str, list[Lap]]
     pit_stops: dict[str, list[PitStop]]
+    sectors: dict[str, list[SectorLap]] = Field(default_factory=dict)

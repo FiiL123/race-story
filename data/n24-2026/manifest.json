@@ -3,12 +3,25 @@
   "label": "Nürburgring 24h",
   "name": "54th ADAC RAVENOL 24 Hours of Nürburgring",
   "venue": "Nürburgring Nordschleife",
+  "track_layout": "24h",
   "date": "2026-05-16",
   "class_name": "SP9",
-  "revision": "n24-2026-amended-2026-11-29",
+  "revision": "n24-2026-amended-2026-11-29-sectors-v2",
   "featured_car": "80",
   "featured_rival": "34",
   "sources": [
+    {
+      "id": "sectors",
+      "label": "Official race sector times",
+      "url": "https://www.24h-rennen.de/wp-content/uploads/ergebnisse/2026-ADAC-RAVENOL-24h-Nuerburgring/42_24h_Race_Sector_Times.pdf",
+      "pages": ""
+    },
+    {
+      "id": "sector-map",
+      "label": "24h layout and sector boundaries",
+      "url": "https://24h-information.de/formulare/113/LOG_B_5_Track%20Map.pdf#page=1",
+      "pages": "1"
+    },
     {
       "id": "classification",
       "label": "Amended final class classification",

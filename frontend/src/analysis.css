@@ -125,6 +125,12 @@
 .pace-details { display: grid; justify-items: start; gap: .4rem; padding-top: .45rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .76rem; }
 .pace-details strong, .pace-details a { color: var(--positive); }
 .pace-details a { padding-block: .2rem; text-decoration-color: #5da18d; text-underline-offset: .21em; }
+.analysis-panels > .track-panel { margin-top: 0; }
+.theoretical-lap { width: 100%; }
+.theoretical-lap summary { cursor: pointer; }
+.theoretical-splits { margin-top: .5rem; }
+.theoretical-splits div { display: flex; justify-content: space-between; gap: .75rem; padding: .3rem 0; border-top: 1px solid var(--border); }
+.theoretical-splits dd { margin: 0; color: var(--text); }
 .analysis-table { padding: 0; }
 .analysis-table table { min-width: 625px; }
 .analysis-table tbody th { font-weight: 640; }

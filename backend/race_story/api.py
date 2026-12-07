@@ -86,6 +86,13 @@ def create_app(
             raise HTTPException(404, "Race analysis unavailable. Rebuild the race bundles.")
         return analysis
 
+    @app.get("/api/v1/races/{race_id}/sectors")
+    def get_sectors(race_id: str) -> dict:
+        sectors = get_bundle(race_id).get("sectors")
+        if sectors is None:
+            raise HTTPException(404, "Sector timing unavailable.")
+        return sectors
+
     @app.get("/api/v1/races/{race_id}/cars/{car_number}/recap")
     def get_recap(race_id: str, car_number: str) -> dict:
         recaps = get_bundle(race_id)["recaps"]

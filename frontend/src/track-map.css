@@ -1,0 +1,105 @@
+.track-panel {
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.track-header, .track-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 20px;
+}
+
+.track-header p, .track-detail-summary, .track-status {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.track-header p { margin-top: .33rem; }
+.track-modes { display: flex; gap: 6px; }
+.track-panel button[aria-pressed="true"] { border-color: var(--positive); }
+.track-controls {
+  justify-content: flex-start;
+  align-items: end;
+  border-block: 1px solid var(--border);
+  background: var(--panel-deep);
+}
+
+.track-controls label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.track-controls select { max-width: min(245px, 100%); }
+.track-lap-number { width: 76px; }
+.track-lap { flex: 1 1 12rem; }
+.track-lap input { width: 100%; margin: 0; accent-color: var(--positive); }
+
+.track-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--muted);
+  font-size: .76rem;
+}
+
+.track-legend span { display: flex; align-items: center; gap: .4rem; }
+.track-legend i { width: 12px; height: 4px; border-radius: 4px; }
+
+.track-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.track-visual {
+  min-width: 0;
+  padding: 10px 14px 14px;
+  background-color: #11181b;
+  background-image: radial-gradient(#283438 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+
+.track-visual svg { display: block; width: 100%; height: auto; max-height: 480px; }
+.track-bed, .track-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.track-bed { stroke: #081012; stroke-width: 19; }
+.track-line { stroke-width: 10; cursor: pointer; }
+.track-line-active, .track-line:hover { stroke-width: 15; }
+.track-start-line { stroke: var(--text); stroke-width: 4; pointer-events: none; }
+.track-marker { cursor: pointer; }
+.track-marker circle { fill: #182327; stroke-width: 2; }
+.track-marker text, .track-landmark { fill: var(--text); font-family: var(--mono); font-weight: 600; font-size: 18px; }
+.track-landmark { fill: var(--muted); font-size: 15px; pointer-events: none; }
+.track-sectors { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.track-sectors-nls { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.track-sectors .control { flex-direction: column; min-width: 0; padding: 5px 1px; gap: 2px; font-size: .72rem; }
+.track-detail { min-width: 0; border-left: 1px solid var(--border); padding: 20px; }
+.track-detail h3 { font-size: 1.1rem; }
+.track-detail-summary { margin-top: .45rem; }
+.track-splits { margin-top: .95rem; }
+.track-splits div, .track-move-list li { border-top: 1px solid var(--border); padding: .65rem 0; }
+.track-splits dt { font-size: .78rem; color: var(--muted); }
+.track-splits dd { margin: .25rem 0 0; font-size: 1rem; }
+.track-splits dd strong, .track-splits dd span { display: block; }
+.track-splits dd strong { margin-bottom: .2rem; }
+.track-splits .track-record-gap, .track-theoretical { color: var(--muted); font-size: .78rem; }
+.track-records-controls { align-items: center; }
+.track-records-controls label { width: min(245px, 100%); }
+.track-theoretical { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; }
+.track-theoretical dd { margin: .25rem 0 0; color: var(--text); font-size: .98rem; font-weight: 600; }
+.track-move-list { max-height: 19rem; overflow: auto; margin: .8rem 0; padding-right: .4rem; }
+.track-move-list li { display: grid; gap: .25rem; font-size: .8rem; }
+.track-move-list small { color: var(--muted); }
+.track-method { margin-top: .7rem; font-size: .75rem; line-height: 1.5; color: var(--muted); }
+.track-status { display: flex; align-items: center; gap: .7rem; padding: 12px 20px; }
+
+@media (max-width: 680px) {
+  .track-grid { grid-template-columns: minmax(0, 1fr); }
+  .track-header, .track-controls, .track-detail { padding-inline: 12px; }
+  .track-detail { border-left: 0; border-top: 1px solid var(--border); }
+  .track-visual { padding-inline: 8px; }
+  .track-visual svg { max-height: 380px; }
+}

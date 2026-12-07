@@ -1,7 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { type Entry, type FieldAnalysis, type LeaderCheckpoint, type RaceDetail, type Stint, loadAnalysis } from './api';
+import { type Entry, type FieldAnalysis, type LeaderCheckpoint, type RaceDetail, type SectorAnalysis, type Stint, type TheoreticalLap, type TrackLayout, loadAnalysis, trackLayout } from './api';
 import { lapRange, position, raceTime, seconds, signed, sp9Position } from './format';
 import { RaceLapPlot, type PlotSeries } from './RaceLapPlot';
+import { TrackMap, useSectorTiming, type FieldMapMode } from './TrackMap';
 
 const seriesColors = ['#62e4b7', '#ff806b', '#a8bbff', '#f3c677', '#eaa6e4', '#61caec', '#b9dc72', '#d2af8b'];
 const driverColors = ['#62e4b7', '#8db7fa', '#c4a3f6', '#eda5aa', '#f3c677'];
@@ -146,8 +147,9 @@ function StrategyPanel({ entries, data, selectedCar, selectedStint, onStint }: {
   );
 }
 
-function PacePanel({ raceId, entries, data, car, stint, onCar }: {
-  raceId: string; entries: Entry[]; data: FieldAnalysis; car: Entry; stint?: Stint; onCar: (car: string) => void;
+function PacePanel({ raceId, entries, data, car, stint, theoretical, onCar }: {
+  raceId: string; entries: Entry[]; data: FieldAnalysis; car: Entry; stint?: Stint; theoretical?: TheoreticalLap;
+  onCar: (car: string) => void;
 }) {
   const { laps, best_lap: best } = data.cars[car.number];
   const lapCount = laps.at(-1)?.lap ?? 0;
@@ -187,6 +189,16 @@ function PacePanel({ raceId, entries, data, car, stint, onCar }: {
       ) : <p className="analysis-empty">This entry has no recorded laps.</p>}
       <div className="pace-details">
         {best && <p className="mono"><span>Best non-pit lap</span> <strong>{raceTime(best.time_ms)}</strong> <span>· Lap {best.lap}</span></p>}
+        {theoretical && (
+          <details className="theoretical-lap">
+            <summary><span>Theoretical best lap</span> <strong className="mono">{raceTime(theoretical.time_ms)}</strong></summary>
+            <dl className="theoretical-splits mono">
+              {theoretical.sectors.map((sector, index) => (
+                <div key={index}><dt>Sector {index + 1}</dt><dd>{raceTime(sector.time_ms)} · Lap {sector.lap}</dd></div>
+              ))}
+            </dl>
+          </details>
+        )}
         {stint && (
           <p role="status">{stintLabel(stint)}{stint.pit_in && (
             <> · Pit-in on lap {stint.end_lap} · {stint.stationary_ms === null ? 'Stationary time unavailable' : raceTime(stint.stationary_ms) + ' stationary'}</>
@@ -207,7 +219,9 @@ function finishGap(entry: Entry, leader: Entry | undefined) {
     ? signed(entry.official_time_ms - leader.official_time_ms) : '—';
 }
 
-function Classification({ entries, data, raceId, category }: { entries: Entry[]; data: FieldAnalysis; raceId: string; category: string }) {
+function Classification({ entries, data, raceId, category, theoretical }: {
+  entries: Entry[]; data: FieldAnalysis; raceId: string; category: string; theoretical?: SectorAnalysis['theoretical_laps'];
+}) {
   const leader = entries.find((entry) => (category ? entry.position : entry.sp9_position) === 1);
   return (
     <section className="analysis-panel" aria-labelledby="classification-title">
@@ -216,11 +230,13 @@ function Classification({ entries, data, raceId, category }: { entries: Entry[];
         <table>
           <thead>
             <tr><th scope="col">Finish</th><th scope="col">Car / Team</th><th scope="col">Class</th><th scope="col">Laps</th>
-              <th scope="col">Official time</th><th scope="col">Finish gap</th><th scope="col">Best non-pit lap</th></tr>
+              <th scope="col">Official time</th><th scope="col">Finish gap</th><th scope="col">Best non-pit lap</th>
+              {theoretical && <th scope="col">Theoretical best lap</th>}</tr>
           </thead>
           <tbody>
             {entries.map((entry) => {
               const best = data.cars[entry.number].best_lap;
+              const theoreticalLap = theoretical?.[entry.number];
               return (
                 <tr key={entry.number}>
                   <td className="mono">{category ? position(entry) : sp9Position(entry)}</td>
@@ -232,6 +248,7 @@ function Classification({ entries, data, raceId, category }: { entries: Entry[];
                   </td>
                   <td className="mono">{finishGap(entry, leader)}</td>
                   <td className="mono">{best ? <>{raceTime(best.time_ms)} <small>Lap {best.lap}</small></> : '—'}</td>
+                  {theoretical && <td className="mono">{theoreticalLap ? raceTime(theoreticalLap.time_ms) : '—'}</td>}
                 </tr>
               );
             })}
@@ -239,25 +256,33 @@ function Classification({ entries, data, raceId, category }: { entries: Entry[];
         </table>
       </div>
       <p className="analysis-caption">Best lap excludes lap 1, pit-in laps, and the lap after each pit-in.</p>
+      {theoretical && <p className="analysis-caption">Theoretical best sums each car’s fastest sectors from complete split records, with the same lap exclusions.</p>}
     </section>
   );
 }
 
-function FieldCharts({ detail, analysis, category }: { detail: RaceDetail; analysis: FieldAnalysis; category: string }) {
+function FieldCharts({ detail, analysis, category, layout, sectorTiming, mapMode, onMapMode }: {
+  detail: RaceDetail; analysis: FieldAnalysis; category: string; sectorTiming?: ReturnType<typeof useSectorTiming>;
+  layout?: TrackLayout; mapMode: FieldMapMode; onMapMode: (mode: FieldMapMode) => void;
+}) {
   const entries = detail.entries.filter((entry) => !category || entry.category === category);
   const [selection, setSelection] = useState<{ car: string; stint?: Stint }>({ car: entries[0].number });
   const selected = entries.find((entry) => entry.number === selection.car)!;
+  const theoretical = sectorTiming?.data?.theoretical_laps;
 
   return (
     <div className="analysis-panels">
       <GapPanel entries={entries} checkpoints={analysis.gaps[category] ?? []} />
+      {layout && sectorTiming && <TrackMap layout={layout} entries={entries} timing={sectorTiming} field={{
+        car: selected, onCar: (car) => setSelection({ car }), mode: mapMode, onMode: onMapMode,
+      }} />}
       <div className="analysis-split">
         <StrategyPanel entries={entries} data={analysis} selectedCar={selection.car} selectedStint={selection.stint}
           onStint={(car, stint) => setSelection({ car, stint })} />
         <PacePanel raceId={detail.race.id} entries={entries} data={analysis} car={selected} stint={selection.stint}
-          onCar={(car) => setSelection({ car })} />
+          theoretical={theoretical?.[selected.number]} onCar={(car) => setSelection({ car })} />
       </div>
-      <Classification entries={entries} data={analysis} raceId={detail.race.id} category={category} />
+      <Classification entries={entries} data={analysis} raceId={detail.race.id} category={category} theoretical={theoretical} />
     </div>
   );
 }
@@ -266,6 +291,9 @@ export function RaceAnalysis({ detail }: { detail: RaceDetail }) {
   const [analysis, setAnalysis] = useState<FieldAnalysis>();
   const [error, setError] = useState('');
   const [category, setCategory] = useState('');
+  const [mapMode, setMapMode] = useState<FieldMapMode>('hotspots');
+  const layout = trackLayout(detail.race, detail.race.sources);
+  const sectorTiming = useSectorTiming(layout ? detail.race.id : undefined);
   const categories = [...new Set(detail.entries.flatMap((entry) => entry.category ? [entry.category] : []))];
 
   useEffect(() => {
@@ -292,7 +320,8 @@ export function RaceAnalysis({ detail }: { detail: RaceDetail }) {
           </div>
         )}
       </div>
-      <FieldCharts key={category} detail={detail} analysis={analysis} category={category} />
+      <FieldCharts key={category} detail={detail} analysis={analysis} category={category}
+        layout={layout} sectorTiming={sectorTiming} mapMode={mapMode} onMapMode={setMapMode} />
     </section>
   );
 }

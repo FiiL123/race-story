@@ -5,7 +5,7 @@
   "venue": "Nürburgring Nordschleife",
   "date": "2026-04-19",
   "class_name": "SP9",
-  "revision": "nls5-official-2026-sp9-v1",
+  "revision": "nls5-official-2026-sp9-v1-sectors-v1",
   "featured_car": "16",
   "featured_rival": "84",
   "sources": [
@@ -32,6 +32,19 @@
       "label": "Penalty report",
       "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/162_LOG_B_69_24h_Qualifiers_Race2_Penalty_List.pdf",
       "pages": ""
+    },
+    {
+      "id": "sectors",
+      "label": "Official race sector times CSV",
+      "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/170_LOG_B_078_ADAC_24H_NRBURGRING_QUALIFIERSRACE_2RENNEN_SEKTORZEITEN.CSV",
+      "pages": ""
+    },
+    {
+      "id": "sector-map",
+      "label": "24h layout and sector boundaries",
+      "url": "https://24h-information.de/formulare/113/LOG_B_5_Track%20Map.pdf#page=1",
+      "pages": "1"
     }
-  ]
+  ],
+  "track_layout": "24h"
 }

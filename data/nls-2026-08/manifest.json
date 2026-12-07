@@ -5,7 +5,7 @@
   "venue": "Nürburgring Nordschleife",
   "date": "2026-09-12",
   "class_name": "SP9",
-  "revision": "nls8-official-2026-sp9-v1",
+  "revision": "nls8-official-2026-sp9-v1-sectors-v1",
   "featured_car": "23",
   "featured_rival": "123",
   "sources": [
@@ -44,6 +44,19 @@
       "label": "Penalty report",
       "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-12/NLS8_Rennen_Strafliste.pdf",
       "pages": ""
+    },
+    {
+      "id": "sectors",
+      "label": "Official race sector times CSV",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-12/N%C3%9CRBURGRING_LANGSTRECKEN-SERIE%24RENNEN%24RENNEN_SEKTORZEITEN.CSV",
+      "pages": ""
+    },
+    {
+      "id": "sector-map",
+      "label": "NLS circuit layout",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb%2F2022-07-09%2FBRIEFING+PRESENTATION+Drivers+Briefing+NLS+2022.en.pdf#page=9",
+      "pages": "9"
     }
-  ]
+  ],
+  "track_layout": "nls"
 }
