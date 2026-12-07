@@ -30,6 +30,7 @@ export interface Entry {
   official_time_ms: number | null;
   penalty_ms: number;
   penalty_reason: string | null;
+  clock_offset_ms?: number;
 }
 
 export interface RaceDetail {
@@ -75,6 +76,7 @@ export interface SeasonRound {
   label: string;
   name: string;
   date: string;
+  end_date?: string;
   hours: number;
   status: 'completed' | 'cancelled' | 'abandoned';
   source_url?: string;
@@ -87,6 +89,7 @@ export interface Season {
   name: string;
   source_url: string;
   rounds: SeasonRound[];
+  events: SeasonRound[];
 }
 
 export interface GapPoint {

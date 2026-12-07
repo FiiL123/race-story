@@ -38,6 +38,7 @@ class Entry(BaseModel):
     penalty_ms: int = Field(ge=0)
     penalty_reason: str | None
     clock_group: str | None
+    clock_offset_ms: int = Field(default=0, ge=0)
 
 
 class Lap(BaseModel):

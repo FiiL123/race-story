@@ -42,3 +42,10 @@ export function eventDate(date: string, year = false): string {
     day: 'numeric', month: 'short', year: year ? 'numeric' : undefined, timeZone: 'UTC',
   }).format(new Date(date));
 }
+
+export function eventDates(start: string, end?: string): string {
+  if (!end || start === end) return eventDate(start);
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', timeZone: 'UTC',
+  }).formatRange(new Date(start), new Date(end));
+}

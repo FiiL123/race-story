@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { type Season, type SeasonRound, loadSeason } from './api';
 import photo from './assets/dottinger-hohe.webp';
-import { eventDate } from './format';
+import { eventDate, eventDates } from './format';
 import { filterEntries, matchesSearch } from './search';
 
 const YEAR = 2026;
@@ -15,7 +15,7 @@ function RoundCard({ round }: { round: SeasonRound }) {
     <>
       <div className="round-card-meta mono">
         <span className="round-label">{round.label}</span>
-        <span>{eventDate(round.date)} <span className="context-divider">/</span> {round.hours}H</span>
+        <span>{eventDates(round.date, round.end_date)} <span className="context-divider">/</span> {round.hours}H</span>
       </div>
       <h3>{round.name}</h3>
     </>
@@ -49,6 +49,22 @@ function RoundCard({ round }: { round: SeasonRound }) {
         </div>
       )}
     </li>
+  );
+}
+
+function StandaloneRace({ event }: { event: SeasonRound }) {
+  if (!event.race) return null;
+  return (
+    <a className="standalone-race" href={'/races/' + event.id}>
+      <div>
+        <p className="season-kicker mono">{eventDates(event.date, event.end_date)} <span className="context-divider">/</span> {event.hours}H</p>
+        <h3>{event.name}</h3>
+        <p className="muted">{event.race.entry_count} SP9 entries
+          {event.race.winner && <> <span className="context-divider">·</span> Winner #{event.race.winner.number} {event.race.winner.team}</>}
+        </p>
+      </div>
+      <strong>View 24h race <span aria-hidden="true">→</span></strong>
+    </a>
   );
 }
 
@@ -144,7 +160,7 @@ export function SeasonPage() {
       <section className="season-calendar" id="season-calendar" aria-labelledby="calendar-title">
         <div className="season-section-heading">
           <h2 id="calendar-title">Race calendar</h2>
-          {season && <p className="mono">{season.rounds.length} scheduled <span className="context-divider">/</span> {recaps} race recaps</p>}
+          {season && <p className="mono">{season.rounds.length} NLS rounds <span className="context-divider">/</span> {recaps} NLS recaps</p>}
         </div>
         {error ? <p className="status-panel" role="alert">{error}</p> : season ? (
           <>
@@ -152,8 +168,11 @@ export function SeasonPage() {
               <input type="search" aria-label="Search the season" placeholder="Race, team, car number, or driver"
                 value={query} onChange={(event) => updateQuery(event.target.value)} />
             </div>
-            {query.trim() ? <SeasonResults rounds={season.rounds} query={query.trim()} /> : (
-              <ul className="round-grid">{season.rounds.map((round) => <RoundCard key={round.id} round={round} />)}</ul>
+            {query.trim() ? <SeasonResults rounds={[...season.rounds, ...season.events]} query={query.trim()} /> : (
+              <>
+                {season.events.map((event) => <StandaloneRace key={event.id} event={event} />)}
+                <ul className="round-grid">{season.rounds.map((round) => <RoundCard key={round.id} round={round} />)}</ul>
+              </>
             )}
           </>
         ) : <p className="status-panel" role="status">Loading season…</p>}

@@ -3,7 +3,7 @@ from dataclasses import asdict
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from race_story.analysis import build_gap_series, find_moments, lap_totals, rank_rivals, score_fight, summarize_finish
+from race_story.analysis import build_gap_series, find_moments, lap_totals, rank_rivals, score_fight, summarize_finish, time_reconciles
 from race_story.field import build_field_analysis
 from race_story.importer import validate_event
 from race_story.models import Entry, Event
@@ -39,7 +39,7 @@ def build_recap(event: Event, selected: Entry) -> dict:
     return {
         "car": selected.model_dump(mode="json"),
         "lap_sum_ms": lap_sum,
-        "time_reconciles": lap_sum is not None and lap_sum + selected.penalty_ms == selected.official_time_ms,
+        "time_reconciles": time_reconciles(selected, lap_sum),
         "pit_stops": [stop.model_dump(mode="json") for stop in stops],
         "pit_markers": [lap.number for lap in laps if lap.pit],
         "fights": [asdict(fight) for fight in rank_rivals(fights)],

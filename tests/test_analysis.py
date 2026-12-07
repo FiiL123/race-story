@@ -63,6 +63,21 @@ def test_missing_laps_and_unknown_start_groups_leave_gaps_unavailable():
     assert all(point.gap_ms is None for point in points)
 
 
+def test_24_hour_elapsed_clock_accounts_for_late_first_timed_lap():
+    event = load_event("n24-2026")
+    cars = {entry.number: entry for entry in event.entries}
+    assert sum(map(len, event.laps.values())) == 4307
+    assert cars["84"].status == "dsq"
+    assert cars["84"].clock_offset_ms == 118_795
+    assert cars["67"].penalty_ms == 87_000
+    abt = build_recap(event, cars["84"])
+    assert abt["time_reconciles"]
+    comparison = abt["comparisons"]["80"]
+    assert comparison["points"][0]["gap_ms"] == -134_410
+    assert comparison["points"][-1]["gap_ms"] == -46_311
+    assert comparison["finish"]["official_gap_ms"] is None
+
+
 def test_ranking_ties_and_reproducible_bundle(tmp_path):
     base = Fight("23", 10, 4, 1, 1500, False, 1, 3, 2500, 1500)
     rivals = [replace(base, number="35", raw_finish_gap_ms=None), replace(base, number="22"), base,

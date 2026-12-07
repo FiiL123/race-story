@@ -62,7 +62,7 @@ export function CarActivity({ cars, events, active, from, to, throughLap, axisMi
         <span><i className="activity-pit legend-marker" aria-hidden="true">P</i> Pit-in</span>
         <span><i className="activity-driver legend-marker" aria-hidden="true">◆</i> Driver change</span>
       </div>
-      <div className="activity-lanes">
+      <div className={'activity-lanes' + (to - from >= 60 ? ' activity-long-range' : '')}>
         {cars.map((car, index) => {
           const carEvents = events.filter((event) => event.car === car.number && event.lap >= from && event.lap <= throughLap);
           return (

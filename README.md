@@ -1,6 +1,6 @@
 # Race Story
 
-Browse the 2026 NLS season and open the SP9 GT3 field for any completed round. Search by team, car number, or driver. Open a car recap to replay a duel, inspect pit stops and driver changes, or copy a link to a specific lap range.
+Browse the 2026 NLS season and the Nürburgring 24 Hours. Search the SP9 GT3 field by team, car number, or driver. Open a car recap to replay a duel, inspect pit stops and driver changes, or copy a link to a lap range.
 
 ## Run locally
 
@@ -44,3 +44,5 @@ Pit windows include pit entry and the following lap. The pit report gives statio
 The #23 BMW finished 64.312 seconds ahead of #123 on elapsed time. The 91-second penalty moved #23 to P6, 26.688 seconds behind #123 in P5. The official classification and lap totals remain separate fields for the retired #37.
 
 [Official NLS8 timing bulletin](https://teilnehmer.vln.de/onb.php?d=357)
+
+The Nürburgring 24 Hours bundle is under `data/n24-2026`. The amended final classification gives the SP9 order. Pro, Pro-Am, and Am ranks follow that order within each division. The lap report gives pit-in laps and drivers. Elapsed comparisons include the verified timing offset for cars whose first timed lap starts after the race clock.

@@ -116,7 +116,7 @@ test('homepage search finds races and car recaps across the season', async ({ pa
   await expect(cars).not.toContainText('#123');
 
   await search.fill('Muhlner');
-  await expect(cars.getByRole('link')).toHaveCount(4);
+  await expect(cars.getByRole('link')).toHaveCount(5);
   await search.fill('Antal Zsigo');
   await expect(cars.getByRole('link', { name: /#23 Gamota Racing.*NLS 8/ })).toBeVisible();
   await cars.getByRole('link', { name: /#23 Gamota Racing.*NLS 8/ }).click();
@@ -128,6 +128,28 @@ test('homepage search finds races and car recaps across the season', async ({ pa
   await expect(page.getByRole('status')).toContainText('No races or entries match');
   await search.clear();
   await expect(page.locator('.round-card')).toHaveCount(10);
+});
+
+test('the 24-hour race is a separate event with full-distance timing and lap ranges', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: /54th ADAC RAVENOL 24 Hours of Nürburgring/ }).click();
+  await expect(page).toHaveURL('/races/n24-2026');
+  await expect(page.locator('.race-entry')).toHaveCount(41);
+  await page.getByRole('link', { name: 'Race analysis', exact: true }).click();
+  await expect(page.getByRole('slider', { name: 'Leader chart lap' })).toHaveAttribute('max', '156');
+  await expect(page.getByRole('row').filter({ hasText: 'Red Bull Team ABT' }).filter({ hasText: 'DSQ' })).toBeVisible();
+  await page.getByRole('link', { name: /SP9 WINNER.*Mercedes-AMG Team RAVENOL/ }).click();
+  await expect(page).toHaveURL('/races/n24-2026/cars/80');
+  const range = page.getByRole('combobox', { name: 'Lap range' });
+  await expect(range.locator('option:checked')).toHaveText('Full race · Laps 1–156');
+  await range.selectOption('121-156');
+  await expect(page).toHaveURL(/\/cars\/80\?rival=34&from=121&to=156$/);
+  await page.getByRole('button', { name: 'Replay duel' }).click();
+  const replay = page.getByRole('region', { name: 'Duel replay' });
+  await replay.getByRole('slider', { name: 'Replay lap' }).press('End');
+  await expect(replay.getByRole('region', { name: 'Replay outcome' })).toContainText('148.750s ahead');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('race analysis filters the field and connects stint selection to lap pace', async ({ page }) => {

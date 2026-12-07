@@ -59,7 +59,10 @@ def leader_gaps(entries: list[Entry], totals: dict[str, dict[int, int]]) -> list
 
 
 def build_field_analysis(event: Event) -> dict:
-    totals = {entry.number: lap_totals(event.laps.get(entry.number, [])) for entry in event.entries}
+    totals = {
+        entry.number: lap_totals(event.laps.get(entry.number, []), entry.clock_offset_ms)
+        for entry in event.entries
+    }
     categories = sorted({entry.category for entry in event.entries if entry.category})
     groups = {"": event.entries}
     groups.update((category, [entry for entry in event.entries if entry.category == category]) for category in categories)

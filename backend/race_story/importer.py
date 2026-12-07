@@ -45,6 +45,7 @@ def load_event(event_id: str, root: Path = Path("data")) -> Event:
             penalty_ms=duration_ms(row["penalty"]) if row["penalty"] else 0,
             penalty_reason=row["penalty_reason"] or None,
             clock_group=row["clock_group"] or None,
+            clock_offset_ms=int(row.get("clock_offset_ms") or 0),
         )
         for row in read_rows(directory / "entries.csv")
     ]
@@ -85,6 +86,8 @@ def validate_event(event: Event) -> list[str]:
         required_sources.add("pits")
     if len(sources) != len(event.race.sources) or not required_sources <= sources.keys():
         raise ValueError("manifest.json: required source references must be present and unique")
+    if "pits" not in sources and any(lap.pit for laps in event.laps.values() for lap in laps):
+        notes.append("Pit-in laps are available. Stationary times are unavailable for this race.")
     featured = {event.race.featured_car, event.race.featured_rival}
     if len(featured) != 2 or not featured <= numbers:
         raise ValueError("manifest.json: featured car and rival must refer to distinct entries")
@@ -111,6 +114,8 @@ def validate_event(event: Event) -> list[str]:
             raise ValueError(f"{label} entries.csv: classified entry has no official time")
         if entry.status != "classified" and entry.sp9_position is not None:
             raise ValueError(f"{label} entries.csv: unclassified entry has an SP9 position")
+        if entry.clock_offset_ms and entry.clock_group is None:
+            raise ValueError(f"{label} entries.csv: a clock offset requires a verified timing clock")
         lap_numbers = [lap.number for lap in laps]
         if lap_numbers != sorted(set(lap_numbers)) or any(n > entry.completed_laps for n in lap_numbers):
             raise ValueError(f"{label} laps.csv: invalid or duplicate lap number")
@@ -132,11 +137,12 @@ def validate_event(event: Event) -> list[str]:
                 raise ValueError(f"{label} pit stop {stop.stop}: invalid lap link (pit report p. {stop.page})")
             else:
                 matched.add(stop.lap)
-        for lap_number in sorted(markers.keys() - matched):
-            notes.append(f"{label} lap {lap_number} has no matched stop (lap report p. {markers[lap_number].page})")
+        if "pits" in sources:
+            for lap_number in sorted(markers.keys() - matched):
+                notes.append(f"{label} lap {lap_number} has no matched stop (lap report p. {markers[lap_number].page})")
 
         if entry.official_time_ms is not None and not missing_laps:
-            difference = entry.official_time_ms - sum(lap.duration_ms for lap in laps) - entry.penalty_ms
+            difference = entry.official_time_ms - sum(lap.duration_ms for lap in laps) - entry.clock_offset_ms - entry.penalty_ms
             if difference:
                 notes.append(f"{label} official time differs from the lap sum plus penalty by {difference:+,} ms (classification and lap report)")
     return notes

@@ -163,7 +163,7 @@ export function DuelTimeline({ car, rival, comparison, fight, markers, stops, fr
         </section>
       )}
       <GapChart points={comparison.points} from={from} to={to} cars={cars} events={events} fight={visibleFight} replayLap={lap} />
-      <p className="chart-caption">Gap for #{car.number} after the same number of completed laps. Values use cumulative lap times.</p>
+      <p className="chart-caption">Gap for #{car.number} after the same number of completed laps. Values use elapsed race time.</p>
       {lap === undefined && !comparison.finish.penalty_reversal && comparison.finish.raw_gap_ms !== null && (
         <p className="chart-caption">Official · {duelPosition(car, rival)} vs {duelPosition(rival, car)} · {gapLabel(comparison.finish.official_gap_ms)}.</p>
       )}

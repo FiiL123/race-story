@@ -298,6 +298,8 @@ h1 { font-size: clamp(1.55rem, 3.2vw, 2.8rem); line-height: 1.04; letter-spacing
 .activity-marker { position: absolute; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; color: inherit; background: #192125; transform: translate(-50%, -50%); }
 .activity-marker.activity-pit { top: 14px; }
 .activity-marker.activity-driver { top: 40px; }
+.activity-long-range .activity-marker { width: 14px; height: 14px; font-size: .59rem; }
+.activity-long-range .activity-marker.activity-staggered { top: 26px; }
 .activity-marker:hover, .activity-marker[aria-pressed="true"] { z-index: 2; background: color-mix(in srgb, currentColor 22%, #192125); }
 .activity-marker:focus-visible { z-index: 3; outline-color: currentColor; outline-offset: 2px; }
 .activity-marker[aria-pressed="true"] { box-shadow: 0 0 0 1px currentColor; }
@@ -394,7 +396,7 @@ td.mono { white-space: nowrap; }
   .replay-scoreboard { grid-template-columns: 1fr; gap: 8px; }
   .replay-car { min-height: 86px; }
   .gap-chart { height: 235px; }
-  .activity-marker { width: 20px; height: 20px; }
+  .activity-lanes:not(.activity-long-range) .activity-marker { width: 20px; height: 20px; }
   .activity-marker.activity-staggered { top: 26px; }
   .pit-lists { grid-template-columns: 1fr; }
 }

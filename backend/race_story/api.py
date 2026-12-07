@@ -58,16 +58,20 @@ def create_app(
         if year not in seasons:
             raise HTTPException(404, "Season not found")
         season = seasons[year]
-        return {
-            **season,
-            "rounds": [
+        def with_timing(items: list[dict]) -> list[dict]:
+            return [
                 {
                     **round_info,
                     "race": summaries.get(round_info["id"]),
                     "entries": season_entries.get(round_info["id"], []),
                 }
-                for round_info in season["rounds"]
-            ],
+                for round_info in items
+            ]
+
+        return {
+            **season,
+            "rounds": with_timing(season["rounds"]),
+            "events": with_timing(season.get("events", [])),
         }
 
     @app.get("/api/v1/races/{race_id}")

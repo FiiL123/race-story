@@ -1,0 +1,43 @@
+{
+  "id": "n24-2026",
+  "label": "Nürburgring 24h",
+  "name": "54th ADAC RAVENOL 24 Hours of Nürburgring",
+  "venue": "Nürburgring Nordschleife",
+  "date": "2026-05-16",
+  "class_name": "SP9",
+  "revision": "n24-2026-amended-2026-11-29",
+  "featured_car": "80",
+  "featured_rival": "34",
+  "sources": [
+    {
+      "id": "classification",
+      "label": "Amended final class classification",
+      "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/541_24h_Race_Result_Class_Final_Amended.pdf#page=20",
+      "pages": "20–24"
+    },
+    {
+      "id": "laps",
+      "label": "Official lap-by-lap report",
+      "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/514_LOG_B_130_24h_Race_Lap_by_Lap.pdf",
+      "pages": "1–48"
+    },
+    {
+      "id": "log",
+      "label": "Official lap timing CSV",
+      "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/536_54_ADAC_RAVENOL_24H_NRBURGRINGRACERENNEN_LAPS.CSV",
+      "pages": ""
+    },
+    {
+      "id": "result",
+      "label": "Official result CSV",
+      "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/534_54_ADAC_RAVENOL_24H_NRBURGRINGRACERENNEN_RESULT.CSV",
+      "pages": ""
+    },
+    {
+      "id": "penalties",
+      "label": "Final penalty report",
+      "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/539_24h_Race_Penalty_List_Final.pdf",
+      "pages": "1"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+number,team,model,drivers,status,position,category,sp9_position,completed_laps,official_time,penalty,penalty_reason,clock_group,clock_offset_ms
+80,Mercedes-AMG Team RAVENOL,Mercedes-AMG GT3,Maro Engel|Luca Stolz|Fabian Schiller|Maxime Martin,classified,1,SP9 Pro,1,156,24:05:27.664,,,1,0
+34,natural elements by Walkenhorst Motorsport,Aston Martin Vantage AMR GT3 EVO,Christian Krognes|Mattia Drudi|Nicki Thiim,classified,2,SP9 Pro,2,156,24:07:56.414,,,1,0
+99,ROWE RACING,BMW M4 GT3 EVO,Daniel Harper|Max Hesse|Sheldon Van der Linde|Dries Vanthoor,classified,3,SP9 Pro,3,156,24:08:13.738,,,1,0
+24,Lionspeed GP,Porsche 911 GT3 R (992) Evo26,Laurin Heinrich|Laurens Vanthoor|Ricardo Feller,classified,4,SP9 Pro,4,156,24:13:18.170,,,1,0
+54,Dinamic GT SRL,Porsche 911 GT3 R (992) Evo26,Bastian Buus|Michael Klitgaard Christensen|Joel Sturm|Loek Hartog,classified,5,SP9 Pro,5,155,24:10:08.455,,,1,0
+67,HRT Ford Racing,Ford Mustang GT3 EVO (2026),Dennis Olsen|Christopher Mies|Frederic Vervisch|Frank Stippler,classified,6,SP9 Pro,6,155,24:11:33.886,1:27.000,a stop-and-go time penalty,1,0
+77,Schubert Motorsport,BMW M4 GT3 EVO,Marco Wittmann|Philpp Eng|Charles Weerts|Robin Frijns,classified,7,SP9 Pro,7,154,24:05:29.614,,,1,0
+48,48 LOSCH MOTORSPORT by Black Falcon,Porsche 911 GT3 R (992) Evo26,Daan Arrow|Patrick Assenheimer|Tobias Müller|Dylan Pereira,classified,1,SP9 Pro-Am,8,154,24:07:11.022,,,1,0
+18,Lionspeed GP,Porsche 911 GT3 R (992) Evo26,Kyle Tilley|Jake Hill|Patrick Kolb|Max Hofer,classified,2,SP9 Pro-Am,9,153,24:08:14.193,,,1,0
+123,Mühlner Motorsport,Porsche 911 GT3 R (992) Evo26,Martin Rump|Ben Bünnagel|Alexander Brundle,classified,3,SP9 Pro-Am,10,153,24:13:26.715,,,1,0
+30,Hankook Competition,Porsche 911 GT3 R (992) Evo26,Jongkyum Kim|Roelof Bruins|Steven Cho|Marco Seefried,classified,4,SP9 Pro-Am,11,151,24:06:07.341,,,1,0
+4,Goroyan RT by Car Collection,Porsche 911 GT3 R (992) Evo26,Artur Goroyan|Oleg Kvitka|Nathanael Berthon|Alex Fontana,classified,5,SP9 Pro-Am,12,150,24:08:05.076,,,1,0
+86,High Class Racing,Porsche 911 GT3 R (992) Evo26,Kerong Li|Anders Fjordbach|Hongli Ye|Harry King,classified,6,SP9 Pro-Am,13,150,24:09:15.655,,,1,0
+69,Doerr Motorsport GmbH,McLaren 720S-GT3,Timo Glock|Timo Scheider|Ben Dörr|Marvin Kirchhöfer,classified,8,SP9 Pro,14,150,24:13:39.240,,,1,0
+32,Toyo Tires with Ring Racing,Mercedes-AMG GT3,Yuichi Nakayama|Andreas Gülden|Tim Sandtler,classified,7,SP9 Pro-Am,15,149,24:17:31.513,,,1,0
+5,BLACK FALCON Team EAE,Porsche 911 GT3 R (992) Evo26,Mustafa Mehmet Kaya|Thomas Kiefer|Gabriele Piana|Mike Stursberg,classified,1,SP9 Am,16,147,24:14:08.002,,,1,0
+71,JUTA Racing,Audi R8 LMS GT3 evo II,Otto Blank|Pierre Kaffer|Björn Großmann|Christer Jöns,classified,8,SP9 Pro-Am,17,143,24:05:54.919,,,1,0
+3,Mercedes-AMG Team Verstappen Racing,Mercedes-AMG GT3,Max Verstappen|Lucas Auer|Jules Gounon|Daniel Juncadella,classified,9,SP9 Pro,18,135,24:05:28.247,,,1,0
+40,W.I.S Racing Team powered by Koopman Racing,BMW E89 Z4 (EVO 2013),Peter Posavac|Michael Funke|Volker Strycek|Juan Carlos Carmona Chavez,classified,2,SP9 Am,19,109,24:10:54.359,,,1,0
+11,Schnitzelalm Racing GmbH,Mercedes-AMG GT3,Kenneth Heyer|Jannes Fittje|Jay Mo Härtling|Philip Ellis,classified,9,SP9 Pro-Am,20,108,24:05:35.408,,,1,0
+36,Julian Reeh,BMW E89 Z4 (EVO 2013),Julian Reeh|Valentin Lachenmayer|Henry Walkenhorst|Christian Scherer,classified,3,SP9 Am,21,95,24:10:54.336,,,1,0
+55,Dinamic GT SRL,Porsche 911 GT3 R (992) Evo26,Michele Beretta|Alessandro Ghiretti|Joel Sturm|Loek Hartog,dnf,,SP9 Pro,,149,23:29:06.455,,,1,0
+130,Red Bull Team ABT,Lamborghini Huracan GT3 EVO2,Marco Mapelli|Nicky Catsburg|Nicholas Yelloly,dnf,,SP9 Pro,,128,20:11:14.035,,,1,0
+8,JUTA Racing,Audi R8 LMS GT3 evo II,Alexey Veremenko|SELV|Elia Erhart,dnf,,SP9 Am,,123,20:10:18.817,,,1,0
+26,PROsport racing,Mercedes-AMG GT3,Adam Christodoulou|Christopher Lulham|Mikaël Grenier|Marek Böckmann,dnf,,SP9 Pro,,115,18:10:51.946,,,1,0
+37,PROsport racing,Aston Martin Vantage AMR GT3,Guido Dumarey|Tobias Wahl|Markus Lönnroth|Christian Konnerth,dnf,,SP9 Am,,92,16:06:13.408,,,1,0
+7,Franz Konrad,Lamborghini Huracan GT3 EVO2,Patricija Stalidzane|Maximilian Paul|Christian Engelhart|Pavel Lefterov,dnf,,SP9 Pro,,69,11:13:50.872,,,1,0
+17,Dunlop Motorsport,Porsche 911 GT3 R (992) Evo26,Julien Andlauer|Dorian Boccolacci|Nico Menzel|Alessio Picariello,dnf,,SP9 Pro,,62,9:59:34.027,,,1,0
+65,HRT Ford Racing,Ford Mustang GT3 EVO (2026),Hubert Haupt|Vincent Kolb|David Schumacher|Colin Caresani,dnf,,SP9 Pro-Am,,60,9:43:57.346,,,1,0
+39,Walkenhorst Motorsport,Aston Martin Vantage AMR GT3 EVO,Henry Walkenhorst|Anders Buchardt|Nico Hantke|Mex Jansen,dnf,,SP9 Pro-Am,,59,9:53:55.516,,,1,0
+44,Falken Motorsports,Porsche 911 GT3 R (992) Evo26,Klaus Bachler|Tim Heinemann|Sven Müller|Morris Schuring,dnf,,SP9 Pro,,53,8:26:25.149,,,1,0
+1,ROWE RACING,BMW M4 GT3 EVO,Augusto Farfus|Raffaele Marciello|Jordan Pepper|Kelvin van der Linde,dnf,,SP9 Pro,,49,7:51:58.425,,,1,0
+33,KKrämer Racing,Audi R8 LMS GT3 evo II,Tobias Vazquez-Garcia|Fidel Leib|Michele Di Martino|Christopher Brück,dnf,,SP9 Pro-Am,,35,6:00:58.767,,,1,0
+786,Renazzo Motorsport,Lamborghini Huracan GT3 EVO2,Sak Nana|Christoph Breuer|Dieter Schmidtmann|Thomas Mutsch,dnf,,SP9 Am,,26,4:20:49.844,,,1,0
+911,Manthey Racing GmbH,Porsche 911 GT3 R (992) Evo26,Kevin Estre|Ayhancan Güven|Thomas Preining|Matt Campbell,dnf,,SP9 Pro,,24,3:41:48.858,,,1,0
+64,HRT Ford Racing,Ford Mustang GT3 EVO (2026),Arjun Maini|Fabio Scherer|David Schumacher|Frank Stippler,dnf,,SP9 Pro,,24,3:43:03.927,,,1,0
+16,Scherer Sport PHX,Audi R8 LMS GT3 evo II,Christopher Haase|Alexander Sims|Ben Green,dnf,,SP9 Pro,,16,2:31:09.357,,,1,0
+47,KCMG,Mercedes-AMG GT3,Nirei Fukuzumi|Naoya Gamou|Jesse Krohn|David Pittard,dnf,,SP9 Pro,,15,2:14:03.481,,,1,0
+45,REALIZE KONDO RACING with Rinaldi,Ferrari 296 GT3 Evo26,David Perel|Dennis Marschall|Thierry Vermeulen|Thomas Neubauer,dnf,,SP9 Pro,,14,2:03:43.130,,,1,0
+35,Walkenhorst Motorsport,Aston Martin Vantage AMR GT3 EVO,Felipe Fernandez Laser|Mateo Villagoméz|Dennis Fetzer|Stefan Aust,dnf,,SP9 Pro-Am,,3,37:09.499,,,1,527262
+84,Red Bull Team ABT,Lamborghini Huracan GT3 EVO2,Luca Engstler|Mirko Bortolotti|Patric Niederhauser,dsq,,SP9 Pro,,156,24:07:39.975,1:26.000,a stop-and-go time penalty,1,118795

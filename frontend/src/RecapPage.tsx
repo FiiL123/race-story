@@ -227,6 +227,10 @@ export function RecapPage({
   const from = Math.min(requestedFrom ?? 1, requestedTo ?? lastLap, lastLap);
   const to = Math.min(Math.max(requestedTo ?? lastLap, requestedFrom ?? 1), lastLap);
   const zoomed = from !== 1 || to !== lastLap;
+  const lapRanges = lastLap > 60 ? Array.from({ length: Math.ceil(lastLap / 40) }, (_, index) => {
+    const start = index * 40 + 1;
+    return { start, end: Math.min(lastLap, start + 39) };
+  }) : [];
   const shareUrl = new URL(makeUrl(rival?.number, from, to), window.location.origin).href;
   const copied = copyState?.url === shareUrl ? copyState.result : undefined;
   const leadersLaps = Math.max(...entries.filter((entry) => entry.category === car.category)
@@ -297,10 +301,27 @@ export function RecapPage({
                       {rivals.map((entry) => <option key={entry.number} value={entry.number}>#{entry.number} {entry.team}</option>)}
                     </select>
                   </label>
-                  <div className="range-heading">
-                    <span className="mono" aria-live="polite">{comparison.points.length ? lapRange(from, to) : 'No shared laps'}</span>
-                    {zoomed && <button className="text-button" type="button" onClick={() => onCompare(rival.number)}>Full race</button>}
-                  </div>
+                  {lapRanges.length > 0 ? (
+                    <label className="range-heading">
+                      <span>Lap range</span>
+                      <select className="control" value={zoomed ? from + '-' + to : ''}
+                        onChange={(event) => {
+                          const range = lapRanges.find(({ start, end }) => event.target.value === start + '-' + end);
+                          onCompare(rival.number, range?.start, range?.end);
+                        }}>
+                        <option value="">Full race · {lapRange(1, lastLap)}</option>
+                        {lapRanges.map(({ start, end }) => <option key={start} value={start + '-' + end}>{lapRange(start, end)}</option>)}
+                        {zoomed && !lapRanges.some(({ start, end }) => start === from && end === to) && (
+                          <option value={from + '-' + to}>{lapRange(from, to)}</option>
+                        )}
+                      </select>
+                    </label>
+                  ) : (
+                    <div className="range-heading">
+                      <span className="mono" aria-live="polite">{comparison.points.length ? lapRange(from, to) : 'No shared laps'}</span>
+                      {zoomed && <button className="text-button" type="button" onClick={() => onCompare(rival.number)}>Full race</button>}
+                    </div>
+                  )}
                 </div>
               </div>
               {comparison.points.some((point) => point.lap >= from && point.lap <= to && point.gap_ms !== null) ? (
@@ -330,6 +351,7 @@ export function RecapPage({
         <div>
           <h2>Timing sources</h2>
           <p>Official race classification and Wige Solutions timing.</p>
+          {!!car.clock_offset_ms && <p>Elapsed time for #{car.number} includes {raceTime(car.clock_offset_ms)} before its first timed lap.</p>}
           {!recap.time_reconciles && recap.lap_sum_ms !== null && car.official_time_ms !== null && (
             <p>#{car.number} lap sum {raceTime(recap.lap_sum_ms)} · Recorded result {raceTime(car.official_time_ms)}.</p>
           )}

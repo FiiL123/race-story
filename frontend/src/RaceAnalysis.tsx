@@ -84,7 +84,7 @@ function GapPanel({ entries, checkpoints }: { entries: Entry[]; checkpoints: Lea
               ))}
             </div>
           </details>
-          <p className="analysis-caption">Gaps use cumulative time at the same lap count, among cars on a shared timing clock. Finish penalties appear in the classification.</p>
+          <p className="analysis-caption">Gaps use elapsed time at the same lap count, among cars on a shared timing clock. Finish penalties appear in the classification.</p>
         </>
       ) : <p className="analysis-caption">No shared lap timing is available for this field.</p>}
     </section>

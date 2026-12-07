@@ -99,6 +99,24 @@
 .season-results .season-entry { grid-template-columns: 3rem minmax(0, 1fr) max-content 1rem; }
 .season-entry-round { color: var(--muted); font-size: .72rem; white-space: nowrap; }
 .round-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.standalone-race {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #3c5a51;
+  border-left: 3px solid var(--positive);
+  border-radius: 9px;
+  background: linear-gradient(110deg, #1d2b2a, #172023);
+  text-decoration: none;
+}
+.standalone-race:hover { border-color: #518a79; background: #192825; }
+.standalone-race h3 { margin-block: .3rem; font-size: 1.08rem; line-height: 1.28; letter-spacing: -.025em; }
+.standalone-race .muted, .standalone-race > strong { font-size: .76rem; }
+.standalone-race > strong { color: var(--positive); }
 .round-card { display: flex; min-width: 0; }
 .round-card-link {
   display: flex;

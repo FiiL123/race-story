@@ -18,12 +18,13 @@ def test_import_matches_classification():
     assert [note.split()[0] for note in notes if "official time differs" in note] == ["#37"]
 
 
-@pytest.mark.parametrize(("round_number", "entry_count", "winner"), [
-    (2, 26, "99"), (3, 15, "77"), (5, 32, "16"), (6, 17, "17"),
-    (7, 20, "80"), (8, 22, "77"), (9, 18, "44"), (10, 19, "17"),
+@pytest.mark.parametrize(("race_id", "entry_count", "winner"), [
+    ("nls-2026-02", 26, "99"), ("nls-2026-03", 15, "77"), ("nls-2026-05", 32, "16"),
+    ("nls-2026-06", 17, "17"), ("nls-2026-07", 20, "80"), ("nls-2026-08", 22, "77"),
+    ("nls-2026-09", 18, "44"), ("nls-2026-10", 19, "17"), ("n24-2026", 41, "80"),
 ])
-def test_season_import_reconciles_every_classified_entry(round_number, entry_count, winner):
-    event = load_event(f"nls-2026-{round_number:02}")
+def test_season_import_reconciles_every_classified_entry(race_id, entry_count, winner):
+    event = load_event(race_id)
     validate_event(event)
     assert len(event.entries) == entry_count
     assert next(entry.number for entry in event.entries if entry.sp9_position == 1) == winner
@@ -32,7 +33,7 @@ def test_season_import_reconciles_every_classified_entry(round_number, entry_cou
             continue
         laps = event.laps[entry.number]
         assert len(laps) == entry.completed_laps
-        assert sum(lap.duration_ms for lap in laps) + entry.penalty_ms == entry.official_time_ms
+        assert sum(lap.duration_ms for lap in laps) + entry.clock_offset_ms + entry.penalty_ms == entry.official_time_ms
 
 
 def test_invalid_stop_link_rejected():

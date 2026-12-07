@@ -29,5 +29,16 @@
     { "id": "nls-2026-08", "label": "NLS 8", "name": "65. ADAC Reinoldus-Langstreckenrennen", "date": "2026-09-12", "hours": 4, "status": "completed" },
     { "id": "nls-2026-09", "label": "NLS 9", "name": "66. ADAC ACAS Cup", "date": "2026-09-13", "hours": 4, "status": "completed" },
     { "id": "nls-2026-10", "label": "NLS 10", "name": "2. NLS Sportwarte-Trophy", "date": "2026-10-10", "hours": 4, "status": "completed" }
+  ],
+  "events": [
+    {
+      "id": "n24-2026",
+      "label": "Nürburgring 24h",
+      "name": "54th ADAC RAVENOL 24 Hours of Nürburgring",
+      "date": "2026-05-16",
+      "end_date": "2026-05-17",
+      "hours": 24,
+      "status": "completed"
+    }
   ]
 }

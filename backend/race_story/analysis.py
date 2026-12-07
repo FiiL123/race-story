@@ -59,15 +59,19 @@ class Fight:
     end_gap_ms: int
 
 
-def lap_totals(laps: list[Lap]) -> dict[int, int]:
+def lap_totals(laps: list[Lap], clock_offset_ms: int = 0) -> dict[int, int]:
     totals = {}
-    elapsed = 0
+    elapsed = clock_offset_ms
     for expected, lap in enumerate(laps, start=1):
         if lap.number != expected:
             break
         elapsed += lap.duration_ms
         totals[lap.number] = elapsed
     return totals
+
+
+def time_reconciles(entry: Entry, lap_sum: int | None) -> bool:
+    return lap_sum is not None and lap_sum + entry.clock_offset_ms + entry.penalty_ms == entry.official_time_ms
 
 
 def build_gap_series(
@@ -78,8 +82,8 @@ def build_gap_series(
 ) -> list[GapPoint]:
     selected_by_lap = {lap.number: lap for lap in selected_laps}
     rival_by_lap = {lap.number: lap for lap in rival_laps}
-    selected_totals = lap_totals(selected_laps)
-    rival_totals = lap_totals(rival_laps)
+    selected_totals = lap_totals(selected_laps, selected.clock_offset_ms)
+    rival_totals = lap_totals(rival_laps, rival.clock_offset_ms)
     shared_clock = selected.clock_group is not None and selected.clock_group == rival.clock_group
     pit_windows = {
         number for lap in (*selected_laps, *rival_laps) if lap.pit
@@ -120,8 +124,8 @@ def summarize_finish(
 ) -> Finish:
     a = lap_totals(selected_laps).get(selected.completed_laps)
     b = lap_totals(rival_laps).get(rival.completed_laps)
-    selected_reconciles = a is not None and a + selected.penalty_ms == selected.official_time_ms
-    rival_reconciles = b is not None and b + rival.penalty_ms == rival.official_time_ms
+    selected_reconciles = time_reconciles(selected, a)
+    rival_reconciles = time_reconciles(rival, b)
     same_classified_distance = (
         selected.status == rival.status == "classified"
         and selected.completed_laps == rival.completed_laps
@@ -133,7 +137,7 @@ def summarize_finish(
         else None
     )
     raw_gap = (
-        b - a
+        b + rival.clock_offset_ms - a - selected.clock_offset_ms
         if same_classified_distance and shared_clock and selected_reconciles and rival_reconciles
         and a is not None and b is not None
         else None
