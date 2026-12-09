@@ -58,3 +58,9 @@ The Nürburgring 24 Hours bundle is under `data/n24-2026`. The amended final cla
 The 24h sector table includes complete nine-sector records that match the lap duration in the lap report. The sector report numbers each lap of #35 and #84 one higher than the lap report. The table uses the lap report numbers for both cars. Theoretical best laps sum each car's fastest verified sectors outside lap 1 and pit windows.
 
 The eight completed NLS rounds use the same split checks. NLS 5 uses the nine-sector 24h layout. The other rounds have five official splits on the 24.358 km layout. Their map boundaries are approximate. They use the NLS circuit outline and the checkpoints inferred by comparing split durations and speed readings with the nine-sector reports.
+
+## License
+
+Ring Replay's original software is available under the PolyForm Noncommercial License 1.0.0. For commercial use beyond its permissions, contact the project maintainer for a separate license. [License text](LICENSE)
+
+Third-party code and fonts carry their own license terms. The race manifests identify the sources of official timing and results. The homepage photograph by Danosaur jr is available under CC BY-SA 4.0. [Homepage photograph](https://commons.wikimedia.org/wiki/File:Falken-Porsche-33-44_N24H_D%C3%B6ttingerH%C3%B6he.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
