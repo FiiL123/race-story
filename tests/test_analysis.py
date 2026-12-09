@@ -2,7 +2,8 @@ from dataclasses import replace
 
 from race_story.analysis import Fight, GapPoint, build_gap_series, find_moments, rank_rivals, summarize_finish
 from race_story.importer import load_event, validate_event
-from race_story.recap import build_recap, write_event_bundle
+from race_story.catalog import build_catalog
+from race_story.recap import build_recap
 
 
 def test_featured_comparison_reproduces_official_reports():
@@ -66,7 +67,7 @@ def test_missing_laps_and_unknown_start_groups_leave_gaps_unavailable():
 def test_24_hour_elapsed_clock_accounts_for_late_first_timed_lap():
     event = load_event("n24-2026")
     cars = {entry.number: entry for entry in event.entries}
-    assert sum(map(len, event.laps.values())) == 4307
+    assert sum(map(len, event.laps.values())) == 10379
     assert cars["84"].status == "dsq"
     assert cars["84"].clock_offset_ms == 118_795
     assert cars["67"].penalty_ms == 87_000
@@ -78,15 +79,15 @@ def test_24_hour_elapsed_clock_accounts_for_late_first_timed_lap():
     assert comparison["finish"]["official_gap_ms"] is None
 
 
-def test_ranking_ties_and_reproducible_bundle(tmp_path):
+def test_ranking_ties_and_reproducible_database(tmp_path):
     base = Fight("23", 10, 4, 1, 1500, False, 1, 3, 2500, 1500)
     rivals = [replace(base, number="35", raw_finish_gap_ms=None), replace(base, number="22"), base,
               replace(base, number="123", raw_finish_gap_ms=-1000)]
     assert [fight.number for fight in rank_rivals(rivals)] == ["123", "22", "23"]
 
     event = load_event("nls-2026-08")
-    first = write_event_bundle(event, tmp_path).read_bytes()
-    assert first == write_event_bundle(event, tmp_path).read_bytes()
+    first = build_catalog(tmp_path, [event]).read_bytes()
+    assert first == build_catalog(tmp_path, [event]).read_bytes()
 
 
 def test_moments_pick_biggest_continuous_loss_and_gain():

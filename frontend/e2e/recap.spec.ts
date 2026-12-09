@@ -50,7 +50,7 @@ test('keyboard search finds numbered cars, drivers and accented teams', async ({
   await choose.press('Enter');
   const search = page.getByRole('searchbox', { name: 'Find a car' });
   await expect(search).toBeFocused();
-  await expect(page.locator('.picker-option')).toHaveCount(22);
+  await expect(page.locator('.picker-option')).toHaveCount(76);
   for (const query of ['#23', 'Gamota', 'Zsigo']) {
     await search.fill(query);
     await expect(page.locator('.picker-option').filter({ hasText: 'Gamota Racing' })).toBeVisible();
@@ -76,9 +76,50 @@ test('keyboard search finds numbered cars, drivers and accented teams', async ({
   await expect(page.getByRole('heading', { name: 'PROsport racing' })).toBeVisible();
 });
 
-test('season calendar opens a race, filters the SP9 field, and finds a car recap', async ({ page }) => {
+test('the landing page links to both seasons and both featured duels', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The Ring\.\s*Lap by lap\./i);
+  await page.getByRole('link', { name: 'Explore seasons' }).click();
+  await expect(page).toHaveURL('/#seasons');
+  await page.getByRole('link', { name: 'View 2027 calendar' }).click();
+  await expect(page.getByRole('heading', { name: '2027 Season' })).toBeVisible();
+  await expect(page.getByText('Provisional date')).toHaveCount(8);
+  await page.getByRole('link', { name: '2026 season', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '2026 Season' })).toBeVisible();
+  await page.getByRole('link', { name: 'Seasons', exact: true }).click();
+  await expect(page).toHaveURL('/#seasons');
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await page.getByRole('link', { name: 'Ring Replay home' }).click();
+  await expect(page).toHaveURL('/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await expect(page.getByRole('heading', { name: '#80 RAVENOL vs. #3 Verstappen' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Replay laps 1–132' })).toHaveAttribute(
+    'href', '/races/n24-2026/cars/80?rival=3&from=1&to=132',
+  );
+  await page.getByRole('link', { name: 'Watch the 24h duel' }).click();
+  await expect(page).toHaveURL('/races/n24-2026/cars/80?rival=3&from=1&to=132');
+  await expect(page.getByRole('heading', { name: /Mercedes-AMG Team RAVENOL/ })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Compare with' })).toHaveValue('3');
+  await expect(page.locator('.gap-chart canvas')).toBeVisible();
+  await page.goBack();
+  await page.getByRole('link', { name: 'Replay the NLS 8 duel' }).click();
+  await expect(page).toHaveURL('/races/nls-2026-08/cars/23?rival=123&from=19&to=23');
+  await expect(page.getByRole('heading', { name: 'Gamota Racing' })).toBeVisible();
+});
+
+test('the 24h chart keeps the battle readable when late gaps spike', async ({ page }) => {
+  await page.goto('/races/n24-2026/cars/80?rival=3');
+  await expect(page.getByText(/Triangles mark 2 gaps outside/)).toBeVisible();
+  await page.getByRole('button', { name: 'Show full scale' }).click();
+  await expect(page.getByText('Showing all gap values.')).toBeVisible();
+  await page.getByRole('button', { name: 'Focus on the battle' }).click();
+  await expect(page.getByText(/Triangles mark 2 gaps outside/)).toBeVisible();
+});
+
+test('season calendar opens a race, filters the race field, and finds a car recap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?year=2026');
   await expect(page.getByRole('heading', { name: '2026 Season' })).toBeVisible();
   await expect(page.locator('.round-card')).toHaveCount(10);
   await expect(page.locator('a.round-card-link')).toHaveCount(8);
@@ -86,8 +127,8 @@ test('season calendar opens a race, filters the SP9 field, and finds a car recap
   await expect(page.getByText('Abandoned · No official result')).toBeVisible();
   await page.getByRole('link', { name: /NLS 2 .*Barbarossapreis/ }).click();
   await expect(page).toHaveURL('/races/nls-2026-02');
-  await expect(page.getByRole('heading', { name: 'SP9 field' })).toBeVisible();
-  await expect(page.locator('.race-entry')).toHaveCount(26);
+  await expect(page.getByRole('heading', { name: 'Race field' })).toBeVisible();
+  await expect(page.locator('.race-entry')).toHaveCount(74);
   await page.getByRole('button', { name: 'SP9 Pro', exact: true }).click();
   await expect(page.locator('.race-entry')).toHaveCount(15);
   await page.getByRole('searchbox', { name: 'Find a team, car, or driver' }).fill('Verstappen');
@@ -102,8 +143,8 @@ test('season calendar opens a race, filters the SP9 field, and finds a car recap
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('homepage search finds races and car recaps across the season', async ({ page }) => {
-  await page.goto('/');
+test('season search finds races and car recaps across the season', async ({ page }) => {
+  await page.goto('/?year=2026');
   const search = page.getByRole('searchbox', { name: 'Search the season' });
   const cars = page.getByRole('list', { name: 'Matching car recaps' });
 
@@ -116,7 +157,7 @@ test('homepage search finds races and car recaps across the season', async ({ pa
   await expect(cars).not.toContainText('#123');
 
   await search.fill('Muhlner');
-  await expect(cars.getByRole('link')).toHaveCount(5);
+  await expect(cars.getByRole('link', { name: /#123 Mühlner Motorsport.*NLS 8/ })).toBeVisible();
   await search.fill('Antal Zsigo');
   await expect(cars.getByRole('link', { name: /#23 Gamota Racing.*NLS 8/ })).toBeVisible();
   await cars.getByRole('link', { name: /#23 Gamota Racing.*NLS 8/ }).click();
@@ -130,12 +171,31 @@ test('homepage search finds races and car recaps across the season', async ({ pa
   await expect(page.locator('.round-card')).toHaveCount(10);
 });
 
-test('the 24-hour race is a separate event with full-distance timing and lap ranges', async ({ page }) => {
+test('driver search finds an accented name and opens entries across races', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await page.getByRole('link', { name: 'Drivers', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search drivers' }).fill('muller tobias');
+  await page.getByRole('link', { name: /Tobias Müller.*8 races/ }).click();
+  await expect(page.getByRole('heading', { name: 'Tobias Müller', exact: true })).toBeVisible();
+  const entries = page.getByRole('list', { name: 'Race entries' });
+  await expect(entries.getByRole('link')).toHaveCount(8);
+  await expect(entries.getByRole('link', { name: /NLS 8/ })).toHaveAttribute('href', '/races/nls-2026-08/cars/48');
+  await entries.getByRole('link', { name: /Nürburgring 24h/ }).click();
+  await expect(page).toHaveURL('/races/n24-2026/cars/48');
+  await expect(page.locator('.hero-drivers').getByRole('link', { name: 'Tobias Müller' })).toBeVisible();
+  await page.goBack();
+  await page.getByRole('link', { name: '← Drivers' }).click();
+  await expect(page.getByRole('searchbox', { name: 'Search drivers' })).toHaveValue('muller tobias');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('the 24-hour race is a separate event with full-distance timing and lap ranges', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?year=2026');
   await page.getByRole('link', { name: /54th ADAC RAVENOL 24 Hours of Nürburgring/ }).click();
   await expect(page).toHaveURL('/races/n24-2026');
-  await expect(page.locator('.race-entry')).toHaveCount(41);
+  await expect(page.locator('.race-entry')).toHaveCount(93);
   await page.getByRole('link', { name: 'Race analysis', exact: true }).click();
   await expect(page.getByRole('slider', { name: 'Leader chart lap' })).toHaveAttribute('max', '156');
   await expect(page.getByRole('row').filter({ hasText: 'Red Bull Team ABT' }).filter({ hasText: 'DSQ' })).toBeVisible();
@@ -344,4 +404,21 @@ test('NLS uses the official five splits and the Qualifier uses the nine-sector l
   const qualifier = page.getByRole('region', { name: 'Pass hotspots' });
   await expect(qualifier.getByRole('img', { name: 'Nürburgring 24h circuit showing 9 timed sectors' })).toBeVisible();
   await expect(qualifier).toContainText('25.378 km');
+});
+
+test('CUP2 standings, timing and driver search share the new entries', async ({ page }) => {
+  await page.goto('/races/nls-2026-08');
+  await page.getByRole('button', { name: 'CUP2', exact: true }).click();
+  await expect(page.locator('.race-entry')).toHaveCount(12);
+  await page.getByRole('link', { name: 'Race analysis', exact: true }).click();
+  await page.getByRole('button', { name: 'CUP2', exact: true }).click();
+  await expect(page.locator('.race-lap-plot-gap canvas')).toBeVisible();
+  const classification = page.getByRole('region', { name: 'Race classification table' });
+  await classification.getByRole('link', { name: /#900 BLACK FALCON/ }).click();
+  await expect(page.locator('.gap-chart canvas')).toBeVisible();
+  await page.locator('.hero-drivers').getByRole('link', { name: 'Alexander Hardt' }).click();
+  await page.getByRole('link', { name: /Alexander Hardt.*races/ }).click();
+  const entries = page.getByRole('list', { name: 'Race entries' });
+  await expect(entries).toContainText('Nürburgring 24h');
+  await expect(entries).toContainText('CUP2');
 });

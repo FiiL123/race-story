@@ -49,7 +49,7 @@ class Entry(BaseModel):
 class Lap(BaseModel):
     number: PositiveInt
     duration_ms: PositiveInt
-    driver_code: PositiveInt
+    driver_code: PositiveInt | None
     pit: bool
     page: PositiveInt
 

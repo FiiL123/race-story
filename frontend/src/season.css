@@ -99,6 +99,7 @@
 .season-results .season-entry { grid-template-columns: 3rem minmax(0, 1fr) max-content 1rem; }
 .season-entry-round { color: var(--muted); font-size: .72rem; white-space: nowrap; }
 .round-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.standalone-schedule { margin-bottom: 12px; }
 .standalone-race {
   display: flex;
   align-items: center;

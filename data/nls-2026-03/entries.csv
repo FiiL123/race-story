@@ -1,16 +1,72 @@
-number,team,model,drivers,status,position,category,sp9_position,completed_laps,official_time,penalty,penalty_reason,clock_group
-77,Schubert Motorsport,BMW M4 GT3 EVO,Marco Wittmann|Philipp Eng|Robin Frijns,classified,1,SP9 Pro,1,28,4:08:08.316,,,1
-911,Manthey,Porsche 911 GT3 R,Ayhancan Güven|Matt Campbell,classified,2,SP9 Pro,2,28,4:08:30.075,,,1
-65,HRT Ford Racing,Ford Mustang GT3,Dennis Olsen|Frédéric Vervisch|Christopher Mies|Vincent Kolb,classified,3,SP9 Pro,3,28,4:08:37.021,,,1
-47,KCMG,Mercedes-AMG GT3,Kamui Kobayashi|Jesse Krohn|Edoardo Liberati|David Pittard,classified,4,SP9 Pro,4,28,4:09:33.991,,,1
-23,Gamota Racing,BMW M4 GT3 EVO,Antal Zsigo|Moritz Kranz|David Jahn,classified,1,SP9 Pro-Am,5,28,4:11:00.812,,,1
-5,BLACK FALCON Team EAE,Porsche 911 GT3 R,Daan Arrow|Mustafa Mehmet Kaya|Mike Stursberg,classified,1,SP9 Am,6,28,4:11:42.812,,,1
-786,Renazzo Motorsport,Lamborghini Huracan GT3 EVO II,Sak Nana|Christoph Breuer|Dieter Schmidtmann|Thomas Mutsch,classified,2,SP9 Am,7,28,4:12:20.778,,,1
-4,Goroyan RT by Car Collection,Porsche 911 GT3 R,Artur Goroyan|Oleg Kvitka|Nathanael Berthon,classified,2,SP9 Pro-Am,8,28,4:15:49.402,,,1
-32,Toyo Tires with Ring Racing,Mercedes-AMG GT3,Yuichi Nakayama|Andreas Gülden|Tim Sandtler,classified,3,SP9 Pro-Am,9,27,4:09:17.276,,,1
-9,JUTA Racing,Audi R8 LMS,Otto Blank|Pierre Kaffer|Björn Großmann,classified,4,SP9 Pro-Am,10,27,4:10:40.361,2:13.000,speeding in a Code 60 zone and overtaking under yellow,1
-37,PROsport racing,Aston Martin Vantage GT3,Guido Dumarey|Maxime Dumarey|Markus Lönnroth,classified,3,SP9 Am,11,26,4:10:40.699,,,1
-7,Konrad Motorsport,Lamborghini Huracan GT3,Patricija Stalidzane|Christian Engelhart|Pavel Lefterov,dnf,,SP9 Pro,,16,2:22:50.274,,,1
-33,KKraemer Racing,Audi R8 GT3 EVO II,Tobias Vazquez-Garcia|Fidel Leib|Martino Michele di,dns,,SP9 Pro-Am,,0,,,,
-40,Peter Posavac,BMW Z4 GT3,Peter Posavac|Michael Funke|Frank Nikolaus,dnf,,SP9 Am,,4,39:36.212,,,1
-44,Falken Motorsports,Porsche 911 GT3 R,Klaus Bachler|Benjamin Leuchter,dsq,,SP9 Pro,,15,2:39:02.708,,,1
+number,team,model,drivers,status,position,category,sp9_position,completed_laps,official_time,penalty,penalty_reason,clock_group,clock_offset_ms
+77,Schubert Motorsport,BMW M4 GT3 EVO,Marco Wittmann|Philipp Eng|Robin Frijns,classified,1,SP9 Pro,1,28,4:08:08.316,,,1,
+911,Manthey,Porsche 911 GT3 R,Ayhancan Güven|Matt Campbell,classified,2,SP9 Pro,2,28,4:08:30.075,,,1,
+65,HRT Ford Racing,Ford Mustang GT3,Dennis Olsen|Frédéric Vervisch|Christopher Mies|Vincent Kolb,classified,3,SP9 Pro,3,28,4:08:37.021,,,1,
+47,KCMG,Mercedes-AMG GT3,Kamui Kobayashi|Jesse Krohn|Edoardo Liberati|David Pittard,classified,4,SP9 Pro,4,28,4:09:33.991,,,1,
+23,Gamota Racing,BMW M4 GT3 EVO,Antal Zsigo|Moritz Kranz|David Jahn,classified,1,SP9 Pro-Am,5,28,4:11:00.812,,,1,
+5,BLACK FALCON Team EAE,Porsche 911 GT3 R,Daan Arrow|Mustafa Mehmet Kaya|Mike Stursberg,classified,1,SP9 Am,6,28,4:11:42.812,,,1,
+786,Renazzo Motorsport,Lamborghini Huracan GT3 EVO II,Sak Nana|Christoph Breuer|Dieter Schmidtmann|Thomas Mutsch,classified,2,SP9 Am,7,28,4:12:20.778,,,1,
+4,Goroyan RT by Car Collection,Porsche 911 GT3 R,Artur Goroyan|Oleg Kvitka|Nathanael Berthon,classified,2,SP9 Pro-Am,8,28,4:15:49.402,,,1,
+32,Toyo Tires with Ring Racing,Mercedes-AMG GT3,Yuichi Nakayama|Andreas Gülden|Tim Sandtler,classified,3,SP9 Pro-Am,9,27,4:09:17.276,,,1,
+9,JUTA Racing,Audi R8 LMS,Otto Blank|Pierre Kaffer|Björn Großmann,classified,4,SP9 Pro-Am,10,27,4:10:40.361,2:13.000,speeding in a Code 60 zone and overtaking under yellow,1,
+37,PROsport racing,Aston Martin Vantage GT3,Guido Dumarey|Maxime Dumarey|Markus Lönnroth,classified,3,SP9 Am,11,26,4:10:40.699,,,1,
+7,Konrad Motorsport,Lamborghini Huracan GT3,Patricija Stalidzane|Christian Engelhart|Pavel Lefterov,dnf,,SP9 Pro,,16,2:22:50.274,,,1,
+33,KKraemer Racing,Audi R8 GT3 EVO II,Tobias Vazquez-Garcia|Fidel Leib|Martino Michele di,dns,,SP9 Pro-Am,,0,,,,,
+40,Peter Posavac,BMW Z4 GT3,Peter Posavac|Michael Funke|Frank Nikolaus,dnf,,SP9 Am,,4,39:36.212,,,1,
+44,Falken Motorsports,Porsche 911 GT3 R,Klaus Bachler|Benjamin Leuchter,dsq,,SP9 Pro,,15,2:39:02.708,,,1,
+650,Adrenalin Motorsport Team Mainhattan Wheels,BMW M240i Racing Cup,Sven Markert|Edoardo Bugane|Tim Lukas Müller|Yannick Fübrich,classified,1,BMW M240i,,25,4:11:50.437,,,2,0
+651,Adrenalin Motorsport Team Mainhattan Wheels,BMW M240i Racing Cup,Bejamin Albers|Nico Silva|Santiago Baztarrica,classified,2,BMW M240i,,25,4:12:07.358,,,2,0
+652,Adrenalin Motorsport Team Mainhattan Wheels,BMW M240i Racing Cup,Lars Harbeck|Aldrin Opran|Harry King,classified,3,BMW M240i,,24,4:06:25.256,,,2,0
+653,Adrenalin Motorsport Team Mainhattan Wheels,BMW M240i Racing Cup,Axel Soyez|Hermann Vortkamp|Alboretto,classified,4,BMW M240i,,24,4:09:09.124,,,2,0
+669,Keeevin Motorsport,BMW M240i Racing Cup,Riccardo Petrolo|Maximilian Kurz|Zeynel Babacan,classified,5,BMW M240i,,24,4:11:28.628,,,2,0
+664,Filip Hoenjet,BMW M240i Racing Cup,Filip Hoenjet|Sarah ganser,classified,6,BMW M240i,,24,4:12:29.255,,,2,0
+667,Aiden Mulready,BMW M240i Racing Cup,Aiden Mulready|Andreas Simon|Pedro Zaiter,classified,7,BMW M240i,,23,4:09:34.614,,,2,0
+658,Hakan Sari,BMW M240i Racing Cup,Hakan Sari|Recep Sari,classified,8,BMW M240i,,23,4:09:46.156,3:00.000,Fahrer Nummer 2 hat keine Runde im Rennen absolviert,2,0
+665,Giti Tires Motorsport by WS Racing,BMW M240i Racing Cup,Ulf Steffens|Jan Ullrich|John Van Der Sanden,dnf,,BMW M240i,,11,2:11:45.440,1:00.000,Nachstarter ins Rennen aus der Boxengasse - 1 Minute Zeitzuschlag,2,0
+677,asBest Racing,BMW M240i Racing Cup,Marco Grilli|Thomas Alpiger,dnf,,BMW M240i,,9,2:06:03.788,,,2,0
+901,SRS Team Sorg Rennsport,Porsche 911 GT3 Cup,Patrik Grütter|Fabio Grosse,classified,1,CUP2,,28,4:14:01.721,,,1,0
+900,BLACK FALCON Team ZIMMERMANN,Porsche 911 GT3 Cup,Alexander Hardt|Benjamin Hites|Benjamin Koslowski,classified,2,CUP2,,28,4:14:04.826,,,1,0
+904,Mühlner Motorsport,Porsche 911 GT3 Cup,Nico Bastian|Martin Rump,classified,3,CUP2,,28,4:15:24.646,,,1,0
+910,Smyrlis Racing,Porsche 911 GT3 Cup,Alex Koch|Klaus Koch|Niklas Koch,classified,4,CUP2,,27,4:12:05.627,,,1,0
+926,Smyrlis Racing,Porsche 911 GT3 Cup,Jürgen Oehler|Leonidas Karavasili,classified,5,CUP2,,27,4:15:33.380,0:30.000,Überholvorgang unter gelb - Zeitersatzstrafe,1,0
+919,Robin Chrzanowski,Porsche 911 GT3 Cup,Robin Chrzanowski|Kersten Jodexnis|Richard-Sven Karl Jodexnis,classified,6,CUP2,,27,4:17:15.349,,,1,0
+925,Huber Motorsport,Porsche 911 GT3 Cup,Jonathan Miller|Jaden Lander|Jake Walker,classified,7,CUP2,,27,4:17:15.678,,,1,0
+935,RPM Racing,Porsche 911 GT3 Cup,Tracy Krohn|Niclas Jönsson,classified,8,CUP2,,26,4:09:17.337,,,1,0
+906,Ralf-Peter Bonk,Porsche 911 GT3 Cup,Ralf-Peter Bonk|Marco Van Ramshorst,classified,9,CUP2,,26,4:09:43.370,,,1,0
+915,SRS Team Sorg Rennsport,Porsche 911 GT3 Cup,Max Schlichenmeier|Stefan Beyer|Bernhard Wagner,classified,10,CUP2,,26,4:10:41.466,,,1,0
+908,Hofor Racing,Porsche 911 GT3 Cup,Michael Kroll|Torsten Kratz|Alexander Prinz|Thomas Mühlenz,classified,11,CUP2,,23,4:14:35.378,,,1,0
+921,Mühlner Motorsport,Porsche 911 GT3 Cup,Joshua Bednarski|Tim Scheerbarth,dnf,,CUP2,,25,3:45:24.638,,,1,0
+909,KKraemer Racing,Porsche 911 GT3 Cup,Peter Sander|Leo Messenger|Karsten Krämer,dnf,,CUP2,,22,3:26:26.078,,,1,0
+902,Team LIQUI MOLY by BLACK FALCON,Porsche 911 GT3 Cup,Ryan Harrison|Raphael Rennhofer|Leon Wassertheurer,dnf,,CUP2,,14,2:11:29.679,,,1,0
+953,Smyrlis Racing,Porsche 718 Cayman GT4 CS,Oskar Sandberg|Alexander Fielenbach,classified,1,CUP3,,27,4:14:05.725,,,2,0
+959,SRS Team Sorg Rennsport,Porsche 718 Cayman GT4 CS,Heiko Eichenberg|Calvin de Groot,classified,2,CUP3,,27,4:14:39.786,,,2,0
+962,W&S Motorsport,Porsche 718 Cayman GT4 CS,Lorenz Stegmann|Moritz Oberheim|Finn Zulauf,classified,3,CUP3,,26,4:05:57.773,,,2,0
+961,W&S Motorsport,Porsche 718 Cayman GT4 CS,Marius Rauer|Michal Makes|Toby Goodman,classified,4,CUP3,,26,4:07:23.495,,,2,0
+944,Leonard Oehme,Porsche 718 Cayman GT4 CS,Leonard Oehme|Moritz Oehme,classified,5,CUP3,,26,4:07:41.199,,,2,0
+971,Franz Linden,Porsche 718 Cayman GT4 CS,Franz Linden|Arne Hoffmeister|Erik Braun,classified,6,CUP3,,26,4:07:56.940,,,2,0
+977,Nick Wüstenhagen,Porsche 718 Cayman GT4 CS,Nick Wüstenhagen|Moritz Wiskirchen|Fabio Sacchi,classified,7,CUP3,,26,4:09:16.588,,,2,0
+969,SRS Team Sorg Rennsport,Porsche 718 Cayman GT4 CS,Tommy Graberg|Maximilian Eisberg,classified,8,CUP3,,26,4:13:11.905,,,2,0
+982,W&S Motorsport,Porsche 718 Cayman GT4 CS,Christoph Krombach|Oliver Kunz|Lion Düker,classified,9,CUP3,,26,4:14:57.809,,,2,0
+945,Renazzo Motorsport,Porsche 718 Cayman GT4 CS,Markus Nölken|Alexander Meixner,classified,10,CUP3,,26,4:15:07.605,,,2,0
+939,Axel Sartingen,Porsche 718 Cayman GT4 CS,Axel Sartingen|Nils Schwenk|Simon van Roon,classified,11,CUP3,,25,4:06:28.680,,,2,0
+952,Smyrlis Racing,Porsche 718 Cayman GT4 CS,Christian Kraus|Peder Saltvedt|Eirik Wenaas-Schei,classified,12,CUP3,,25,4:07:49.658,,,2,0
+979,SRS Team Sorg Rennsport,Porsche 718 Cayman GT4 GS,Maximilian|Christoph Blümer|Damon Surzyshyn,classified,13,CUP3,,25,4:09:57.936,,,2,0
+980,Lionspeed GP,Porsche 718 Cayman GT4 CS,Adam Adelson|Bruno Spengler,classified,14,CUP3,,23,4:06:46.290,,,2,0
+989,Lionspeed GP,Porsche 718 Cayman GT4 CS,Joel Monegro|Jake Hill,classified,15,CUP3,,23,4:15:12.671,,,2,0
+951,Smyrlis Racing,Porsche 718 Cayman GT4 CS,Constantin Laube|Henry Lindloff|Max Rosam,classified,16,CUP3,,20,4:07:42.451,,,2,3009620
+941,Adrenalin Motorsport Team Mainhattan Wheels,Porsche 718 Cayman GT4 CS,Stefan Kruse|Adrian Rziczny|David Vogt,dnf,,CUP3,,23,3:43:00.701,,NLS3: Sportkomissar-Entscheidung 3: Zurückversetzung um 10 Plätze in der Startaufstellung beim,2,0
+949,SRS Team Sorg Rennsport,Porsche 718 Cayman GT4 CS,Darian Donkel|Akshay Gupta|Aaron Wenisch,dnf,,CUP3,,14,2:14:11.477,,,2,0
+950,Schmickler Performance powered by Ravenol,Porsche 718 Cayman GT4 CS,Horst Baumann|Stefan Schmickler|Kai Riemer,dnf,,CUP3,,11,1:43:52.611,,,2,0
+966,asBest Racing,Porsche 718 Cayman GT4 CS,Kim Berwanger|Jan-Niklas Stieler|René Höber,dnf,,CUP3,,8,1:14:23.066,,,2,0
+967,Javier Ripoll,Porsche 718 Cayman GT4 CS,Javier Ripoll|Karim Sekkat|Pippa Mann,dnf,,CUP3,,3,29:14.283,,,2,0
+960,Schmickler Performance powered by Ravenol,Porsche 718 Cayman GT4 CS,Yasser Shahin|Marco Seefried,dnf,,CUP3,,0,,,,,0
+177,AV Racing by BLACK FALCON,BMW M4 GT4 EVO,Malcolm Harrison|David Ogburn|Alexandru Vasilescu,classified,1,SP10,,26,4:09:34.110,,,1,0
+180,AV Racing by BLACK FALCON,BMW M4 GT4 EVO,Judson Holt|Denny Stripling|Russ Turner,classified,2,SP10,,26,4:10:28.933,,,1,0
+176,PROsport racing,Mercedes-AMG GT4,Anton Abee|Yannik Himmels|Jörg Viebahn,classified,3,SP10,,25,4:08:14.822,,,1,0
+189,Hofor Racing by Bonk Motorsport,BMW M4 GT4,Martin Kroll|Michael Bonk,classified,4,SP10,,25,4:09:58.764,,,1,0
+174,PROsport racing,Mercedes-AMG GT4,Jacques Derenne|Kyle Tilley,classified,5,SP10,,25,4:12:02.875,,,1,0
+175,PROsport racing,Aston Martin Vantage GT4,Gustav Bard|Patrick Skoog,classified,6,SP10,,25,4:13:27.898,,,1,0
+164,W&S Motorsport,Porsche 718 Cayman GT4 CS RS,Stephan Brodmerkel|Yanis Anhorn|Constantin Schöll,classified,7,SP10,,24,4:10:11.602,,,1,0
+178,TOYOTA RACING UNITED,Toyota GR Supra GT4 EVO2 b-spec,Hadrien David|Edgar Pierre,classified,8,SP10,,24,4:10:17.055,,,1,0
+188,Markus Bückle,Audi R8 GT4,Markus Bückle|Danny Brink|Moritz Rosenbach,classified,9,SP10,,22,4:09:03.850,,,1,0
+155,Plusline Motorsport,BMW M4 GT4,Richard Gresek|Maik Rönnefarth,dnf,,SP10,,13,2:05:05.497,,,1,0

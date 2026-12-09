@@ -1,12 +1,12 @@
 from fastapi.testclient import TestClient
 
 from race_story.api import create_app
+from race_story.catalog import build_catalog
 from race_story.importer import load_event
-from race_story.recap import write_event_bundle
 
 
 def test_api_serves_bundle_and_production_deep_links(tmp_path):
-    write_event_bundle(load_event("nls-2026-08"), tmp_path / "data")
+    build_catalog(tmp_path / "data", [load_event("nls-2026-08")])
     frontend = tmp_path / "frontend"
     client = TestClient(create_app(tmp_path / "data", frontend))
     assets = frontend / "assets"
@@ -16,12 +16,12 @@ def test_api_serves_bundle_and_production_deep_links(tmp_path):
 
     assert client.get("/api/v1/races").json()[0]["featured_car"] == "23"
     race = client.get("/api/v1/races/nls-2026-08").json()
-    assert len(race["entries"]) == 22
+    assert len(race["entries"]) == 76
     assert race["race"]["track_layout"] == "nls"
     for entry in race["entries"]:
         recap = client.get("/api/v1/races/nls-2026-08/cars/" + entry["number"] + "/recap")
         assert recap.status_code == 200
-        assert len(recap.json()["comparisons"]) == 21
+        assert len(recap.json()["comparisons"]) == 75
     assert client.get("/api/v1/races/unknown").status_code == 404
     assert client.get("/api/v1/races/nls-2026-08/cars/99/recap").json() == {"detail": "Car not found for this race"}
     assert client.get("/api/unknown").json() == {"detail": "Not Found"}
@@ -37,6 +37,8 @@ def test_api_serves_bundle_and_production_deep_links(tmp_path):
     assert finish["gaps_ms"]["123"] - finish["gaps_ms"]["23"] == 64_312
     assert {"14", "37"}.isdisjoint(finish["gaps_ms"])
     assert "37" not in field["gaps"]["SP9 Pro-Am"][0]["gaps_ms"]
+    assert "900" in field["gaps"]["CUP2"][0]["gaps_ms"]
+    assert "900" not in field["gaps"][""][0]["gaps_ms"]
     stint = field["cars"]["23"]["stints"][2]
     assert (stint["start_lap"], stint["end_lap"], stint["driver"], stint["stationary_ms"]) == (16, 19, "Antal Zsigo", 194_197)
     best = field["cars"]["23"]["best_lap"]
@@ -57,16 +59,26 @@ def test_api_serves_bundle_and_production_deep_links(tmp_path):
     assert season["rounds"][0]["status"] == "cancelled"
     assert season["rounds"][3]["status"] == "abandoned"
     assert season["rounds"][7]["race"]["winner"]["number"] == "77"
-    assert season["rounds"][7]["race"]["entry_count"] == 22
-    assert len(season["rounds"][7]["entries"]) == 22
+    assert season["rounds"][7]["race"]["entry_count"] == 76
+    assert len(season["rounds"][7]["entries"]) == 76
     assert next(entry for entry in season["rounds"][7]["entries"] if entry["number"] == "23")["drivers"][0] == "Antal Zsigo"
     assert season["rounds"][9]["race"] is None
     assert season["rounds"][9]["entries"] == []
 
+    driver = client.get("/api/v1/drivers", params={"q": "MULL hArtl"}).json()
+    assert driver == []
+    driver = client.get("/api/v1/drivers", params={"q": "hartl jay"}).json()
+    assert driver == [{"id": "jay-mo-hartling", "name": "Jay Mo Härtling", "race_count": 1}]
+    profile = client.get("/api/v1/drivers/jay-mo-hartling").json()
+    assert [(entry["race_id"], entry["number"]) for entry in profile["entries"]] == [("nls-2026-08", "80")]
+    assert client.get("/api/v1/drivers/unknown").status_code == 404
+    assert client.get("/drivers").text == "<html>Race Story</html>"
+    assert client.get("/drivers/jay-mo-hartling").text == "<html>Race Story</html>"
+
 
 def test_24h_sector_analysis_excludes_opening_and_pit_laps(tmp_path):
     event = load_event("n24-2026")
-    write_event_bundle(event, tmp_path / "data")
+    build_catalog(tmp_path / "data", [event])
     client = TestClient(create_app(tmp_path / "data", tmp_path / "frontend"))
     response = client.get("/api/v1/races/n24-2026/sectors")
     assert response.status_code == 200

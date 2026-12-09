@@ -9,10 +9,11 @@ export function RaceOverview({ detail, showAnalysis = false }: { detail: RaceDet
   const { race, entries } = detail;
   const winner = entries.find((entry) => entry.sp9_position === 1);
   const raceUrl = '/races/' + race.id;
+  const seasonYear = race.date.slice(0, 4);
 
   return (
     <>
-      <a className="season-back" href="/">← 2026 season</a>
+      <a className="season-back" href={'/?year=' + seasonYear}>← {seasonYear} season</a>
       <section className="race-overview-hero" aria-labelledby="race-title">
         <div>
           <p className="season-kicker mono">{race.label} <span className="context-divider">/</span> {eventDate(race.date, true)} <span className="context-divider">/</span> {race.venue}</p>
@@ -28,7 +29,7 @@ export function RaceOverview({ detail, showAnalysis = false }: { detail: RaceDet
       </section>
 
       <nav className="race-views" aria-label="Race views">
-        <a href={raceUrl} aria-current={showAnalysis ? undefined : 'page'}>SP9 field</a>
+        <a href={raceUrl} aria-current={showAnalysis ? undefined : 'page'}>Race field</a>
         <a href={raceUrl + '/analysis'} aria-current={showAnalysis ? 'page' : undefined}>Race analysis</a>
       </nav>
 
@@ -69,14 +70,14 @@ function RaceField({ detail }: { detail: RaceDetail }) {
 
       <section className="race-field" aria-labelledby="field-title">
         <div className="season-section-heading">
-          <h2 id="field-title">SP9 field</h2>
-          <p className="mono">{entries.length} entries</p>
+          <h2 id="field-title">Race field</h2>
+          <p className="mono">{matches.length} entries</p>
         </div>
         <div className="race-field-controls">
           <div className="field-filters" aria-label="Filter by class" role="group">
             {categories.length > 1 && ['', ...categories].map((item) => (
               <button type="button" className="control field-filter" key={item}
-                aria-pressed={category === item} onClick={() => setCategory(item)}>{item || 'All SP9'}</button>
+                aria-pressed={category === item} onClick={() => setCategory(item)}>{item || 'All classes'}</button>
             ))}
           </div>
           <input className="field-search" type="search" aria-label="Find a team, car, or driver"
@@ -86,14 +87,16 @@ function RaceField({ detail }: { detail: RaceDetail }) {
           {matches.map((entry) => (
             <li key={entry.number}>
               <a className="race-entry" href={`/races/${race.id}/cars/${entry.number}`}>
-                <span className="field-position mono" title="SP9 position">{sp9Position(entry)}</span>
+                <span className="field-position mono" title={!category && entry.sp9_position != null ? 'SP9 position' : 'Class position'}>
+                  {category ? position(entry) : sp9Position(entry)}
+                </span>
                 <span className="field-car-number mono">#{entry.number}</span>
                 <span className="field-team">
                   <strong>{entry.team}</strong>
                   <span>{entry.model} <span className="context-divider">·</span> {entry.drivers.join(' · ')}</span>
                 </span>
                 <span className="field-category mono">
-                  {entry.category}{entry.position && entry.category !== 'SP9' ? ' ' + position(entry) : ''}
+                  {entry.category}{!category && entry.sp9_position != null && entry.category !== 'SP9' ? ' ' + position(entry) : ''}
                 </span>
                 <span className="race-entry-arrow" aria-hidden="true">↗</span>
               </a>

@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react';
 import { type Race, type RaceDetail, type Recap, loadRace, loadRaces, loadRecap } from './api';
 import { CarPicker } from './CarPicker';
+import { DriverDirectory, DriverPage } from './DriverPage';
 import { eventDate } from './format';
+import { LandingPage } from './LandingPage';
 import { RaceOverview } from './RaceOverview';
 import { RecapPage } from './RecapPage';
 import { SeasonPage } from './SeasonPage';
 
 interface Location {
+  seasonYear?: number;
+  drivers?: boolean;
+  driver?: string;
   race?: string;
   analysis?: boolean;
   car?: string;
@@ -17,12 +22,17 @@ interface Location {
 
 function readLocation(): Location {
   const match = window.location.pathname.match(/^\/races\/([a-z0-9-]+)(?:\/(analysis)|\/cars\/([0-9]+))?\/?$/);
+  const driverPath = window.location.pathname.match(/^\/drivers(?:\/([^/]+))?\/?$/);
   const params = new URLSearchParams(window.location.search);
   const lap = (key: string) => {
     const value = Number(params.get(key));
     return Number.isSafeInteger(value) && value > 0 ? value : undefined;
   };
   return {
+    seasonYear: params.get('year') === '2027' ? 2027
+      : params.get('year') === '2026' || params.has('q') ? 2026 : undefined,
+    drivers: Boolean(driverPath),
+    driver: driverPath?.[1],
     race: match?.[1],
     analysis: Boolean(match?.[2]),
     car: match?.[3],
@@ -50,6 +60,7 @@ export function App() {
   const [raceResult, setRaceResult] = useState<Loaded<RaceDetail>>();
   const [recapResult, setRecapResult] = useState<Loaded<Recap>>();
   const raceId = location.race;
+  const { seasonYear } = location;
   const inRace = Boolean(raceId);
   const raceInfo = raceResult?.key === raceId ? raceResult : undefined;
   const raceDetail = raceInfo && 'data' in raceInfo ? raceInfo.data : undefined;
@@ -96,11 +107,11 @@ export function App() {
   }, [raceId, car, recapKey]);
 
   useEffect(() => {
-    document.title = recap && raceDetail
-      ? '#' + recap.car.number + ' ' + recap.car.team + ' · ' + raceDetail.race.label + ' | Race Story'
-      : raceDetail ? raceDetail.race.label + (location.analysis ? ' · Race analysis' : ' · SP9 field') + ' | Race Story'
-      : raceId ? 'Race Story' : 'NLS 2026 Season | Race Story';
-  }, [recap, raceDetail, raceId, location.analysis]);
+    document.title = location.drivers ? 'Drivers | Ring Replay' : recap && raceDetail
+      ? '#' + recap.car.number + ' ' + recap.car.team + ' · ' + raceDetail.race.label + ' | Ring Replay'
+      : raceDetail ? raceDetail.race.label + (location.analysis ? ' · Race analysis' : ' · Race field') + ' | Ring Replay'
+      : !raceId && seasonYear ? `NLS ${seasonYear} Season | Ring Replay` : 'Ring Replay | Nürburgring Race Replays';
+  }, [recap, raceDetail, raceId, location.analysis, location.drivers, location.driver, seasonYear]);
 
   function navigate(url: string) {
     const current = window.location.pathname + window.location.search;
@@ -114,12 +125,13 @@ export function App() {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="brand" href="/" aria-label="Race Story home">
+          <a className="brand" href="/" aria-label="Ring Replay home">
             <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-            <span>Race<span className="brand-accent">Story</span></span>
+            <span>Ring <span className="brand-accent">Replay</span></span>
           </a>
           <div className="header-controls">
-            <a className="header-sources header-season" href={raceId ? '/' : '#season-calendar'}>2026 Season</a>
+            <a className="header-sources header-season" href="/#seasons">Seasons</a>
+            <a className="header-sources" href="/drivers" aria-current={location.drivers && !location.driver ? 'page' : undefined}>Drivers</a>
             {raceId && races.length > 0 && (
               <label className="race-control control">
                 <span className="race-control-label">Race</span>
@@ -150,11 +162,12 @@ export function App() {
               onSelect={(number) => navigate(recapUrl(raceDetail.race.id, number))} />
           </div>
         )}
-        {!raceId ? <SeasonPage /> : error ? (
+        {location.drivers ? (location.driver ? <DriverPage key={location.driver} id={location.driver} /> : <DriverDirectory />)
+          : !raceId ? (seasonYear ? <SeasonPage key={seasonYear} year={seasonYear} /> : <LandingPage />) : error ? (
           <section className="status-panel" role="alert">
             <h1>Race unavailable</h1>
             <p>{error}</p>
-            <a href="/">Back to season</a>
+            <a href="/#seasons">Browse seasons</a>
           </section>
         ) : raceDetail && !car ? (
           <RaceOverview key={raceDetail.race.id} detail={raceDetail} showAnalysis={location.analysis} />

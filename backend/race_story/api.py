@@ -1,36 +1,30 @@
-import json
+from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from race_story.recap import SCHEMA_VERSION
+from race_story.catalog import CATALOG_NAME, driver_profile, read_catalog, search_drivers
+from race_story.field import build_field_analysis
+from race_story.models import Event
+from race_story.recap import build_recap
+from race_story.sectors import build_sector_analysis
 
 
 def create_app(
     data_dir: Path = Path("build/data"),
     frontend_dir: Path = Path("frontend/dist"),
-    season_dir: Path = Path("data/seasons"),
 ) -> FastAPI:
-    bundles = {}
-    for path in sorted(data_dir.glob("*.json")):
-        bundle = json.loads(path.read_text(encoding="utf-8"))
-        if bundle["schema_version"] != SCHEMA_VERSION:
-            raise ValueError(f"{path}: unsupported recap schema")
-        bundles[bundle["race"]["id"]] = bundle
-    if not bundles:
-        raise RuntimeError(f"No race bundles in {data_dir}. Run race-story build first.")
-
-    seasons = {
-        int(path.stem): json.loads(path.read_text(encoding="utf-8"))
-        for path in sorted(season_dir.glob("[0-9][0-9][0-9][0-9].json"))
-    }
+    catalog = data_dir / CATALOG_NAME
+    events, seasons = read_catalog(catalog)
     summaries = {}
     season_entries = {}
-    for race_id, bundle in bundles.items():
-        race = bundle["race"]
-        entries = bundle["entries"]
+    race_details = {}
+    for race_id, event in events.items():
+        race = event.race.model_dump(mode="json")
+        entries = [entry.model_dump(mode="json") for entry in event.entries]
+        race_details[race_id] = {"race": race, "entries": entries}
         winner = next((entry for entry in entries if entry.get("sp9_position") == 1), None)
         summaries[race_id] = {
             **{key: value for key, value in race.items() if key != "sources"},
@@ -42,16 +36,31 @@ def create_app(
             for entry in entries
         ]
 
-    app = FastAPI(title="Race Story")
+    app = FastAPI(title="Ring Replay")
 
-    def get_bundle(race_id: str) -> dict:
-        if race_id not in bundles:
+    def get_event(race_id: str) -> Event:
+        if race_id not in events:
             raise HTTPException(404, "Race not found")
-        return bundles[race_id]
+        return events[race_id]
 
     @app.get("/api/v1/races")
     def list_races() -> list[dict]:
         return sorted(summaries.values(), key=lambda race: race["date"])
+
+    @app.get("/api/v1/drivers")
+    def list_drivers(
+        q: str = Query(default="", max_length=120),
+        limit: int = Query(default=30, ge=1, le=100),
+        offset: int = Query(default=0, ge=0),
+    ) -> list[dict]:
+        return search_drivers(catalog, q, limit, offset)
+
+    @app.get("/api/v1/drivers/{driver_id}")
+    def get_driver(driver_id: str) -> dict:
+        profile = driver_profile(catalog, driver_id)
+        if profile is None:
+            raise HTTPException(404, "Driver not found")
+        return profile
 
     @app.get("/api/v1/seasons/{year}")
     def get_season(year: int) -> dict:
@@ -76,29 +85,30 @@ def create_app(
 
     @app.get("/api/v1/races/{race_id}")
     def get_race(race_id: str) -> dict:
-        bundle = get_bundle(race_id)
-        return {"race": bundle["race"], "entries": bundle["entries"]}
+        get_event(race_id)
+        return race_details[race_id]
 
     @app.get("/api/v1/races/{race_id}/analysis")
+    @lru_cache(maxsize=4)
     def get_analysis(race_id: str) -> dict:
-        analysis = get_bundle(race_id).get("analysis")
-        if analysis is None:
-            raise HTTPException(404, "Race analysis unavailable. Rebuild the race bundles.")
-        return analysis
+        return build_field_analysis(get_event(race_id))
 
     @app.get("/api/v1/races/{race_id}/sectors")
+    @lru_cache(maxsize=4)
     def get_sectors(race_id: str) -> dict:
-        sectors = get_bundle(race_id).get("sectors")
-        if sectors is None:
+        event = get_event(race_id)
+        if not event.sectors:
             raise HTTPException(404, "Sector timing unavailable.")
-        return sectors
+        return build_sector_analysis(event)
 
     @app.get("/api/v1/races/{race_id}/cars/{car_number}/recap")
+    @lru_cache(maxsize=16)
     def get_recap(race_id: str, car_number: str) -> dict:
-        recaps = get_bundle(race_id)["recaps"]
-        if car_number not in recaps:
+        event = get_event(race_id)
+        car = next((entry for entry in event.entries if entry.number == car_number), None)
+        if car is None:
             raise HTTPException(404, "Car not found for this race")
-        return recaps[car_number]
+        return build_recap(event, car)
 
     app.mount("/assets", StaticFiles(directory=frontend_dir / "assets", check_dir=False), name="assets")
 
@@ -109,7 +119,12 @@ def create_app(
         return FileResponse(index)
 
     @app.get("/", include_in_schema=False)
+    @app.get("/drivers", include_in_schema=False)
     def home() -> FileResponse:
+        return serve_frontend()
+
+    @app.get("/drivers/{driver_id}", include_in_schema=False)
+    def driver_page(driver_id: str) -> FileResponse:
         return serve_frontend()
 
     @app.get("/races/{race_id}", include_in_schema=False)

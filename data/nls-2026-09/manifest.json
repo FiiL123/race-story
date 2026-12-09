@@ -5,7 +5,7 @@
   "venue": "Nürburgring Nordschleife",
   "date": "2026-09-13",
   "class_name": "SP9",
-  "revision": "nls9-official-2026-sp9-v1-sectors-v1",
+  "revision": "nls9-official-2026-sp9-v1-sectors-v1-multiclass-v1",
   "featured_car": "44",
   "featured_rival": "17",
   "sources": [
@@ -13,7 +13,7 @@
       "id": "classification",
       "label": "Official classification",
       "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Klassenergebnis_offziell.pdf",
-      "pages": "17–19"
+      "pages": ""
     },
     {
       "id": "overall",
@@ -25,7 +25,7 @@
       "id": "laps",
       "label": "Lap-by-lap report",
       "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Lap_by_Lap.pdf",
-      "pages": "1–3"
+      "pages": ""
     },
     {
       "id": "log",
@@ -37,7 +37,7 @@
       "id": "pits",
       "label": "Pit stop report",
       "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_Rennen_Boxenstandzeiten.pdf",
-      "pages": "1–4"
+      "pages": ""
     },
     {
       "id": "penalties",
@@ -56,6 +56,12 @@
       "label": "NLS circuit layout",
       "url": "https://teilnehmer.vln.de/download.php?file=onb%2F2022-07-09%2FBRIEFING+PRESENTATION+Drivers+Briefing+NLS+2022.en.pdf#page=9",
       "pages": "9"
+    },
+    {
+      "id": "result",
+      "label": "Official result CSV",
+      "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-09-13/NLS9_N%C3%9CRBURGRING_LANGSTRECKEN-SERIE%24RENNEN%24RENNEN_RESULT.CSV",
+      "pages": ""
     }
   ],
   "track_layout": "nls"

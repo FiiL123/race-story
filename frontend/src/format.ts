@@ -25,7 +25,7 @@ export function raceTime(value: number): string {
 export function lapRange(from: number, to: number): string {
   return from === to ? 'Lap ' + from : 'Laps ' + from + '–' + to;
 }
-export function position(entry: Entry): string {
+export function position(entry: Pick<Entry, 'position' | 'status'>): string {
   return entry.position == null ? entry.status.toUpperCase() : 'P' + entry.position;
 }
 

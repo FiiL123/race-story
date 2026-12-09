@@ -6,7 +6,7 @@
   "track_layout": "24h",
   "date": "2026-05-16",
   "class_name": "SP9",
-  "revision": "n24-2026-amended-2026-11-29-sectors-v2",
+  "revision": "n24-2026-amended-2026-11-29-sectors-v2-multiclass-v1",
   "featured_car": "80",
   "featured_rival": "34",
   "sources": [
@@ -25,14 +25,14 @@
     {
       "id": "classification",
       "label": "Amended final class classification",
-      "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/541_24h_Race_Result_Class_Final_Amended.pdf#page=20",
-      "pages": "20–24"
+      "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/541_24h_Race_Result_Class_Final_Amended.pdf",
+      "pages": ""
     },
     {
       "id": "laps",
       "label": "Official lap-by-lap report",
       "url": "https://www.adac-sport.com/54_ADAC_RAVENOL_24h_Nuerburgring_15407/docs/514_LOG_B_130_24h_Race_Lap_by_Lap.pdf",
-      "pages": "1–48"
+      "pages": ""
     },
     {
       "id": "log",

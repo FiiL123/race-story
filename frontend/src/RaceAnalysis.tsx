@@ -130,7 +130,7 @@ function StrategyPanel({ entries, data, selectedCar, selectedStint, onStint }: {
                         onClick={() => onStint(entry.number, stint)}
                         style={{
                           gridColumn: stint.start_lap + ' / ' + (stint.end_lap + 1),
-                          '--driver-color': driverColors[(stint.driver_code - 1) % driverColors.length],
+                          '--driver-color': stint.driver_code === null ? '#7f8a89' : driverColors[(stint.driver_code - 1) % driverColors.length],
                         } as CSSProperties}>
                         <span>{stint.driver}</span>
                       </button>
@@ -265,7 +265,7 @@ function FieldCharts({ detail, analysis, category, layout, sectorTiming, mapMode
   detail: RaceDetail; analysis: FieldAnalysis; category: string; sectorTiming?: ReturnType<typeof useSectorTiming>;
   layout?: TrackLayout; mapMode: FieldMapMode; onMapMode: (mode: FieldMapMode) => void;
 }) {
-  const entries = detail.entries.filter((entry) => !category || entry.category === category);
+  const entries = detail.entries.filter((entry) => category ? entry.category === category : entry.category?.startsWith('SP9'));
   const [selection, setSelection] = useState<{ car: string; stint?: Stint }>({ car: entries[0].number });
   const selected = entries.find((entry) => entry.number === selection.car)!;
   const theoretical = sectorTiming?.data?.theoretical_laps;
@@ -290,11 +290,12 @@ function FieldCharts({ detail, analysis, category, layout, sectorTiming, mapMode
 export function RaceAnalysis({ detail }: { detail: RaceDetail }) {
   const [analysis, setAnalysis] = useState<FieldAnalysis>();
   const [error, setError] = useState('');
-  const [category, setCategory] = useState('');
   const [mapMode, setMapMode] = useState<FieldMapMode>('hotspots');
   const layout = trackLayout(detail.race, detail.race.sources);
   const sectorTiming = useSectorTiming(layout ? detail.race.id : undefined);
   const categories = [...new Set(detail.entries.flatMap((entry) => entry.category ? [entry.category] : []))];
+  const groups = categories.some((item) => item.startsWith('SP9') && item !== 'SP9') ? ['', ...categories] : categories;
+  const [category, setCategory] = useState(groups[0] ?? '');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -311,9 +312,9 @@ export function RaceAnalysis({ detail }: { detail: RaceDetail }) {
     <section className="race-analysis" aria-labelledby="analysis-title">
       <div className="season-section-heading">
         <h2 id="analysis-title">Race analysis</h2>
-        {categories.length > 1 && (
+        {groups.length > 1 && (
           <div className="field-filters" aria-label="Analysis class" role="group">
-            {['', ...categories].map((item) => (
+            {groups.map((item) => (
               <button type="button" className="control field-filter" key={item}
                 aria-pressed={item === category} onClick={() => setCategory(item)}>{item || 'All SP9'}</button>
             ))}

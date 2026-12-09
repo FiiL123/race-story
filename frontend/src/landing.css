@@ -1,0 +1,133 @@
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(430px, 38vw, 525px);
+  overflow: hidden;
+  border: 1px solid #354044;
+  border-radius: 12px;
+  background: #10191a;
+}
+.landing-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 82%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+}
+.landing-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #10191a 7%, #10191af5 22%, #10191ac2 40%, #10191a1a 73%),
+    linear-gradient(0deg, #0b1014c4, transparent 26%);
+  content: "";
+}
+.landing-hero-content { padding: clamp(28px, 5vw, 68px); }
+.landing-hero h1 {
+  margin-block: 12px 20px;
+  font: italic 800 clamp(4.5rem, 9.5vw, 9rem)/.82 "Barlow Condensed", Inter, sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.landing-hero h1 em { color: #a7f0d7; }
+.landing-intro { max-width: 39ch; color: #e0e8e4; font-size: .99rem; line-height: 1.65; }
+.landing-photo-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: #e1ece9;
+  font-size: .64rem;
+  text-shadow: 0 1px 5px #000;
+}
+.landing-duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 54px);
+  margin-top: 16px;
+  padding: clamp(18px, 3.2vw, 40px);
+  border: 1px solid #354442;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #1a2a27, #151c21 68%);
+}
+.landing-duel-copy h2 {
+  margin-block: 8px 12px;
+  font: italic 800 clamp(2.4rem, 5.2vw, 4.65rem)/.95 "Barlow Condensed", Inter, sans-serif;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.landing-duel-copy h2 em { color: var(--positive); font-size: .68em; }
+.landing-duel-copy > p:not(.season-kicker) { max-width: 44ch; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.landing-duel-copy .season-button { margin-top: 18px; }
+.landing-duel-chart {
+  margin: 0;
+  padding: clamp(12px, 2vw, 21px);
+  border: 1px solid #344640;
+  border-radius: 8px;
+  background: #10191a;
+}
+.landing-chart-caption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .45rem .8rem; }
+.landing-chart-caption > span { color: var(--muted); font-size: .71rem; }
+.landing-chart-caption strong { color: var(--positive); font-size: clamp(.95rem, 2vw, 1.4rem); }
+.landing-chart-caption small { color: var(--muted); font-size: .65rem; font-weight: 400; }
+.landing-gap-legend, .landing-gap-laps { display: flex; justify-content: space-between; font-size: .67rem; }
+.landing-gap-legend { justify-content: flex-start; gap: 1rem; margin-block: 12px 4px; }
+.landing-gap-ahead { color: var(--positive); }
+.landing-gap-behind { color: var(--amber); }
+.landing-gap-bars {
+  --gap-baseline: 50%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(2px, .34vw, 5px);
+  height: 96px;
+  background: linear-gradient(to bottom, transparent var(--gap-baseline), #546762 var(--gap-baseline),
+    #546762 calc(var(--gap-baseline) + 1px), transparent calc(var(--gap-baseline) + 1px));
+}
+.landing-gap-column { position: relative; }
+.landing-gap-column i { position: absolute; inset-inline: 0; min-height: 2px; background: currentColor; border-radius: 2px; }
+.landing-gap-column.landing-gap-ahead i { bottom: calc(100% - var(--gap-baseline)); }
+.landing-gap-column.landing-gap-behind i { top: var(--gap-baseline); }
+.landing-gap-laps { padding-top: 5px; border-top: 1px solid #344640; color: var(--muted); }
+.landing-seasons { margin-top: clamp(24px, 3.2vw, 44px); scroll-margin-top: 20px; }
+.landing-seasons h2, .landing-analysis h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); }
+.landing-season-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.landing-season {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2.3vw, 27px);
+  border: 1px solid #334743;
+  border-radius: 9px;
+  background: linear-gradient(115deg, #1a2a27, #172023 72%);
+}
+.landing-season-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.landing-season-heading h3 { font: italic 800 clamp(3rem, 5vw, 4.2rem)/.9 "Barlow Condensed", Inter, sans-serif; }
+.landing-season-heading p { color: #a7f0d7; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.landing-season > p, .landing-analysis p { color: var(--muted); font-size: .87rem; line-height: 1.55; }
+.landing-season-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1rem; margin-top: auto; padding-top: 13px; border-top: 1px solid #344640; }
+.landing-season-links a { color: #a7f0d7; font-size: .84rem; font-weight: 650; text-decoration: none; }
+.landing-season-links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+.landing-season-links span { margin-left: .2em; }
+.landing-analysis { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 22px; padding: 18px clamp(16px, 2.3vw, 27px); border: 1px solid var(--border); border-radius: 9px; }
+.landing-analysis p { max-width: 64ch; margin-top: .35rem; }
+.landing-analysis-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 700px) {
+  .landing-duel { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .landing-hero { align-items: end; min-height: 470px; }
+  .landing-photo { width: 100%; object-position: 55% 22%; }
+  .landing-hero::after { background: linear-gradient(0deg, #10191a 7%, #10191af0 26%, #10191ac2 53%, #10191a08 94%); }
+  .landing-hero-content { padding: 24px 18px 42px; }
+  .landing-hero h1 { font-size: clamp(3.9rem, 17vw, 6.1rem); }
+  .landing-intro { font-size: .88rem; }
+  .landing-hero .season-hero-actions { gap: 8px; margin-top: 16px; }
+  .landing-season-grid { grid-template-columns: 1fr; }
+}

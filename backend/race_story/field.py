@@ -10,7 +10,7 @@ def build_car_timing(entry: Entry, laps: list[Lap], stops: list[PitStop]) -> dic
     stints = []
     previous = None
     for lap in laps:
-        driver = entry.drivers[lap.driver_code - 1]
+        driver = entry.drivers[lap.driver_code - 1] if lap.driver_code is not None else "Unknown driver"
         adjacent = previous is not None and previous.number + 1 == lap.number
         out_lap = adjacent and previous.pit
         samples.append({
@@ -50,6 +50,8 @@ def leader_gaps(entries: list[Entry], totals: dict[str, dict[int, int]]) -> list
             entry.number: totals[entry.number][lap]
             for entry in comparable if lap in totals[entry.number]
         }
+        if not crossings:
+            continue
         leader = min(crossings, key=crossings.__getitem__)
         result.append({
             "lap": lap, "leader": leader,
@@ -64,7 +66,7 @@ def build_field_analysis(event: Event) -> dict:
         for entry in event.entries
     }
     categories = sorted({entry.category for entry in event.entries if entry.category})
-    groups = {"": event.entries}
+    groups = {"": [entry for entry in event.entries if (entry.category or "").startswith("SP9")]}
     groups.update((category, [entry for entry in event.entries if entry.category == category]) for category in categories)
     return {
         "cars": {

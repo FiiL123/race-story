@@ -55,7 +55,7 @@ def load_event(event_id: str, root: Path = Path("data")) -> Event:
             Lap(
                 number=int(row["lap"]),
                 duration_ms=duration_ms(row["duration"]),
-                driver_code=int(row["driver_code"]),
+                driver_code=int(row["driver_code"]) if row["driver_code"] else None,
                 pit=row["pit"],
                 page=int(row["page"]),
             )
@@ -114,8 +114,10 @@ def validate_event(event: Event) -> list[str]:
     if any(sorted(group) != list(range(1, len(group) + 1)) for group in positions.values()):
         raise ValueError("entries.csv: positions must be unique and consecutive within each category")
     sp9_positions = sorted(entry.sp9_position for entry in event.entries if entry.sp9_position is not None)
-    if sp9_positions and sp9_positions != list(range(1, sum(map(len, positions.values())) + 1)):
-        raise ValueError("entries.csv: SP9 positions must cover all classified entries")
+    classified_sp9 = sum(len(group) for category, group in positions.items()
+                        if category and category.startswith("SP9"))
+    if sp9_positions and sp9_positions != list(range(1, classified_sp9 + 1)):
+        raise ValueError("entries.csv: SP9 positions must cover all classified SP9 entries")
 
     for entry in event.entries:
         laps = event.laps.get(entry.number, [])
@@ -125,8 +127,8 @@ def validate_event(event: Event) -> list[str]:
             raise ValueError(f"{label} entries.csv: status and class position disagree")
         if entry.status == "classified" and entry.official_time_ms is None:
             raise ValueError(f"{label} entries.csv: classified entry has no official time")
-        if entry.status != "classified" and entry.sp9_position is not None:
-            raise ValueError(f"{label} entries.csv: unclassified entry has an SP9 position")
+        if entry.sp9_position is not None and (entry.status != "classified" or not (entry.category or "").startswith("SP9")):
+            raise ValueError(f"{label} entries.csv: SP9 position requires a classified SP9 entry")
         if entry.clock_offset_ms and entry.clock_group is None:
             raise ValueError(f"{label} entries.csv: a clock offset requires a verified timing clock")
         lap_numbers = [lap.number for lap in laps]
@@ -136,7 +138,9 @@ def validate_event(event: Event) -> list[str]:
         if missing_laps:
             notes.append(f"{label} lap report is missing laps {missing_laps}")
         for lap in laps:
-            if lap.driver_code > len(entry.drivers):
+            if lap.driver_code is None:
+                notes.append(f"{label} lap {lap.number}: driver identity unavailable (lap report p. {lap.page})")
+            elif lap.driver_code > len(entry.drivers):
                 raise ValueError(f"{label} lap {lap.number}: unknown driver code (lap report p. {lap.page})")
         sectors = event.sectors.get(entry.number, [])
         if sectors:

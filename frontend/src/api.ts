@@ -46,6 +46,32 @@ export interface RaceDetail {
   entries: Entry[];
 }
 
+export interface DriverSummary {
+  id: string;
+  name: string;
+  race_count: number;
+}
+
+export interface DriverEntry {
+  race_id: string;
+  race_label: string;
+  race_name: string;
+  date: string;
+  number: string;
+  team: string;
+  model: string;
+  category: string;
+  status: Entry['status'];
+  position: number | null;
+  completed_laps: number;
+}
+
+export interface DriverProfile {
+  id: string;
+  name: string;
+  entries: DriverEntry[];
+}
+
 export interface LapSample {
   lap: number;
   time_ms: number;
@@ -58,7 +84,7 @@ export interface Stint {
   start_lap: number;
   end_lap: number;
   driver: string;
-  driver_code: number;
+  driver_code: number | null;
   pit_in: boolean;
   stationary_ms: number | null;
 }
@@ -82,11 +108,11 @@ export interface RaceSummary extends Race {
 export interface SeasonRound {
   id: string;
   label: string;
-  name: string;
+  name?: string;
   date: string;
   end_date?: string;
-  hours: number;
-  status: 'completed' | 'cancelled' | 'abandoned';
+  hours?: number;
+  status: 'completed' | 'cancelled' | 'abandoned' | 'provisional' | 'scheduled';
   source_url?: string;
   race: RaceSummary | null;
   entries: Pick<Entry, 'number' | 'team' | 'model' | 'drivers' | 'category'>[];
@@ -205,6 +231,15 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
 
 export function loadRaces(signal?: AbortSignal) {
   return request<Race[]>('/races', signal);
+}
+
+export function loadDrivers(query: string, limit: number, offset: number, signal?: AbortSignal) {
+  const params = new URLSearchParams({ q: query, limit: String(limit), offset: String(offset) });
+  return request<DriverSummary[]>('/drivers?' + params, signal);
+}
+
+export function loadDriver(pathSegment: string, signal?: AbortSignal) {
+  return request<DriverProfile>('/drivers/' + pathSegment, signal);
 }
 
 export function loadSeason(year: number, signal?: AbortSignal) {

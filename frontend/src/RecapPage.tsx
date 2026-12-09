@@ -273,7 +273,7 @@ export function RecapPage({
         </dl>
         <div className="hero-drivers">
           <span className="driver-label">Drivers</span>
-          <ul>{car.drivers.map((driver) => <li key={driver}>{driver}</li>)}</ul>
+          <ul>{car.drivers.map((driver) => <li key={driver}><a href={'/drivers?q=' + encodeURIComponent(driver)}>{driver}</a></li>)}</ul>
           {car.status === 'classified' && deficit > 0 && <span className="lap-deficit">{deficit} {deficit === 1 ? 'lap' : 'laps'} down</span>}
         </div>
       </section>
@@ -305,7 +305,7 @@ export function RecapPage({
                     <span className="muted">Compare with</span>
                     <select className="control rival-select" value={rival.number}
                       onChange={(event) => onCompare(event.target.value)}>
-                      {rivals.map((entry) => <option key={entry.number} value={entry.number}>#{entry.number} {entry.team}</option>)}
+                      {rivals.map((entry) => <option key={entry.number} value={entry.number}>#{entry.number} {entry.team} · {entry.category}</option>)}
                     </select>
                   </label>
                   {lapRanges.length > 0 ? (

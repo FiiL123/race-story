@@ -30,11 +30,26 @@ export function GapChart({ points, from, to, cars, events, fight, replayLap }: P
   const element = useRef<HTMLDivElement>(null);
   const chart = useRef<ReturnType<typeof init>>(null);
   const [activeLabel, setActiveLabel] = useState<string>();
+  const [fullScale, setFullScale] = useState(false);
   const [selected, rival] = cars;
   const throughLap = replayLap ?? to;
   const active = events.find((event) => activityLabel(event) === activeLabel && event.lap >= from && event.lap <= throughLap);
   const axisMin = from === to ? from - 0.5 : from;
   const axisMax = from === to ? to + 0.5 : to;
+  const magnitudes = points.flatMap(({ lap, gap_ms }) =>
+    lap >= from && lap <= to && gap_ms !== null ? [Math.abs(gap_ms)] : [],
+  ).sort((a, b) => a - b);
+  const maxGap = Math.max(1000, magnitudes.at(-1) ?? 0);
+  const typicalGap = magnitudes[Math.ceil(magnitudes.length * .95) - 1] ?? maxGap;
+  const focusRange = Math.max(30_000, typicalGap * 1.2);
+  const canFocus = magnitudes.length >= 20 && maxGap >= focusRange * 8;
+  const range = canFocus && !fullScale ? focusRange : maxGap;
+  const candidate = range / 2500;
+  const magnitude = 10 ** Math.floor(Math.log10(candidate));
+  const multiple = [1, 2, 5, 10].find((value) => value * magnitude >= candidate) ?? 10;
+  const step = Math.max(1, multiple * magnitude);
+  const yLimit = Math.ceil(range / 1000 / step) * step;
+  const offScaleCount = magnitudes.filter((gap) => gap > yLimit * 1000).length;
 
   useEffect(() => {
     if (!element.current) return;
@@ -62,15 +77,10 @@ export function GapChart({ points, from, to, cars, events, fight, replayLap }: P
       { xAxis: Math.max(axisMin, fight.start_lap - 0.5), itemStyle: { color: '#b8a4ff15', borderColor: '#b8a4ff73', borderWidth: 1 } },
       { xAxis: Math.min(axisMax, fight.end_lap + 0.5) },
     ];
-    const gaps = visible.map((point) => point.gap_ms ?? 0);
+    const plotGap = (gap: number) => Math.max(-yLimit, Math.min(gap / 1000, yLimit));
+    const gaps = visible.map((point) => plotGap(point.gap_ms ?? 0));
     const highest = Math.max(0, ...gaps);
     const lowest = Math.min(0, ...gaps);
-    const range = Math.max(1_000, ...rangePoints.map((point) => Math.abs(point.gap_ms ?? 0)));
-    const candidate = range / 2_500;
-    const magnitude = 10 ** Math.floor(Math.log10(candidate));
-    const multiple = [1, 2, 5, 10].find((value) => value * magnitude >= candidate) ?? 10;
-    const step = Math.max(1, multiple * magnitude);
-    const yLimit = Math.ceil(range / 1000 / step) * step;
     const zero = highest / (highest - lowest);
     const color = lowest === 0 ? '#62e4b7' : highest === 0 ? '#ff806b' : {
       type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
@@ -159,11 +169,17 @@ export function GapChart({ points, from, to, cars, events, fight, replayLap }: P
         {
           type: 'line',
           name: 'Gap',
-          data: visible.map((point) => ({
-            value: [point.lap, point.gap_ms === null ? null : point.gap_ms / 1000],
-            itemStyle: { color: (point.gap_ms ?? 0) >= 0 ? '#62e4b7' : '#ff806b' },
-            symbolSize: point.lap === replayLap ? 10 : from === to ? 9 : 5,
-          })),
+          data: visible.map((point) => {
+            const gap = point.gap_ms ?? 0;
+            const offScale = Math.abs(gap) > yLimit * 1000;
+            return {
+              value: [point.lap, point.gap_ms === null ? null : plotGap(gap)],
+              itemStyle: { color: gap >= 0 ? '#62e4b7' : '#ff806b' },
+              symbol: offScale ? 'triangle' : 'circle',
+              symbolRotate: offScale && gap < 0 ? 180 : 0,
+              symbolSize: point.lap === replayLap || offScale ? 10 : from === to ? 9 : 5,
+            };
+          }),
           showSymbol: true,
           lineStyle: { width: 3, color },
           areaStyle: { opacity: 0.12, color },
@@ -183,11 +199,19 @@ export function GapChart({ points, from, to, cars, events, fight, replayLap }: P
       ],
     };
     chart.current.setOption(option, { notMerge: true });
-  }, [points, from, to, selected, rival, cars, events, fight, active, axisMin, axisMax, throughLap, replayLap]);
+  }, [points, from, to, selected, rival, cars, events, fight, active, axisMin, axisMax, throughLap, replayLap, yLimit, step]);
 
   return (
     <>
       <div ref={element} className="gap-chart" />
+      {canFocus && (
+        <div className="gap-scale">
+          <span>{fullScale ? 'Showing all gap values.' : `Triangles mark ${offScaleCount} gaps outside ±${yLimit}s.`}</span>
+          <button type="button" className="text-button" onClick={() => setFullScale(!fullScale)}>
+            {fullScale ? 'Focus on the battle' : 'Show full scale'}
+          </button>
+        </div>
+      )}
       <CarActivity cars={cars} events={events} active={active} from={from} to={to} throughLap={throughLap}
         axisMin={axisMin} axisMax={axisMax} {...plot}
         onSelect={(event) => setActiveLabel(event && activityLabel(event))} />

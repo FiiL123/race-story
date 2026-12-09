@@ -5,7 +5,7 @@
   "venue": "Nürburgring Nordschleife",
   "date": "2026-04-19",
   "class_name": "SP9",
-  "revision": "nls5-official-2026-sp9-v1-sectors-v1",
+  "revision": "nls5-official-2026-sp9-v1-sectors-v1-multiclass-v1",
   "featured_car": "16",
   "featured_rival": "84",
   "sources": [
@@ -13,13 +13,13 @@
       "id": "classification",
       "label": "Official classification",
       "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/173_LOG_B_081_24h_Qualifiers_Race2_Result_Class_Final_signed.pdf",
-      "pages": "13–15"
+      "pages": ""
     },
     {
       "id": "laps",
       "label": "Lap-by-lap report",
       "url": "https://www.adac-sport.com/ADAC_24h_Nuerburgring_Qualifiers_15406/docs/161_LOG_B_68_24h_Qualifiers_Race2_Lap_by_Lap.pdf",
-      "pages": "1–9"
+      "pages": ""
     },
     {
       "id": "log",

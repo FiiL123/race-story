@@ -1,0 +1,27 @@
+{
+  "year": 2027,
+  "name": "Nürburgring Langstrecken-Serie",
+  "source_url": "https://www.nuerburgring-langstrecken-serie.de/language/en/2026/09/11/full-throttle-into-the-nurburgring-anniversary-nls-calendar-features-eight-races/",
+  "rounds": [
+    { "id": "nls-2027-01", "label": "NLS 1", "date": "2027-03-20", "status": "provisional" },
+    { "id": "nls-2027-02", "label": "NLS 2", "date": "2027-04-17", "status": "provisional" },
+    { "id": "nls-2027-03", "label": "NLS 3", "date": "2027-07-03", "status": "provisional" },
+    { "id": "nls-2027-04", "label": "NLS 4", "name": "6-hour race", "date": "2027-08-07", "hours": 6, "status": "provisional" },
+    { "id": "nls-2027-05", "label": "NLS 5", "name": "Double-header · Race 1", "date": "2027-09-11", "status": "provisional" },
+    { "id": "nls-2027-06", "label": "NLS 6", "name": "Double-header · Race 2", "date": "2027-09-12", "status": "provisional" },
+    { "id": "nls-2027-07", "label": "NLS 7", "date": "2027-09-25", "status": "provisional" },
+    { "id": "nls-2027-08", "label": "NLS 8", "date": "2027-10-09", "status": "provisional" }
+  ],
+  "events": [
+    {
+      "id": "n24-2027",
+      "label": "Nürburgring 24h",
+      "name": "ADAC RAVENOL 24h Nürburgring",
+      "date": "2027-05-27",
+      "end_date": "2027-05-30",
+      "hours": 24,
+      "status": "scheduled",
+      "source_url": "https://www.24h-rennen.de/en/2026/11/25/ticket-sales-2027/"
+    }
+  ]
+}

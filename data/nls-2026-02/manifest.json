@@ -5,7 +5,7 @@
   "venue": "Nürburgring Nordschleife",
   "date": "2026-03-21",
   "class_name": "SP9",
-  "revision": "nls2-official-2026-sp9-v1-sectors-v1",
+  "revision": "nls2-official-2026-sp9-v1-sectors-v1-multiclass-v1",
   "featured_car": "99",
   "featured_rival": "44",
   "sources": [
@@ -13,7 +13,7 @@
       "id": "classification",
       "label": "Official classification",
       "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-03-21/NLS2_Rennen_Klassenergebnis_offiziell.pdf",
-      "pages": "19–22"
+      "pages": ""
     },
     {
       "id": "overall",
@@ -25,7 +25,7 @@
       "id": "laps",
       "label": "Lap-by-lap report",
       "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-03-21/NLS2_Rennen_Lap_by_Lap_.pdf",
-      "pages": "1–9"
+      "pages": ""
     },
     {
       "id": "log",
@@ -37,7 +37,7 @@
       "id": "pits",
       "label": "Pit stop report",
       "url": "https://teilnehmer.vln.de/download.php?file=onb/2026-03-21/NLS2_Rennen_Boxenstopps%20%281%29.pdf",
-      "pages": "1–10"
+      "pages": ""
     },
     {
       "id": "penalties",

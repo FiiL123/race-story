@@ -3,10 +3,9 @@ import { type Season, type SeasonRound, loadSeason } from './api';
 import photo from './assets/dottinger-hohe.webp';
 import { eventDate, eventDates } from './format';
 import { filterEntries, matchesSearch } from './search';
+import { TrackPhotoCredit } from './TrackPhotoCredit';
 
-const YEAR = 2026;
 const featuredRaceId = 'nls-2026-08';
-const photoSource = 'https://commons.wikimedia.org/wiki/File:Falken-Porsche-33-44_N24H_D%C3%B6ttingerH%C3%B6he.jpg';
 
 function RoundCard({ round }: { round: SeasonRound }) {
   const { race, status } = round;
@@ -14,10 +13,10 @@ function RoundCard({ round }: { round: SeasonRound }) {
   const heading = (
     <>
       <div className="round-card-meta mono">
-        <span className="round-label">{round.label}</span>
-        <span>{eventDates(round.date, round.end_date)} <span className="context-divider">/</span> {round.hours}H</span>
+        {round.name && <span className="round-label">{round.label}</span>}
+        <span>{eventDates(round.date, round.end_date)}{round.hours && <> <span className="context-divider">/</span> {round.hours}H</>}</span>
       </div>
-      <h3>{round.name}</h3>
+      <h3>{round.name ?? round.label}</h3>
     </>
   );
 
@@ -34,7 +33,7 @@ function RoundCard({ round }: { round: SeasonRound }) {
               </div>
             )}
             <div className="round-card-action">
-              <span>{race.entry_count} SP9 entries</span>
+              <span>{race.entry_count} entries</span>
               <strong>View race <span aria-hidden="true">→</span></strong>
             </div>
           </div>
@@ -43,8 +42,10 @@ function RoundCard({ round }: { round: SeasonRound }) {
         <div className="round-card-link round-card-unavailable">
           {heading}
           <div className="round-card-result">
-            <p>{status === 'cancelled' ? 'Cancelled before the start' : status === 'abandoned' ? 'Abandoned · No official result' : 'Race data unavailable'}</p>
-            {round.source_url && <a className="season-source" href={round.source_url} target="_blank" rel="noreferrer">Official notice <span aria-hidden="true">↗</span></a>}
+            <p>{status === 'provisional' ? 'Provisional date' : status === 'scheduled' ? 'Scheduled' : status === 'cancelled' ? 'Cancelled before the start' : status === 'abandoned' ? 'Abandoned · No official result' : 'Race data unavailable'}</p>
+            {round.source_url && <a className="season-source" href={round.source_url} target="_blank" rel="noreferrer">
+              {status === 'scheduled' ? 'Official event information' : 'Official notice'} <span aria-hidden="true">↗</span>
+            </a>}
           </div>
         </div>
       )}
@@ -53,14 +54,16 @@ function RoundCard({ round }: { round: SeasonRound }) {
 }
 
 function StandaloneRace({ event }: { event: SeasonRound }) {
-  if (!event.race) return null;
+  if (!event.race) {
+    return event.status === 'scheduled' ? <ul className="standalone-schedule"><RoundCard round={event} /></ul> : null;
+  }
   return (
     <a className="standalone-race" href={'/races/' + event.id}>
       <div>
         <p className="season-kicker mono">{eventDates(event.date, event.end_date)} <span className="context-divider">/</span> {event.hours}H</p>
         <h3>{event.name}</h3>
-        <p className="muted">{event.race.entry_count} SP9 entries
-          {event.race.winner && <> <span className="context-divider">·</span> Winner #{event.race.winner.number} {event.race.winner.team}</>}
+        <p className="muted">{event.race.entry_count} entries
+          {event.race.winner && <> <span className="context-divider">·</span> SP9 winner #{event.race.winner.number} {event.race.winner.team}</>}
         </p>
       </div>
       <strong>View 24h race <span aria-hidden="true">→</span></strong>
@@ -74,7 +77,8 @@ function SeasonResults({ rounds, query }: { rounds: SeasonRound[]; query: string
     if (query.startsWith('#')) return false;
     if (number) return round.label === 'NLS ' + number;
     return matchesSearch(
-      [round.label, round.label.replaceAll(' ', ''), round.name, round.date, eventDate(round.date), round.status].join(' '),
+      [round.label, round.label.replaceAll(' ', ''), round.name, round.date, round.end_date,
+        eventDate(round.date), eventDates(round.date, round.end_date), round.status].join(' '),
       query,
     );
   });
@@ -114,18 +118,18 @@ function SeasonResults({ rounds, query }: { rounds: SeasonRound[]; query: string
   );
 }
 
-export function SeasonPage() {
+export function SeasonPage({ year }: { year: number }) {
   const [season, setSeason] = useState<Season>();
   const [error, setError] = useState('');
   const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
 
   useEffect(() => {
     const controller = new AbortController();
-    loadSeason(YEAR, controller.signal).then(setSeason).catch((error: Error) => {
+    loadSeason(year, controller.signal).then(setSeason).catch((error: Error) => {
       if (!controller.signal.aborted) setError(error.message);
     });
     return () => controller.abort();
-  }, []);
+  }, [year]);
 
   const featured = season?.rounds.find((round) => round.id === featuredRaceId)?.race;
   const recaps = season?.rounds.filter((round) => round.race).length;
@@ -133,6 +137,7 @@ export function SeasonPage() {
   function updateQuery(value: string) {
     setQuery(value);
     const url = new URL(window.location.href);
+    url.searchParams.set('year', String(year));
     if (value.trim()) url.searchParams.set('q', value.trim());
     else url.searchParams.delete('q');
     window.history.replaceState(window.history.state, '', url);
@@ -144,10 +149,15 @@ export function SeasonPage() {
         <img className="season-photo" src={photo} alt="" fetchPriority="high" />
         <div className="season-hero-content">
           <p className="season-kicker mono">Nürburgring Langstrecken-Serie</p>
-          <h1 id="season-title">2026 <em>Season</em></h1>
-          <p className="season-description">Follow the SP9 GT3 field through every round. Pick a car to replay its closest fights, pit stops and driver changes.</p>
+          <h1 id="season-title">{year} <em>Season</em></h1>
+          <p className="season-description">{year === 2027
+            ? 'Race dates for the Nürburgring centenary, including the NLS season and the Nürburgring 24h.'
+            : 'Explore SP9, CUP2, CUP3, BMW M240i and SP10. Pick a car to replay its closest fights, pit stops and driver changes.'}</p>
           <div className="season-hero-actions">
             <a className="season-button" href="#season-calendar">Browse races <span aria-hidden="true">↓</span></a>
+            {year === 2026
+              ? <a className="season-secondary" href="/?year=2027">2027 calendar <span aria-hidden="true">→</span></a>
+              : <a className="season-secondary" href="/?year=2026">2026 season <span aria-hidden="true">→</span></a>}
             {featured && (
               <a className="season-secondary" href={`/races/${featured.id}/cars/${featured.featured_car}?rival=${featured.featured_rival}`}>
                 Featured duel <span aria-hidden="true">↗</span>
@@ -160,12 +170,12 @@ export function SeasonPage() {
       <section className="season-calendar" id="season-calendar" aria-labelledby="calendar-title">
         <div className="season-section-heading">
           <h2 id="calendar-title">Race calendar</h2>
-          {season && <p className="mono">{season.rounds.length} NLS rounds <span className="context-divider">/</span> {recaps} NLS recaps</p>}
+          {season && <p className="mono">{season.rounds.length} NLS rounds{Boolean(recaps) && <> <span className="context-divider">/</span> {recaps} NLS recaps</>}</p>}
         </div>
         {error ? <p className="status-panel" role="alert">{error}</p> : season ? (
           <>
             <div className="season-search" role="search">
-              <input type="search" aria-label="Search the season" placeholder="Race, team, car number, or driver"
+              <input type="search" aria-label="Search the season" placeholder={recaps ? 'Race, team, car number, or driver' : 'Race or date'}
                 value={query} onChange={(event) => updateQuery(event.target.value)} />
             </div>
             {query.trim() ? <SeasonResults rounds={[...season.rounds, ...season.events]} query={query.trim()} /> : (
@@ -179,7 +189,7 @@ export function SeasonPage() {
       </section>
       <footer className="season-footer">
         {season && <a href={season.source_url} target="_blank" rel="noreferrer">Official NLS calendar ↗</a>}
-        <p>Archive photo · <a href={photoSource} target="_blank" rel="noreferrer">Danosaur jr, Nürburgring 24h, 2021</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · resized</p>
+        <TrackPhotoCredit />
       </footer>
     </>
   );

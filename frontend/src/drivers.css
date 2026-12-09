@@ -1,0 +1,18 @@
+.driver-page { max-width: 860px; margin-inline: auto; }
+.driver-heading { margin-bottom: 20px; }
+.driver-heading h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.055em; }
+.driver-heading p { margin-top: .35rem; color: var(--muted); line-height: 1.5; }
+.driver-row { display: grid; grid-template-columns: minmax(0, 1fr) max-content 1rem; align-items: center; gap: .75rem; padding: .8rem .85rem; text-decoration: none; }
+.driver-row:hover { background: #1c2b2b; }
+.driver-row:focus-visible { outline-offset: -2px; }
+.driver-row .mono, .driver-pagination .mono { font-size: .75rem; }
+.driver-pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 16px; }
+.driver-pagination button:disabled { opacity: .48; cursor: default; }
+.race-entry.driver-entry { grid-template-columns: 3.2rem minmax(0, 1fr) max-content 1rem; }
+.driver-entry .field-team strong > span { font-size: .74rem; font-weight: 400; }
+
+@media (max-width: 680px) {
+  .race-entry.driver-entry { grid-template-columns: 2.45rem minmax(0, 1fr) .85rem; }
+  .driver-entry .field-category { grid-column: 2; grid-row: 2; }
+  .driver-entry .race-entry-arrow { grid-column: 3; }
+}

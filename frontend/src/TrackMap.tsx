@@ -289,7 +289,7 @@ export function TrackMap({ layout, entries, duel, field, timing }: {
                     <div><dt>Gap for #{duel.car.number} at sector end</dt><dd className="mono">{gapLabel(checkpointGap)}</dd></div>
                   </dl>
                   {point?.in_pit_window && <p className="track-method">This lap includes pit-in or pit-out timing.</p>}
-                  {(!splitA || !splitB) && <p className="track-method">A sector comparison requires all nine splits for both cars.</p>}
+                  {(!splitA || !splitB) && <p className="track-method">A sector comparison requires all {sectors.length} splits for both cars.</p>}
                 </>
               ) : records ? (
                 <SectorRecords car={field.car} best={carBest?.sectors[index]} winners={bestBySector[index]} />
@@ -311,7 +311,7 @@ export function TrackMap({ layout, entries, duel, field, timing }: {
                       </ul>
                     </div>
                   ) : validRange && <p className="track-method">No order changes detected in this sector for these filters.</p>}
-                  <p className="track-method">Counts come from checkpoint order reversals between SP9 cars. Opening, pit-in, pit-out, and incomplete laps are excluded.</p>
+                  <p className="track-method">Counts come from checkpoint order reversals within this field. Opening, pit-in, pit-out, and incomplete laps are excluded.</p>
                 </>
               )}
             </div>
